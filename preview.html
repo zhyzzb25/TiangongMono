@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天工等宽 (Tiangong Mono) 字体展示</title>
+    <style>
+        /* --- 字体定义 --- */
+        /* @font-face {
+            font-family: 'Tiangong Mono';
+            src: url('TiangongMono-Regular.ttf') format('truetype');
+            font-weight: 400; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Tiangong Mono';
+            src: url('TiangongMono-Italic.ttf') format('truetype');
+            font-weight: 400; font-style: italic;
+        }
+        @font-face {
+            font-family: 'Tiangong Mono';
+            src: url('TiangongMono-Bold.ttf') format('truetype');
+            font-weight: 700; font-style: normal;
+        }
+        @font-face {
+            font-family: 'Tiangong Mono';
+            src: url('TiangongMono-BoldItalic.ttf') format('truetype');
+            font-weight: 700; font-style: italic;
+        } */
+
+        /* --- 基础样式与布局 --- */
+        :root {
+            --bg-color: #1e1e2e; --text-color: #cdd6f4; --header-color: #cba6f7;
+            --accent-color: #89b4fa; --code-bg: #11111b; --border-color: #45475a;
+            --grid-color: rgba(69, 71, 90, 0.6);
+            --green-color: #a6e3a1; --red-color: #f38ba8; --yellow-color: #f9e2af;
+        }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Tiangong Mono', '霞鹜文楷等宽 GB', 'Maple Mono NF CN', monospace;
+            background-color: var(--bg-color); color: var(--text-color); margin: 0;
+            padding: 40px 20px; display: flex; justify-content: center;
+            line-height: 1.7; font-weight: 400;
+        }
+        .poster-container { max-width: 1000px; width: 100%; }
+
+        /* --- 元素样式 --- */
+        h1, h2 { text-align: center; margin: 0; padding: 0; letter-spacing: 1px; }
+        h1 { font-size: 3.5em; font-weight: 700; color: var(--header-color); margin-bottom: 10px; }
+        .tagline { text-align: center; font-size: 2.0em; color: var(--accent-color); margin-bottom: 40px; font-weight: 500; }
+        h2 { font-size: 2.0em; font-weight: 600; color: var(--header-color); margin-top: 40px; margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 5px; }
+        ul { list-style: none; padding-left: 0; }
+        li::before { content: '»'; color: var(--accent-color); margin-right: 12px; font-weight: 700; }
+
+        /* --- 代码与图示块样式 --- */
+        pre {
+            background-color: var(--code-bg); border: 1px solid var(--border-color);
+            border-radius: 8px; padding-top: 40px; padding-bottom: 40px; padding-left: 135px; overflow-x: auto;
+            font-size: 1.4em; line-height: 1.6;
+            font-variant-ligatures: common-ligatures; -webkit-font-variant-ligatures: common-ligatures;
+        }
+        code { font-family: 'Tiangong Mono', monospace; }
+
+
+        /* --- 字形预览与网格 (最终完美对齐方案) --- */
+        .glyph-showcase-wrapper {
+            background-color: var(--code-bg);
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            padding: 20px;
+        }
+        .glyph-showcase {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 15px 20px;
+            align-items: start;
+        }
+        .glyph-showcase .label {
+            font-size: 1em;
+            font-weight: 500;
+            color: var(--accent-color);
+            text-align: right;
+            padding-top: 0.1em;
+        }
+
+        .grid-overlay-container {
+            position: relative;
+            font-size: 2.5em;
+            line-height: 1.2;
+            /* 确保容器不会因为外部布局而收缩 */
+            display: inline-block;
+        }
+
+        .grid-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        .grid-layer table {
+            width: 100%;
+            height: 100%;
+            border-collapse: collapse;
+            /* 关键1: 固定表格布局，确保列宽严格均分 */
+            table-layout: fixed;
+        }
+        .grid-layer td {
+            border: 0.5pt solid var(--grid-color);
+            padding: 0;
+        }
+
+        .text-layer {
+            position: relative;
+            z-index: 2;
+            color: var(--text-color);
+            background-color: transparent;
+            white-space: pre-wrap;
+            word-break: break-all;
+            
+            /* 关键2: 使用 transform 进行精确的视觉居中微调 */
+            transform: translate(0.0em, 0.0em);
+        }
+
+        /* --- 特性与权重展示 --- */
+        .feature-card { background-color: var(--code-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; }
+        .weight-italic-pair { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; font-size: 2.0em; }
+        .weight-italic-pair .italic { font-style: italic; color: #f5c2e7; }
+
+        /* --- OpenType 特性对比 --- */
+        .opentype-table { width: 100%; border-collapse: collapse; }
+        .opentype-table th { border: 1px solid var(--border-color); padding: 1px; text-align: center; font-size: 1.0em; }
+        .opentype-table td { border: 1px solid var(--border-color); padding: 1px; text-align: center; font-size: 0.7em; }
+        .opentype-table th { color: var(--accent-color); font-weight: 600; }
+        .opentype-table td:first-child { width: 135px; font-size: 0.7em; color: var(--text-color); }
+        /* .ot-def { font-feature-settings: "calt" on, "zero" on, "cv01" on, "cv02" off, "cv03" on, "cv04" off, "cv05" off, "cv06" off, "cv07" on, "cv08" off, "cv09" off, "cv10" on, "cv31" off, "cv32" off, "cv33" off, "cv34" off, "cv35" on, "cv36" off, "cv37" off, "cv38" off, "cv39" off, "cv40" on, "cv41" off, "cv42" off, "cv43" on, "cv61" off, "cv62" off, "cv63" off, "cv64" off, "cv65" off, "ss01" off, "ss02" off, "ss03" off, "ss04" off, "ss05" off, "ss06" on, "ss07" off, "ss08" off, "ss09" off, "ss10" off, "ss11" off; color: var(--yellow-color); } */
+        .ot-def { color: var(--yellow-color); }
+        /* .ot-off { font-feature-settings: "calt" on, "zero" off, "cv01" off, "cv02" off, "cv03" off, "cv04" off, "cv05" off, "cv06" off, "cv07" off, "cv08" off, "cv09" off, "cv10" off, "cv31" off, "cv32" off, "cv33" off, "cv34" off, "cv35" off, "cv36" off, "cv37" off, "cv38" off, "cv39" off, "cv40" off, "cv41" off, "cv42" off, "cv43" off, "cv61" off, "cv62" off, "cv63" off, "cv64" off, "cv65" off, "ss01" off, "ss02" off, "ss03" off, "ss04" off, "ss05" off, "ss06" off, "ss07" off, "ss08" off, "ss09" off, "ss10" off, "ss11" off; color: var(--red-color); } */
+        .ot-off { color: var(--red-color); }
+        /* .ot-on { font-feature-settings: "calt" on, "zero" off, "cv01" off, "cv02" off, "cv03" off, "cv04" off, "cv05" off, "cv06" off, "cv07" off, "cv08" off, "cv09" off, "cv10" off, "cv31" off, "cv32" off, "cv33" off, "cv34" off, "cv35" off, "cv36" off, "cv37" off, "cv38" off, "cv39" off, "cv40" off, "cv41" off, "cv42" off, "cv43" off, "cv61" off, "cv62" off, "cv63" off, "cv64" off, "cv65" off, "ss01" off, "ss02" off, "ss03" off, "ss04" off, "ss05" off, "ss06" off, "ss07" off, "ss08" off, "ss09" off, "ss10" off, "ss11" off; color: var(--green-color); } */
+        .ot-on { color: var(--green-color); }
+
+        /* --- 页脚 --- */
+        .footer { text-align: center; margin-top: 20px; padding-top: 0px; margin-bottom: 0px; padding-bottom: 0px; border-top: 1px solid var(--border-color); color: var(--border-color); font-size: 1.0em; }
+
+        /* --- 参考字体 --- */
+        .XWMonoGB-font { font-family: '霞鹜文楷等宽 GB', 'Tiangong Mono', 'Maple Mono NF CN', monospace; }
+        .MapleMonoNF-font { font-family: 'Maple Mono NF CN', 'Tiangong Mono', '霞鹜文楷等宽 GB', monospace; }
+
+        /* =================================================================== */
+        /* =================== 打印样式与分页控制 (Print Styles) =================== */
+        /* =================================================================== */
+        @media print {
+            /* --- 基础与布局调整 --- */
+            /* body { */
+                /* 打印时移除内外边距，让内容占满页面 */
+                /* padding: 20px;
+                margin: 0; */
+                /* 打印时使用更适合纸张的字体大小 */
+                /* font-size: 10pt;  */
+            /* } */
+
+            /* .poster-container { */
+                /* 移除最大宽度限制，让内容适应纸张宽度 */
+                /* max-width: none;
+                width: 100%; */
+                /* 移除阴影等不必要的装饰 */
+                /* box-shadow: none;
+                border: none; */
+            /* } */
+
+            /* --- 1. 解决表格分页时表头重复的问题 --- */
+            /* .opentype-table thead { */
+                /* 将 thead 视为普通行组，而不是页眉 */
+                /* display: table-row-group; */
+            /* } */
+
+            /* --- 2. 在关键节点前强制分页 --- */
+            /* 为需要分页的元素添加 .page-break-before 类 */
+            .page-break-before {
+                break-before: page; 
+                page-break-before: page; 
+            }
+            
+            /* 在页脚前也插入一个分页符 */
+            /* .footer {
+                break-before: page;
+                page-break-before: page;
+            } */
+
+            /* --- 3. 防止元素内部被切断 --- */
+            /* 避免这些容器被分页符从中间截断 */
+            /* .feature-card,
+            .glyph-showcase-wrapper,
+            pre {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            } */
+
+            /* 同样，避免表格的某一行被切断 */
+            /* .opentype-table tr {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            } */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="poster-container">
+
+        <header>
+            <h1>天工等宽</h1>
+            <p class="tagline">Tiangong Mono · 为现代工程制图而生@ZHY</p>
+        </header>
+
+        <main>
+            <pre><code><span style="color: #cba6f7;">// 设计说明</span>
+1. 本字体综合了GB/T 14691-93《技术制图——字体》与现代等宽字体的新特点。
+2. 国家标准规定汉字为长仿宋体，本字体改为了霞鹜文楷，风格非常近似但更接近无衬线字体。
+3. 西文字符采用Maple Mono风格统一，融合Nerd Fonts，显示多种图标。
+4. 国标规定汉字宽高比1/√2，字母数字约6/14，本字体统一为0.6，真1:1等宽。
+5. 继承Maple Mono所有OpenType特性，切换部分特性开关提高制图辨识度。
+6. 依照国标所规定的，字母数字可以使用直体或斜体，汉字均为直体。并提供5种平衡的字重。
+</code></pre>
+
+            <pre><code><span style="color: #cba6f7;">// 工程图示</span>
+|◀─────<span style="color: #f9e2af;"> 120 ±0.1 </span>─────▶|◀─<span style="color: #f9e2af;"> Ø60 H7/g6 </span>─▶|
+|         ┌─<span style="color: #f9e2af;"> R1.5 </span>     |               |
+|         ▼            |               |
++---------+------------+---------------+
+| 技术要求：                                |
+| 1. 未注公差尺寸按GB/T 1804-m。               |
+| 2. 材料：45#钢，调质处理。                     |
+| 3. 表面粗糙度 Ra3.2。                      |
++--------------------------------------+</code></pre>
+            
+            <pre style="margin-top: 20px;"><code><span style="color: #cba6f7;">// 代码示例</span>
+<span style="color: #89b4fa;">const</span> <span style="color: #94e2d5;">point</span> = { <span style="color: #94e2d5;">x</span>: <span style="color: #fab387;">10</span>, <span style="color: #94e2d5;">y</span>: <span style="color: #fab387;">20.5</span> };
+<span style="color: #f9e2af;">if</span> (point.<span style="color: #94e2d5;">x</span> >= <span style="color: #fab387;">0</span>) { <span style="color: #cba6f7;"><i>// -> 检查坐标</i></span> }</code></pre>
+
+            <section>
+                <h2 class="page-break-before">字形预览</h2>
+                <!-- HTML 结构已彻底重构 -->
+                <div class="glyph-showcase-wrapper">
+                    <div class="glyph-showcase">
+                        <div class="label">汉字</div>
+                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
+                            <div class="grid-layer"></div>
+                            <div class="text-layer">天工开物 万码奔腾 图形绘制 数据结构</div>
+                        </div>
+                        <div class="label"></div>
+                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
+                            <div class="grid-layer"></div>
+                            <div class="text-layer">字体工整 笔画清楚 间隔均匀 排列整齐</div>
+                        </div>
+
+                        <div class="label">字母</div>
+                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
+                            <div class="grid-layer"></div>
+                            <div class="text-layer">abcdefghi jklmnopqr stuvwxyz</div>
+                        </div>
+                        <div class="label"></div>
+                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
+                            <div class="grid-layer"></div>
+                            <div class="text-layer">ABCDEFGHI JKLMNOPQR STUVWXYZ</div>
+                        </div>
+
+                        <div class="label">数字</div>
+                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
+                            <div class="grid-layer"></div>
+                            <div class="text-layer">0123456789</div>
+                        </div>
+
+                        <div class="label">字符</div>
+                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
+                            <div class="grid-layer"></div>
+                            <div class="text-layer">。，、：；《（【｛‘“！？……——</div>
+                        </div>
+                        <div class="label"></div>
+                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
+                            <div class="grid-layer"></div>
+                            <div class="text-layer">.,\:;&lt;([{'&quot;!?…*-_</div>
+                        </div>
+                        
+                        <div class="label">易混淆字符</div>
+                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
+                            <div class="grid-layer"></div>
+                            <div class="text-layer">i1lLI DOQØ0o 2Zz 5S$ 8B&amp; g9q</div>
+                        </div>
+                        
+                        <div class="label">图标</div>
+                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
+                            <div class="grid-layer"></div>
+                            <div class="text-layer">        󰻬 󰽉</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section>
+                <h2>字重与斜体</h2>
+                <div class="feature-card">
+                    <div class="weight-italic-pair" style="font-weight: 300;">
+                        <span>（细体）&emsp;&emsp; Light</span>
+                        <span class="italic">Light Italic &emsp;（细斜体）</span>
+                    </div>
+                    <hr style="border-color: var(--border-color); border-style: dashed; margin: 10px 0;">
+                    <div class="weight-italic-pair" style="font-weight: 400;">
+                        <span>【常规】&emsp;&emsp; Regular</span>
+                        <span class="italic">Italic &emsp;&emsp;【斜体】</span>
+                    </div>
+                    <hr style="border-color: var(--border-color); border-style: dashed; margin: 10px 0;">
+                    <div class="weight-italic-pair" style="font-weight: 500;">
+                        <span>（中等）&emsp;&emsp; Medium</span>
+                        <span class="italic">Medium Italic &emsp;（中斜体）</span>
+                    </div>
+                    <hr style="border-color: var(--border-color); border-style: dashed; margin: 10px 0;">
+                    <div class="weight-italic-pair" style="font-weight: 600;">
+                        <span>（半粗体）&emsp; SemiBold</span>
+                        <span class="italic">SemiBold Italic （半粗斜体）</span>
+                    </div>
+                    <hr style="border-color: var(--border-color); border-style: dashed; margin: 10px 0;">
+                    <div class="weight-italic-pair" style="font-weight: 700;">
+                        <span>【粗体】&emsp;&emsp; Bold</span>
+                        <span class="italic">Bold Italic &emsp;【粗斜体】</span>
+                    </div>
+                    <p style="text-align:center; color: var(--border-color); font-size: 2.0em; margin-top: 5px; margin-bottom: 2px;">
+                        (包含五个字重及对应斜体，汉字以直代斜)
+                    </p>
+                </div>
+            </section>
+
+            <section>
+                <h2 class="page-break-before">OpenType 特性</h2>
+                <div class="feature-card">
+                    <table class="opentype-table js-opentype-features">
+                        <thead>
+                            <tr>
+                                <th>特性 (Tag)</th>
+                                <th>默认 (Default)</th>
+                                <th>关闭 (Off)</th>
+                                <th>启用 (On)</th>
+                            </tr>
+                        </thead>
+                        <!-- 关键: 这个 tbody 将由 JS 动态填充 -->
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="footer">
+            <p>天工等宽 · Tiangong Mono == <span class="XWMonoGB-font">霞鹜文楷等宽 GB</span> + <span class="MapleMonoNF-font">Maple Mono NF</span></p>
+        </footer>
+
+    </div>
+
+    <!-- 关键: 将 JSON 数据存储在 script 标签中 -->
+    <script id="opentype-data" type="application/json">
+    {
+      "properties": {
+        "calt": { "description": "'!= <= ~@ |> 0x1'" },
+        "zero": { "description": "[v7.0] Dot style '0'" },
+        "cv01": { "description": "[v7.0] Normalize special symbols ('@ $ & % Q => ->')" },
+        "cv02": { "description": "[v7.0] Alternative 'a' with top arm, no effect in italic style" },
+        "cv03": { "description": "[v7.0] Alternative 'i' without left bottom bar" },
+        "cv04": { "description": "[v7.0] Alternative 'l' with left bottom bar, like consolas, will be overrided by 'cv35' in italic style" },
+        "cv05": { "description": "[v7.1] Alternative 'g' in double story style, no effect in italic style" },
+        "cv06": { "description": "[v7.1] Alternative 'i' without bottom bar, no effect in italic style" },
+        "cv07": { "description": "[v7.1] Alternative 'J' without top bar, no effect in italic style" },
+        "cv08": { "description": "[v7.1] Alternative 'r' with bottom bar, no effect in italic style" },
+        "cv09": { "description": "[v7.5] Alternative '7' with middle bar, no effect in italic style" },
+        "cv10": { "description": "[v7.5] Alternative 'Z' and 'z' with middle bar, no effect in italic style" },
+        "cv31": { "description": "[v7.0] Alternative italic 'a' with top arm" },
+        "cv32": { "description": "[v7.0] Alternative Italic 'f' without bottom tail" },
+        "cv33": { "description": "[v7.0] Alternative Italic 'i' and 'j' with left bottom bar and horizen top bar" },
+        "cv34": { "description": "[v7.0] Alternative Italic 'k' without center circle" },
+        "cv35": { "description": "[v7.0] Alternative Italic 'l' without center tail" },
+        "cv36": { "description": "[v7.0] Alternative Italic 'x' without top and bottom tails" },
+        "cv37": { "description": "[v7.0] Alternative Italic 'y' with straight intersection" },
+        "cv38": { "description": "[v7.1] Alternative italic 'g' in double story style" },
+        "cv39": { "description": "[v7.1] Alternative Italic 'i' without bottom bar" },
+        "cv40": { "description": "[v7.1] Alternative italic 'J' without top bar" },
+        "cv41": { "description": "[v7.1] Alternative italic 'r' with bottom bar" },
+        "cv42": { "description": "[v7.5] Alternative italic '7' with middle bar" },
+        "cv43": { "description": "[v7.5] Alternative italic 'Z' and 'z' with middle bar" },
+        "cv61": { "description": "[v7.1] Alternative ',' and ';' with straight tail" },
+        "cv62": { "description": "[v7.1] Alternative '?' with larger openings" },
+        "cv63": { "description": "[v7.1] Alternative '<=' in arrow style" },
+        "cv64": { "description": "[v7.3] Alternative '<=' and '>=' with horizen bottom bar" },
+        "cv65": { "description": "[v7.3] Alternative '&' in handwriting style" },
+        "cv96": { "description": "[v7.0] Full width quotes ('\u201c' / '\u201d' / '\u2018' / '\u2019')" },
+        "cv97": { "description": "[v7.0] Full width ellipsis ('\u2026')" },
+        "cv98": { "description": "[v7.0] Full width emdash ('\u2014')" },
+        "cv99": { "description": "[v7.0] Traditional centered punctuations (',', '.', ':', ';')" },
+        "ss01": { "description": "[v7.0] Broken multiple equals ligatures ('==', '===', '!=', '!==')" },
+        "ss02": { "description": "[v7.0] Broken compare and equal ligatures ('<=', '>=')" },
+        "ss03": { "description": "[v7.0] Allow to use any case in all tags ('[info]')" },
+        "ss04": { "description": "[v7.0] Broken multiple underscores ligatures ('__', '#__')" },
+        "ss05": { "description": "[v7.0] Revert thin backslash in escape symbols ('\\\\', '\\\"', '\\.')" },
+        "ss06": { "description": "[v7.0] Break connected strokes between italic letters ('al', 'il', 'ull')" },
+        "ss07": { "description": "[v7.0] Relax the conditions for multiple greaters ligatures ('>>', '>>>')" },
+        "ss08": { "description": "[v7.0] Double headed arrows and reverse arrows ligatures ('>>=', '-<<', '->>', '>>-')" },
+        "ss09": { "description": "[v7.1] Asciitilde equal as not equal to ligature ('~=')" },
+        "ss10": { "description": "[v7.1] Approximately equal to and approximately not equal to ligatures ('=~', '!~')" },
+        "ss11": { "description": "[v7.1] Equal and extra punctuation ligatures ('|=', '/=', '?=', '&=')" }
+      }
+    }
+    </script>
+
+    <!-- 关键: 自动化脚本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 关键5: 动态生成网格表格的脚本
+            function initializeVectorGrid() {
+                const containers = document.querySelectorAll('.grid-overlay-container');
+                
+                containers.forEach(container => {
+                    const cols = parseInt(container.dataset.cols, 10) || 1;
+                    const rows = parseInt(container.dataset.rows, 10) || 1;
+                    const gridLayer = container.querySelector('.grid-layer');
+
+                    if (!gridLayer) return;
+
+                    /* 
+                     * 关键3: 动态设置容器的尺寸，使其与字体度量完全挂钩
+                     * 宽度 = 列数 * 1ch
+                     * 高度 = 行数 * 行高 (1.2em)
+                     */
+                    container.style.width = `${cols}ch`;
+                    container.style.height = `${rows * 1.2}em`;
+
+                    const table = document.createElement('table');
+                    for (let i = 0; i < rows; i++) {
+                        const tr = table.insertRow();
+                        for (let j = 0; j < cols; j++) {
+                            tr.insertCell();
+                        }
+                    }
+                    gridLayer.appendChild(table);
+                });
+            }
+
+            initializeVectorGrid();
+            // --- 1. 动态生成表格内容 ---
+            const jsonData = JSON.parse(document.getElementById('opentype-data').textContent);
+            const features = jsonData.properties;
+            const tableBody = document.querySelector('.js-opentype-features tbody');
+
+            const charExtractorRegex = /'([^']+)'/g;
+            const featureTagFilterRegex = /^((cv|ss)\d{2}|calt|zero)$/;
+
+            for (const tag in features) {
+                // 关键修复: 在循环开始时检查是否需要隐藏该特性
+                if (tag.startsWith('cv')) {
+                    const featureNum = parseInt(tag.substring(2), 10);
+                    if (featureNum >= 96 && featureNum <= 99) {
+                        continue; // 跳过 cv96-cv99
+                    }
+                }
+                const description = features[tag].description;
+                let rawExamples = [];
+                let match;
+
+                while ((match = charExtractorRegex.exec(description)) !== null) {
+                    rawExamples.push(match[1]);
+                }
+
+                const examples = rawExamples.filter(example => !featureTagFilterRegex.test(example));
+
+                if (examples.length === 0) continue;
+
+                const exampleString = ` ${examples.join(' ')} `;
+                const row = tableBody.insertRow();
+
+                const cellName = row.insertCell();
+                const cellDef = row.insertCell();
+                const cellOff = row.insertCell();
+                const cellOn = row.insertCell();
+
+                cellName.dataset.featureTag = tag;
+                cellName.textContent = `${tag.startsWith('ss') ? '风格集' : tag.startsWith('cv') ? '字符变体' : '特性'} (${tag})`;
+                
+                cellDef.className = 'ot-def';
+                cellDef.textContent = exampleString;
+
+                cellOff.className = 'ot-off';
+                cellOff.textContent = exampleString;
+
+                cellOn.className = 'ot-on';
+                cellOn.textContent = exampleString;
+
+                // 关键修复: 精准判断斜体特性 (cv31-cv43、ss06)
+                if (tag.startsWith('cv')) {
+                    const featureNum = parseInt(tag.substring(2), 10);
+                    if (featureNum >= 31 && featureNum <= 43) {
+                        cellDef.style.fontStyle = 'italic';
+                        cellOff.style.fontStyle = 'italic';
+                        cellOn.style.fontStyle = 'italic';
+                    }
+                }
+                if (tag.startsWith('ss')) {
+                    const featureNum = parseInt(tag.substring(2), 10);
+                    if (featureNum >= 6 && featureNum <= 6) {
+                        cellDef.style.fontStyle = 'italic';
+                        cellOff.style.fontStyle = 'italic';
+                        cellOn.style.fontStyle = 'italic';
+                    }
+                }
+            }
+
+            // --- 2. 应用 OpenType 特性样式 ---
+            const featureTable = document.querySelector('.js-opentype-features');
+            if (!featureTable) return;
+
+            const rows = featureTable.querySelectorAll('tbody tr');
+
+            rows.forEach(row => {
+                const featureCell = row.cells[0];
+                const defCell = row.cells[1];
+                const offCell = row.cells[2];
+                const onCell = row.cells[3];
+
+                const featureTag = featureCell.dataset.featureTag;
+
+                if (featureTag && defCell && offCell && onCell) {
+                    // defCell.style.fontFeatureSettings = 'normal';
+                    // if (featureTag === 'calt') {
+                    offCell.style.fontFeatureSettings = `"${featureTag}" off`;
+                    // }
+                    onCell.style.fontFeatureSettings = `"${featureTag}" on`;
+                    
+                    //if (featureTag === 'ss06') {
+                    //    onCell.style.fontFeatureSettings = `"cv35" on, "${featureTag}" on`;
+                    //}
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
