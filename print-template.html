@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天工等宽 RELEASE · 双家族字体展示</title>
+<style>
+/* FONTS */
+@page{size:297mm 420mm;margin:0}
+:root{--paper:#1e1e2e;--inset:#12121e;--ink:#e0e1f2;--soft:#b5b8ce;--rule:#494b62;--lilac:#d1aff9;--sky:#9ec7ff;--mint:#abddcd;--pink:#f2bcd5;--gold:#f5d698}
+*{box-sizing:border-box}body{margin:0;background:#10101a;color:var(--ink);font:4.6mm/1.55 TGDouble,TGSingle,monospace;font-synthesis:none}
+main{margin:auto;width:max-content}.sheet{width:297mm;height:420mm;margin:7mm auto;background:var(--paper);padding:13mm 16mm 10mm;display:flex;flex-direction:column;gap:6mm;break-after:page}.sheet:last-child{break-after:auto}
+h1,h2,h3,p,ol,pre{margin:0}h1,h2,h3{font-weight:400}b,strong{font-weight:inherit}
+.mast,.title{text-align:center}.mast{padding:7mm 0 4mm}.mast h1{font:23mm/1.2 TGDouble;color:var(--lilac);letter-spacing:.08em}.mast p{font:8.2mm/1.3 TGSingle;color:var(--sky);margin-top:7mm}
+.title{border-bottom:.3mm solid var(--rule);padding:4mm 0 6mm}.title h2{font:13mm/1.2 TGDouble;color:var(--lilac)}.title p{color:var(--sky);margin-top:3mm}
+.panel{background:var(--inset);border:.3mm solid var(--rule);border-radius:2mm;padding:6mm 8mm}
+h3{font:6.2mm/1.3 TGDouble;color:var(--lilac);margin-bottom:4mm}
+.single,pre,.tag,.foot,.latin{font-family:TGSingle,monospace}.double{font-family:TGDouble,monospace}.italic{font-style:italic}
+.cover,.roomy{justify-content:space-between}.cover .foot,.roomy .foot{margin-top:0}
+.intro{padding:7mm 4mm}.intro h3,.notes{width:max-content;margin-left:auto;margin-right:auto}.intro h3{width:48ch;font:8mm/1.25 TGSingle;color:var(--lilac)}
+.notes{list-style:none;counter-reset:note;padding:0;font:8mm/1.82 TGSingle;font-variant-ligatures:none}
+.notes li{counter-increment:note;white-space:pre}.notes li::before{content:counter(note) ". ";color:var(--sky)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:5mm}.cut{border-top:.7mm solid var(--mint);padding:5mm 5mm 4mm}.cut.dw{border-color:var(--sky)}.cut h3{font:6.2mm/1.35 TGSingle;color:var(--mint);margin-bottom:1mm}.cut.dw h3{color:var(--sky)}
+.family-line{font-size:4.2mm;color:var(--soft)}.word{font-size:14mm;line-height:1.4;margin:2mm 0 3mm}.cover .word{white-space:nowrap}
+.ruler{position:relative;width:max-content;white-space:pre;font-size:7mm;line-height:1.35;border-bottom:.25mm solid var(--rule)}.ruler .gridlines{border-block:0}
+.ruler.single{font-family:TGSingle}.ruler.double{font-family:TGDouble}.cut .desc{margin-top:3mm}.desc{font-size:4mm;color:var(--soft);line-height:1.6}
+.foot{margin-top:auto;border-top:.25mm solid var(--rule);padding-top:3mm;color:var(--soft);display:flex;justify-content:space-between;align-items:center;font-size:4.2mm}.foot span:last-child{color:var(--sky)}
+.drawing{font:7.7mm/1.43 TGSingle;white-space:pre}.blue{color:var(--sky)}.gold{color:var(--gold)}.pink{color:var(--pink)}.mint{color:var(--mint)}
+.example{font-size:6mm;line-height:1.55}.code{font:6.4mm/1.5 TGSingle}
+table{border-collapse:collapse;width:100%}
+.technical{font-size:5.5mm;line-height:1.8}
+.engineering{table-layout:fixed;margin:3mm 0}.engineering .ratio{width:25mm}.engineering .unit{width:22mm}
+.engineering td,.engineering th{border:.28mm solid var(--rule);text-align:center;padding:2mm 0;font-weight:400}
+.engineering td{font-size:7mm;white-space:nowrap}.engineering th,.glyphs small,.weights th,.slants th{color:var(--sky);font:4.4mm/1.35 TGSingle}
+.forms{gap:3.8mm}.forms .panel{padding:3.4mm 6mm}.forms h3{font-size:5.8mm;margin-bottom:2.4mm}
+.forms .title{padding:1mm 0 3mm}.forms .desc{margin-top:1.4mm;font-size:3.7mm}.forms .foot{margin-top:auto}
+.glyphs{display:grid;grid-template-columns:26mm max-content;gap:.9mm 2mm;align-items:center}
+.gridline{position:relative;width:29ch;white-space:pre;font:10.8mm/1.04 TGSingle}.gridline:is(i){font-style:italic}
+.glyphs small{text-align:right}.gridlines{position:absolute;inset:0;display:flex;border-block:.16mm solid var(--rule);pointer-events:none}.gridlines span{flex:0 0 1ch;border-left:.16mm solid var(--rule)}.gridlines span:last-child{border-right:.16mm solid var(--rule)}
+.weights td,.weights th,.slants td,.slants th{border-bottom:.2mm solid var(--rule);padding:1mm 0;font-weight:inherit}
+.weights td{font:inherit}.weights tr{font:7.9mm/1.25 TGSingle}.weights td:nth-child(1),.weights td:nth-child(6){font-family:TGDouble;text-align:center;color:var(--mint)}
+.weights td:nth-child(4),.weights td:nth-child(5){font-style:italic;color:var(--pink);text-align:right}
+.weights th,.slants th{font-size:4.2mm;text-align:center}
+.slants td{text-align:center;font-size:6.4mm}.slants th:first-child{width:24mm}.oblique-single{font-family:TGTestSingle}.oblique-double{font-family:TGTestDouble}
+.feature{gap:4mm}.key{font-size:4.3mm;color:var(--soft)}.feature table{table-layout:fixed;background:var(--inset)}.feature:not(.languages)>table{height:322mm}.feature th,.feature td{padding:.8mm 1.5mm;border-bottom:.23mm solid #414355;text-align:left;vertical-align:middle}
+.feature th{font-size:4.2mm;font-weight:400;color:var(--sky);border-top:.35mm solid var(--rule);height:9mm}
+.feature td{height:9mm}.feature th:first-child{width:18mm}.feature th:nth-child(2){width:15mm}.feature th:nth-child(3),.feature th:nth-child(4){width:47mm}
+.feature td.tag{font-size:4.8mm}.feature .scope{color:var(--soft);font:4.6mm TGSingle}
+.feature td.off,.feature td.on{font-size:5.5mm;line-height:1.22;white-space:pre;text-align:center}.feature th:nth-child(3),.feature th:nth-child(4){text-align:center}
+.off{color:var(--pink)}.on{color:var(--mint)}.effect{font:4.7mm/1.25 TGSingle}.feature tfoot{display:none}
+.feature .panel{margin-top:2mm}.feature .example{font-size:7mm}.spacious td{height:11mm}.languages td{height:10mm}
+.writing-pair{display:grid;grid-template-columns:1fr 1fr;border-block:.25mm solid var(--rule);margin:4mm 0}
+.writing-pair>div{display:grid;grid-template-rows:auto 1fr;justify-items:center;padding:4mm 2mm}.writing-pair>div+div{border-left:.25mm solid var(--rule)}
+.writing h4{color:var(--sky);font:4.3mm/1.3 TGDouble;margin:0 0 4mm}
+.horizontal-reading,.vertical-reading{align-self:center;font:8mm/1.55 TGDouble}.vertical-reading{writing-mode:vertical-rl;text-orientation:mixed;height:6.2em;color:var(--mint)}
+@media print{body{background:var(--paper)}.sheet{margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body><main>
+<section class="sheet cover">
+<header class="mast"><h1>天工等宽</h1><p>Tiangong Mono · 为现代工程制图而生 @ZHY</p></header>
+<div class="panel intro"><h3>// 设计说明</h3><ol class="notes">
+<li>本字体参考 GB/T 14691-93《技术制图——字体》，兼顾现代等宽字体的排版与阅读。</li>
+<li>汉字以技术制图常用的长仿宋为参照，选用霞鹜文楷等宽 GB，保留了楷书笔画自然的起笔与收笔。</li>
+<li>西文采用 Maple Mono，融合 Nerd Fonts 单格图标，便于图纸与代码共用。</li>
+<li>参照汉字宽高比 1/√2、字母数字约 6/14 的制图比例，另以两种字格来安排中西文混排。</li>
+<li>真等宽让每个汉字与西文字母各占一格，适合图框内的尺寸标注、零件明细栏和需要逐字对齐的表格。</li>
+<li>DW 让每个汉字占两格，保留文楷字形原来的比例，适合中西文混排的技术说明、注释与终端输出。</li>
+<li>保留 Maple 的 OpenType 特性，可切换易混字符与连字。零默认点心，可选斜杠。</li>
+<li>两个家族均有五档平衡的字重及西文斜体。汉字在斜体中默认直立，可在构建时选择随西文一同倾斜。</li>
+</ol></div>
+<div class="duo">
+<div class="panel cut"><h3>Tiangong Mono</h3><p class="family-line">真等宽 · 中西文 1:1</p><div class="word single">尺寸 H7</div><div class="single ruler">|0|0|0|0|<br>|十|A|十|B|</div><p class="desc">西文 600 单位　汉字 600 单位</p></div>
+<div class="panel cut dw"><h3>Tiangong Mono DW</h3><p class="family-line">常规等宽 · 中西文 2:1</p><div class="word double">尺寸 H7</div><div class="double ruler">|00|0|00|0|<br>|十|A|十|B|</div><p class="desc">西文 600 单位　汉字 1200 单位</p></div>
+</div>
+<footer class="foot"></footer></section>
+
+<section class="sheet roomy">
+<header class="title"><h2>工程制图与混排</h2><p>图内尺寸与技术说明</p></header>
+<div class="panel"><h3>1:1 等宽 · 工程标注 · 凸显数字</h3>
+<pre class="drawing blue">|◀────── <span class="gold">120 ±0.1</span> ─────▶|◀── <span class="gold">⌀60 H7/g6</span> ──▶|
+|          ┌─ <span class="gold">R1.5</span>      |                 |
+|          ▼            |                 |
++----------+------------+-----------------+
+|  技术要求                                   |
+|  1. 材料为 45 号钢，调质处理。                     |
+|  2. 未注倒角 1 × 45°。                       |
++-----------------------------------------+</pre></div>
+<div class="panel"><h3>2:1 等宽 · 常规文本 · 汉字为主</h3><p class="double technical">这套轴承座原先只有一张纸图。我们把它整理成 CAD 图纸时，在剖视图上补出了轴肩，又把孔径 ⌀60 和配合代号 H7/g6 标在一起。这样，装配人员读到尺寸就能找到对应的轴段，也能顺着图上的基准核对端面。</p></div>
+<div class="panel"><h3>工程符号与毫米</h3><table class="engineering"><colgroup><col class="ratio"><col span="10"><col span="2" class="unit"></colgroup><tbody>SIGN_ROWS</tbody></table><p class="desc">十个几何符号取自 Iosevka。每列以同一中线对照两种字宽。㎜ 是由两个 Maple 正体 m 合成的单位字符，宽度随汉字；普通 mm 始终占两个西文字格。</p></div>
+<div class="panel"><h3>代码与行内注释</h3><pre class="code"><span class="pink">const</span> point = { x: <span class="gold">10</span>, y: <span class="gold">20.5</span> };
+<span class="pink">if</span> (point.x &gt;= 0) { <span class="mint">// -&gt; 检查坐标</span> }</pre></div>
+<footer class="foot"></footer></section>
+
+<section class="sheet forms">
+<header class="title"><h2>字形、字重与斜体</h2><p>同一字号下观察笔画、字面与留白</p></header>
+<div class="panel"><h3>1:1 等宽字格</h3><div class="glyphs">
+<small>汉字</small><span class="gridline">天工开物 万码奔腾 图形绘制 数据结构</span>
+<small></small><span class="gridline">字体工整 笔画清楚 间隔均匀 排列整齐</span>
+<small>字母 · 正体</small><span class="gridline">abcdefghi jklmnopqr stuvwxyz</span>
+<small></small><span class="gridline">ABCDEFGHI JKLMNOPQR STUVWXYZ</span>
+<small>字母 · 斜体</small><i class="gridline">abcdefghi jklmnopqr stuvwxyz</i>
+<small></small><i class="gridline">ABCDEFGHI JKLMNOPQR STUVWXYZ</i>
+<small>数字</small><span class="gridline">0123456789</span>
+<small>中文标点</small><span class="gridline">。，、：；《（【｛‘“！？……——　》）】｝’”〖〗</span>
+<small>西文标点</small><span class="gridline">.,\:;&lt;([{'&quot;!?…*-_</span>
+<small>易混淆字符</small><span class="gridline">i1lLI DOQØ0o 2Zz 5S$ 8B&amp; g9q</span>
+<small>单格图标</small><span class="gridline">        󰻬 󰽉</span></div></div>
+<div class="panel"><h3>五档字重</h3><table class="weights"><thead><tr><th>2:1 等宽</th><th colspan="2">1:1 等宽 · 正体</th><th colspan="2">1:1 等宽 · 斜体</th><th>2:1 等宽</th></tr></thead><tbody>WEIGHT_ROWS</tbody></table><p class="desc">【】标出常用的常规、斜体、粗体、粗斜体。两端的「直」「斜」取自 2:1 等宽的对应发行字款，汉字以直代斜。</p></div>
+<div class="panel"><h3>中文斜体可选</h3><table class="slants"><thead><tr><th></th><th>西文斜体 · 中文直立</th><th>西文斜体 · 中文倾斜</th></tr></thead><tbody>SLANT_ROWS</tbody></table><p class="desc">左列为发行版，右列取自单独构建的 Oblique Han 字款。切换由构建设置 chinese_italic 控制。</p></div>
+<div class="panel"><h3>省略号的位置与节距</h3><p class="single example">数学　⋯　⋯⋯　⋯⋯⋯　　 中文　…　……　　 英文　...　......</p><p class="desc">数学用 ⋯ 每格三点，点心间隔为 200 单位。中文连续输入两枚 …，默认由 calt 换用文楷居中点形；英文句点沿基线排列。</p></div>
+<footer class="foot"></footer></section>
+
+<section class="sheet feature"><header class="title"><h2>正体与斜体字形</h2><p>OpenType · 字母与数字的笔形</p></header>
+<p class="key">每行只切换所列标签。斜体样例使用实际斜体字款，粉色为关闭，绿色为开启。</p>
+LETTER_TABLE
+<footer class="foot"></footer></section>
+
+<section class="sheet feature spacious"><header class="title"><h2>符号与编程连字</h2><p>OpenType · 标点、箭头与运算符</p></header>
+<p class="key">点心零、传统 @ 和分笔的斜体连字均为本版默认外观。可在编辑器中单独启用相应特性。</p>
+SYMBOL_TABLE
+<footer class="foot"></footer></section>
+
+<section class="sheet feature languages"><header class="title"><h2>中文与排版特性</h2><p>OpenType · 标点、语言与数字位置</p></header>
+<p class="key">中文示例使用 2:1 等宽，以便看清格宽的变化。西里尔字形示例按俄语排版，再单独切换标签。</p>
+LAYOUT_TABLE
+<div class="panel writing"><h3>横排与竖排</h3><div class="writing-pair">
+<div><h4>横排 · 自左向右</h4><div class="horizontal-reading">天工开物。<br>（剖视图）</div></div>
+<div><h4>竖排 · 自右起列</h4><div class="vertical-reading">天工开物。<br>（剖视图）</div></div></div>
+<p class="desc">两栏均为 2:1 等宽，同字、同字号。竖排先读右列，再读左列，可对照句号的位置和括号的方向。</p></div>
+<footer class="foot"></footer></section>
+</main></body></html>

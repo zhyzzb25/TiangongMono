@@ -1,0 +1,1742 @@
+[
+  {
+    "name": "TiangongMonoDW-Light",
+    "weight": 300,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 386,
+      "vertical_stems": [
+        58,
+        58
+      ],
+      "crossbar": 58.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 856,
+      "vertical_stems": [
+        60
+      ],
+      "crossbar": 54.1341
+    },
+    "file": "TiangongMonoDW-Light.ttf",
+    "profile": "2to1",
+    "style": "Light",
+    "italic": false,
+    "maple_axis": 155,
+    "donor": "LXGWWenKaiMonoGB-Light.ttf",
+    "donor_stem": 60.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌭": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌖": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌓": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌒": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌯": {
+        "before": 49.0,
+        "reference": 49.0,
+        "finished": 49.0
+      },
+      "⌰": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⟂": {
+        "before": 58,
+        "reference": 58,
+        "finished": 58
+      },
+      "⌴": {
+        "before": 50,
+        "reference": 50,
+        "finished": 50
+      },
+      "⌵": {
+        "before": 80.0,
+        "reference": 80.0,
+        "finished": 80.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 45.0,
+        "finished": 45,
+        "gap": 115
+      }
+    }
+  },
+  {
+    "name": "TiangongMonoDW-LightItalic",
+    "weight": 300,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 510.2201,
+      "vertical_stems": [
+        57.5955,
+        58.4045
+      ],
+      "crossbar": 58.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 856,
+      "vertical_stems": [
+        60
+      ],
+      "crossbar": 54.1341
+    },
+    "file": "TiangongMonoDW-LightItalic.ttf",
+    "profile": "2to1",
+    "style": "Light",
+    "italic": true,
+    "maple_axis": 155,
+    "donor": "LXGWWenKaiMonoGB-Light.ttf",
+    "donor_stem": 60.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌭": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌖": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌓": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌒": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌯": {
+        "before": 49.0,
+        "reference": 49.0,
+        "finished": 49.0
+      },
+      "⌰": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⟂": {
+        "before": 58,
+        "reference": 58,
+        "finished": 58
+      },
+      "⌴": {
+        "before": 50,
+        "reference": 50,
+        "finished": 50
+      },
+      "⌵": {
+        "before": 80.0,
+        "reference": 80.0,
+        "finished": 80.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 45.0,
+        "finished": 45,
+        "gap": 115
+      }
+    }
+  },
+  {
+    "name": "TiangongMono-Light",
+    "weight": 300,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 386,
+      "vertical_stems": [
+        58,
+        58
+      ],
+      "crossbar": 58.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 523,
+      "vertical_stems": [
+        45
+      ],
+      "crossbar": 54.1628
+    },
+    "file": "TiangongMono-Light.ttf",
+    "profile": "1to1",
+    "style": "Light",
+    "italic": false,
+    "maple_axis": 155,
+    "donor": "LXGWWenKaiMonoGB-Light.ttf",
+    "donor_stem": 60.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 51.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌭": {
+        "before": 60.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌖": {
+        "before": 60.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌓": {
+        "before": 59.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌒": {
+        "before": 59.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌯": {
+        "before": 59.0,
+        "reference": 49.0,
+        "finished": 49.0
+      },
+      "⌰": {
+        "before": 60.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⟂": {
+        "before": 58,
+        "reference": 58,
+        "finished": 58
+      },
+      "⌴": {
+        "before": 60,
+        "reference": 50,
+        "finished": 50
+      },
+      "⌵": {
+        "before": 96.0,
+        "reference": 80.0,
+        "finished": 80.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 45.0,
+        "finished": 45,
+        "gap": 55
+      }
+    }
+  },
+  {
+    "name": "TiangongMono-LightItalic",
+    "weight": 300,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 510.2201,
+      "vertical_stems": [
+        57.5955,
+        58.4045
+      ],
+      "crossbar": 58.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 523,
+      "vertical_stems": [
+        45
+      ],
+      "crossbar": 54.1628
+    },
+    "file": "TiangongMono-LightItalic.ttf",
+    "profile": "1to1",
+    "style": "Light",
+    "italic": true,
+    "maple_axis": 155,
+    "donor": "LXGWWenKaiMonoGB-Light.ttf",
+    "donor_stem": 60.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 51.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌭": {
+        "before": 60.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌖": {
+        "before": 60.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌓": {
+        "before": 59.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌒": {
+        "before": 59.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌯": {
+        "before": 59.0,
+        "reference": 49.0,
+        "finished": 49.0
+      },
+      "⌰": {
+        "before": 60.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⟂": {
+        "before": 58,
+        "reference": 58,
+        "finished": 58
+      },
+      "⌴": {
+        "before": 60,
+        "reference": 50,
+        "finished": 50
+      },
+      "⌵": {
+        "before": 96.0,
+        "reference": 80.0,
+        "finished": 80.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 45.0,
+        "finished": 45,
+        "gap": 55
+      }
+    }
+  },
+  {
+    "name": "TiangongMonoDW-Regular",
+    "weight": 400,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 394,
+      "vertical_stems": [
+        66,
+        66
+      ],
+      "crossbar": 66.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 864.0,
+      "vertical_stems": [
+        68
+      ],
+      "crossbar": 62.1432
+    },
+    "file": "TiangongMonoDW-Regular.ttf",
+    "profile": "2to1",
+    "style": "Regular",
+    "italic": false,
+    "maple_axis": 209,
+    "donor": "LXGWWenKaiMonoGB-Regular.ttf",
+    "donor_stem": 70.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌭": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌖": {
+        "before": 60.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌓": {
+        "before": 60.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌒": {
+        "before": 60.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌯": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌰": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⟂": {
+        "before": 74,
+        "reference": 74,
+        "finished": 74
+      },
+      "⌴": {
+        "before": 59,
+        "reference": 59,
+        "finished": 59
+      },
+      "⌵": {
+        "before": 99.0,
+        "reference": 99.0,
+        "finished": 99.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 51.0,
+        "finished": 51,
+        "gap": 110
+      }
+    }
+  },
+  {
+    "name": "TiangongMonoDW-Italic",
+    "weight": 400,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 516.581,
+      "vertical_stems": [
+        65.4286,
+        66.5714
+      ],
+      "crossbar": 66.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 864.0,
+      "vertical_stems": [
+        68
+      ],
+      "crossbar": 62.1432
+    },
+    "file": "TiangongMonoDW-Italic.ttf",
+    "profile": "2to1",
+    "style": "Regular",
+    "italic": true,
+    "maple_axis": 209,
+    "donor": "LXGWWenKaiMonoGB-Regular.ttf",
+    "donor_stem": 70.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌭": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌖": {
+        "before": 60.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌓": {
+        "before": 60.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌒": {
+        "before": 60.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌯": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌰": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⟂": {
+        "before": 74,
+        "reference": 74,
+        "finished": 74
+      },
+      "⌴": {
+        "before": 59,
+        "reference": 59,
+        "finished": 59
+      },
+      "⌵": {
+        "before": 99.0,
+        "reference": 99.0,
+        "finished": 99.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 51.0,
+        "finished": 51,
+        "gap": 110
+      }
+    }
+  },
+  {
+    "name": "TiangongMono-Regular",
+    "weight": 400,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 394,
+      "vertical_stems": [
+        66,
+        66
+      ],
+      "crossbar": 66.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 529.0,
+      "vertical_stems": [
+        51
+      ],
+      "crossbar": 62.1714
+    },
+    "file": "TiangongMono-Regular.ttf",
+    "profile": "1to1",
+    "style": "Regular",
+    "italic": false,
+    "maple_axis": 209,
+    "donor": "LXGWWenKaiMonoGB-Regular.ttf",
+    "donor_stem": 70.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 60.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌭": {
+        "before": 72.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌖": {
+        "before": 72.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌓": {
+        "before": 72.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌒": {
+        "before": 72.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌯": {
+        "before": 72.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌰": {
+        "before": 72.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⟂": {
+        "before": 74,
+        "reference": 74,
+        "finished": 74
+      },
+      "⌴": {
+        "before": 72,
+        "reference": 59,
+        "finished": 59
+      },
+      "⌵": {
+        "before": 119.0,
+        "reference": 99.0,
+        "finished": 99.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 51.0,
+        "finished": 51,
+        "gap": 49
+      }
+    }
+  },
+  {
+    "name": "TiangongMono-Italic",
+    "weight": 400,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 516.581,
+      "vertical_stems": [
+        65.4286,
+        66.5714
+      ],
+      "crossbar": 66.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 529.0,
+      "vertical_stems": [
+        51
+      ],
+      "crossbar": 62.1714
+    },
+    "file": "TiangongMono-Italic.ttf",
+    "profile": "1to1",
+    "style": "Regular",
+    "italic": true,
+    "maple_axis": 209,
+    "donor": "LXGWWenKaiMonoGB-Regular.ttf",
+    "donor_stem": 70.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 60.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌭": {
+        "before": 72.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌖": {
+        "before": 72.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌓": {
+        "before": 72.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌒": {
+        "before": 72.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌯": {
+        "before": 72.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌰": {
+        "before": 72.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⟂": {
+        "before": 74,
+        "reference": 74,
+        "finished": 74
+      },
+      "⌴": {
+        "before": 72,
+        "reference": 59,
+        "finished": 59
+      },
+      "⌵": {
+        "before": 119.0,
+        "reference": 99.0,
+        "finished": 99.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 51.0,
+        "finished": 51,
+        "gap": 49
+      }
+    }
+  },
+  {
+    "name": "TiangongMonoDW-Medium",
+    "weight": 500,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 400,
+      "vertical_stems": [
+        74,
+        74
+      ],
+      "crossbar": 74.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 872.0,
+      "vertical_stems": [
+        76
+      ],
+      "crossbar": 70.1524
+    },
+    "file": "TiangongMonoDW-Medium.ttf",
+    "profile": "2to1",
+    "style": "Medium",
+    "italic": false,
+    "maple_axis": 264,
+    "donor": "LXGWWenKaiMonoGB-Regular.ttf",
+    "donor_stem": 70.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌭": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌖": {
+        "before": 66.0,
+        "reference": 66.0,
+        "finished": 66.0
+      },
+      "⌓": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌒": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌯": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌰": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⟂": {
+        "before": 84,
+        "reference": 84,
+        "finished": 84
+      },
+      "⌴": {
+        "before": 65,
+        "reference": 65,
+        "finished": 65
+      },
+      "⌵": {
+        "before": 112.0,
+        "reference": 112.0,
+        "finished": 112.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 57.0,
+        "finished": 57,
+        "gap": 104
+      }
+    }
+  },
+  {
+    "name": "TiangongMonoDW-MediumItalic",
+    "weight": 500,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 520.9508,
+      "vertical_stems": [
+        73.7873,
+        74.2127
+      ],
+      "crossbar": 74.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 872.0,
+      "vertical_stems": [
+        76
+      ],
+      "crossbar": 70.1524
+    },
+    "file": "TiangongMonoDW-MediumItalic.ttf",
+    "profile": "2to1",
+    "style": "Medium",
+    "italic": true,
+    "maple_axis": 264,
+    "donor": "LXGWWenKaiMonoGB-Regular.ttf",
+    "donor_stem": 70.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌭": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌖": {
+        "before": 66.0,
+        "reference": 66.0,
+        "finished": 66.0
+      },
+      "⌓": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌒": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌯": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌰": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⟂": {
+        "before": 84,
+        "reference": 84,
+        "finished": 84
+      },
+      "⌴": {
+        "before": 65,
+        "reference": 65,
+        "finished": 65
+      },
+      "⌵": {
+        "before": 112.0,
+        "reference": 112.0,
+        "finished": 112.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 57.0,
+        "finished": 57,
+        "gap": 104
+      }
+    }
+  },
+  {
+    "name": "TiangongMono-Medium",
+    "weight": 500,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 400,
+      "vertical_stems": [
+        74,
+        74
+      ],
+      "crossbar": 74.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 535.0,
+      "vertical_stems": [
+        57
+      ],
+      "crossbar": 70.18
+    },
+    "file": "TiangongMono-Medium.ttf",
+    "profile": "1to1",
+    "style": "Medium",
+    "italic": false,
+    "maple_axis": 264,
+    "donor": "LXGWWenKaiMonoGB-Regular.ttf",
+    "donor_stem": 70.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌭": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌖": {
+        "before": 80.0,
+        "reference": 66.0,
+        "finished": 66.0
+      },
+      "⌓": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌒": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌯": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌰": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⟂": {
+        "before": 84,
+        "reference": 84,
+        "finished": 84
+      },
+      "⌴": {
+        "before": 78,
+        "reference": 65,
+        "finished": 65
+      },
+      "⌵": {
+        "before": 134.0,
+        "reference": 112.0,
+        "finished": 112.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 57.0,
+        "finished": 57,
+        "gap": 44
+      }
+    }
+  },
+  {
+    "name": "TiangongMono-MediumItalic",
+    "weight": 500,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 520.9508,
+      "vertical_stems": [
+        73.7873,
+        74.2127
+      ],
+      "crossbar": 74.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 535.0,
+      "vertical_stems": [
+        57
+      ],
+      "crossbar": 70.18
+    },
+    "file": "TiangongMono-MediumItalic.ttf",
+    "profile": "1to1",
+    "style": "Medium",
+    "italic": true,
+    "maple_axis": 264,
+    "donor": "LXGWWenKaiMonoGB-Regular.ttf",
+    "donor_stem": 70.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌭": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌖": {
+        "before": 80.0,
+        "reference": 66.0,
+        "finished": 66.0
+      },
+      "⌓": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌒": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌯": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌰": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⟂": {
+        "before": 84,
+        "reference": 84,
+        "finished": 84
+      },
+      "⌴": {
+        "before": 78,
+        "reference": 65,
+        "finished": 65
+      },
+      "⌵": {
+        "before": 134.0,
+        "reference": 112.0,
+        "finished": 112.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 57.0,
+        "finished": 57,
+        "gap": 44
+      }
+    }
+  },
+  {
+    "name": "TiangongMonoDW-SemiBold",
+    "weight": 600,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 408,
+      "vertical_stems": [
+        82,
+        82
+      ],
+      "crossbar": 82.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 880,
+      "vertical_stems": [
+        84
+      ],
+      "crossbar": 78.1698
+    },
+    "file": "TiangongMonoDW-SemiBold.ttf",
+    "profile": "2to1",
+    "style": "SemiBold",
+    "italic": false,
+    "maple_axis": 325,
+    "donor": "LXGWWenKaiMonoGB-Medium.ttf",
+    "donor_stem": 82.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌭": {
+        "before": 69.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⌖": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌓": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌒": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌯": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌰": {
+        "before": 69.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⟂": {
+        "before": 92,
+        "reference": 92,
+        "finished": 92
+      },
+      "⌴": {
+        "before": 69,
+        "reference": 69,
+        "finished": 69
+      },
+      "⌵": {
+        "before": 123.0,
+        "reference": 123.0,
+        "finished": 123.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 63.0,
+        "finished": 63,
+        "gap": 99
+      }
+    }
+  },
+  {
+    "name": "TiangongMonoDW-SemiBoldItalic",
+    "weight": 600,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 527.327,
+      "vertical_stems": [
+        81.617,
+        82.383
+      ],
+      "crossbar": 82.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 880,
+      "vertical_stems": [
+        84
+      ],
+      "crossbar": 78.1698
+    },
+    "file": "TiangongMonoDW-SemiBoldItalic.ttf",
+    "profile": "2to1",
+    "style": "SemiBold",
+    "italic": true,
+    "maple_axis": 325,
+    "donor": "LXGWWenKaiMonoGB-Medium.ttf",
+    "donor_stem": 82.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌭": {
+        "before": 69.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⌖": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌓": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌒": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌯": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌰": {
+        "before": 69.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⟂": {
+        "before": 92,
+        "reference": 92,
+        "finished": 92
+      },
+      "⌴": {
+        "before": 69,
+        "reference": 69,
+        "finished": 69
+      },
+      "⌵": {
+        "before": 123.0,
+        "reference": 123.0,
+        "finished": 123.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 63.0,
+        "finished": 63,
+        "gap": 99
+      }
+    }
+  },
+  {
+    "name": "TiangongMono-SemiBold",
+    "weight": 600,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 408,
+      "vertical_stems": [
+        82,
+        82
+      ],
+      "crossbar": 82.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 541,
+      "vertical_stems": [
+        63
+      ],
+      "crossbar": 78.1471
+    },
+    "file": "TiangongMono-SemiBold.ttf",
+    "profile": "1to1",
+    "style": "SemiBold",
+    "italic": false,
+    "maple_axis": 325,
+    "donor": "LXGWWenKaiMonoGB-Medium.ttf",
+    "donor_stem": 82.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌭": {
+        "before": 82.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⌖": {
+        "before": 82.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌓": {
+        "before": 81.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌒": {
+        "before": 81.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌯": {
+        "before": 82.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌰": {
+        "before": 81.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⟂": {
+        "before": 92,
+        "reference": 92,
+        "finished": 92
+      },
+      "⌴": {
+        "before": 81,
+        "reference": 69,
+        "finished": 69
+      },
+      "⌵": {
+        "before": 146.01,
+        "reference": 123.0,
+        "finished": 123.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 63.0,
+        "finished": 63,
+        "gap": 38
+      }
+    }
+  },
+  {
+    "name": "TiangongMono-SemiBoldItalic",
+    "weight": 600,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 527.327,
+      "vertical_stems": [
+        81.617,
+        82.383
+      ],
+      "crossbar": 82.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 541,
+      "vertical_stems": [
+        63
+      ],
+      "crossbar": 78.1471
+    },
+    "file": "TiangongMono-SemiBoldItalic.ttf",
+    "profile": "1to1",
+    "style": "SemiBold",
+    "italic": true,
+    "maple_axis": 325,
+    "donor": "LXGWWenKaiMonoGB-Medium.ttf",
+    "donor_stem": 82.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌭": {
+        "before": 82.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⌖": {
+        "before": 82.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌓": {
+        "before": 81.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌒": {
+        "before": 81.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌯": {
+        "before": 82.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌰": {
+        "before": 81.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⟂": {
+        "before": 92,
+        "reference": 92,
+        "finished": 92
+      },
+      "⌴": {
+        "before": 81,
+        "reference": 69,
+        "finished": 69
+      },
+      "⌵": {
+        "before": 146.01,
+        "reference": 123.0,
+        "finished": 123.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 63.0,
+        "finished": 63,
+        "gap": 38
+      }
+    }
+  },
+  {
+    "name": "TiangongMonoDW-Bold",
+    "weight": 700,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 414,
+      "vertical_stems": [
+        90,
+        90
+      ],
+      "crossbar": 90.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 888,
+      "vertical_stems": [
+        92
+      ],
+      "crossbar": 86.1694
+    },
+    "file": "TiangongMonoDW-Bold.ttf",
+    "profile": "2to1",
+    "style": "Bold",
+    "italic": false,
+    "maple_axis": 400,
+    "donor": "LXGWWenKaiMonoGB-Medium.ttf",
+    "donor_stem": 82.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌭": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌖": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌓": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌒": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌯": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌰": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⟂": {
+        "before": 100,
+        "reference": 100,
+        "finished": 100
+      },
+      "⌴": {
+        "before": 72,
+        "reference": 72,
+        "finished": 72
+      },
+      "⌵": {
+        "before": 132.0,
+        "reference": 132.0,
+        "finished": 132.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 69.0,
+        "finished": 69,
+        "gap": 94
+      }
+    }
+  },
+  {
+    "name": "TiangongMonoDW-BoldItalic",
+    "weight": 700,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 533.1499,
+      "vertical_stems": [
+        89.5682,
+        90.4318
+      ],
+      "crossbar": 90.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 888,
+      "vertical_stems": [
+        92
+      ],
+      "crossbar": 86.1694
+    },
+    "file": "TiangongMonoDW-BoldItalic.ttf",
+    "profile": "2to1",
+    "style": "Bold",
+    "italic": true,
+    "maple_axis": 400,
+    "donor": "LXGWWenKaiMonoGB-Medium.ttf",
+    "donor_stem": 82.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌭": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌖": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌓": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌒": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌯": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌰": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⟂": {
+        "before": 100,
+        "reference": 100,
+        "finished": 100
+      },
+      "⌴": {
+        "before": 72,
+        "reference": 72,
+        "finished": 72
+      },
+      "⌵": {
+        "before": 132.0,
+        "reference": 132.0,
+        "finished": 132.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 69.0,
+        "finished": 69,
+        "gap": 94
+      }
+    }
+  },
+  {
+    "name": "TiangongMono-Bold",
+    "weight": 700,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 414,
+      "vertical_stems": [
+        90,
+        90
+      ],
+      "crossbar": 90.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 547,
+      "vertical_stems": [
+        69
+      ],
+      "crossbar": 86.1456
+    },
+    "file": "TiangongMono-Bold.ttf",
+    "profile": "1to1",
+    "style": "Bold",
+    "italic": false,
+    "maple_axis": 400,
+    "donor": "LXGWWenKaiMonoGB-Medium.ttf",
+    "donor_stem": 82.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 71.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌭": {
+        "before": 85.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌖": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌓": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌒": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌯": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌰": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⟂": {
+        "before": 100,
+        "reference": 100,
+        "finished": 100
+      },
+      "⌴": {
+        "before": 86,
+        "reference": 72,
+        "finished": 72
+      },
+      "⌵": {
+        "before": 159.0,
+        "reference": 132.0,
+        "finished": 132.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 69.0,
+        "finished": 69,
+        "gap": 33
+      }
+    }
+  },
+  {
+    "name": "TiangongMono-BoldItalic",
+    "weight": 700,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 533.1499,
+      "vertical_stems": [
+        89.5682,
+        90.4318
+      ],
+      "crossbar": 90.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 547,
+      "vertical_stems": [
+        69
+      ],
+      "crossbar": 86.1456
+    },
+    "file": "TiangongMono-BoldItalic.ttf",
+    "profile": "1to1",
+    "style": "Bold",
+    "italic": true,
+    "maple_axis": 400,
+    "donor": "LXGWWenKaiMonoGB-Medium.ttf",
+    "donor_stem": 82.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 71.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌭": {
+        "before": 85.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌖": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌓": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌒": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌯": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌰": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⟂": {
+        "before": 100,
+        "reference": 100,
+        "finished": 100
+      },
+      "⌴": {
+        "before": 86,
+        "reference": 72,
+        "finished": 72
+      },
+      "⌵": {
+        "before": 159.0,
+        "reference": 132.0,
+        "finished": 132.0
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 69.0,
+        "finished": 69,
+        "gap": 33
+      }
+    }
+  }
+]

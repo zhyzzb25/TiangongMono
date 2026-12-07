@@ -2,544 +2,353 @@
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>天工等宽 (Tiangong Mono) 字体展示</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>天工等宽 v1.003 · Tiangong Mono 与 Tiangong Mono DW</title>
     <style>
-        /* --- 字体定义 --- */
-        /* @font-face {
-            font-family: 'Tiangong Mono';
-            src: url('TiangongMono-Regular.ttf') format('truetype');
-            font-weight: 400; font-style: normal;
-        }
-        @font-face {
-            font-family: 'Tiangong Mono';
-            src: url('TiangongMono-Italic.ttf') format('truetype');
-            font-weight: 400; font-style: italic;
-        }
-        @font-face {
-            font-family: 'Tiangong Mono';
-            src: url('TiangongMono-Bold.ttf') format('truetype');
-            font-weight: 700; font-style: normal;
-        }
-        @font-face {
-            font-family: 'Tiangong Mono';
-            src: url('TiangongMono-BoldItalic.ttf') format('truetype');
-            font-weight: 700; font-style: italic;
-        } */
-
-        /* --- 基础样式与布局 --- */
         :root {
-            --bg-color: #1e1e2e; --text-color: #cdd6f4; --header-color: #cba6f7;
-            --accent-color: #89b4fa; --code-bg: #11111b; --border-color: #45475a;
-            --grid-color: rgba(69, 71, 90, 0.6);
-            --green-color: #a6e3a1; --red-color: #f38ba8; --yellow-color: #f9e2af;
+            color-scheme: dark;
+            --bg: #1e1e2e; --panel: #171723; --ink: #dedff1; --muted: #b1b1ca;
+            --line: #48485d; --accent: #cba6f7; --blue: #9dc5ff; --grid: #464658;
+            --sample: TG-single; font: 16px/1.65 system-ui, sans-serif;
         }
-        html { scroll-behavior: smooth; }
-        body {
-            font-family: 'Tiangong Mono', '霞鹜文楷等宽 GB', 'Maple Mono NF CN', monospace;
-            background-color: var(--bg-color); color: var(--text-color); margin: 0;
-            padding: 40px 20px; display: flex; justify-content: center;
-            line-height: 1.7; font-weight: 400;
+        * { box-sizing: border-box }
+        body { margin: 0; background: var(--bg); color: var(--ink) }
+        .poster-container { max-width: 72rem; margin: auto; padding: 2.5rem clamp(1rem,4vw,3rem) }
+        h1,h2,h3,p { margin: 0 0 .65rem }
+        h1 { color: var(--accent); font-size: clamp(2.5rem,7vw,4.6rem); line-height: 1.15 }
+        h2 { margin-top: 2.6rem; padding-bottom: .4rem; border-bottom: 1px solid var(--line); font-size: 1.55rem }
+        h3 { font-size: 1.04rem; color: var(--blue) }
+        header { padding-bottom: 1.3rem; border-bottom: 1px solid var(--line) }
+        header p { color: var(--muted); margin: .6rem 0 }
+        nav,.controls,.links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center }
+        a { color: var(--blue); text-underline-offset: .2em }
+        label { display: inline-flex; align-items: center; gap: .4rem }
+        select,input,button { color: var(--ink); background: var(--panel); font: inherit; border: 1px solid var(--line); border-radius: .35rem; padding: .3rem .6rem; max-width: 100% }
+        input[type=checkbox] { accent-color: var(--accent) }
+        :focus-visible { outline: 2px solid var(--blue); outline-offset: 3px }
+        .controls { margin: .9rem 0 }
+        .note,footer { color: var(--muted); font-size: .9rem }
+        .sample,pre, .grid-overlay-container,.sample-cell,.trial-line,.vertical, .weight-italic-pair {
+            font-family: var(--sample),monospace; font-synthesis: none;
         }
-        .poster-container { max-width: 1000px; width: 100%; }
-
-        /* --- 元素样式 --- */
-        h1, h2 { text-align: center; margin: 0; padding: 0; letter-spacing: 1px; }
-        h1 { font-size: 3.5em; font-weight: 700; color: var(--header-color); margin-bottom: 10px; }
-        .tagline { text-align: center; font-size: 2.0em; color: var(--accent-color); margin-bottom: 40px; font-weight: 500; }
-        h2 { font-size: 2.0em; font-weight: 600; color: var(--header-color); margin-top: 40px; margin-bottom: 20px; border-bottom: 2px solid var(--border-color); padding-bottom: 5px; }
-        ul { list-style: none; padding-left: 0; }
-        li::before { content: '»'; color: var(--accent-color); margin-right: 12px; font-weight: 700; }
-
-        /* --- 代码与图示块样式 --- */
-        pre {
-            background-color: var(--code-bg); border: 1px solid var(--border-color);
-            border-radius: 8px; padding-top: 40px; padding-bottom: 40px; padding-left: 135px; overflow-x: auto;
-            font-size: 1.4em; line-height: 1.6;
-            font-variant-ligatures: common-ligatures; -webkit-font-variant-ligatures: common-ligatures;
+        pre, .panel, .width-card, .glyph-showcase-wrapper, .weight-italic-pair {
+            background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; padding: 1rem;
         }
-        code { font-family: 'Tiangong Mono', monospace; }
-
-
-        /* --- 字形预览与网格 (最终完美对齐方案) --- */
-        .glyph-showcase-wrapper {
-            background-color: var(--code-bg);
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
-            padding: 20px;
-        }
-        .glyph-showcase {
-            display: grid;
-            grid-template-columns: auto 1fr;
-            gap: 15px 20px;
-            align-items: start;
-        }
-        .glyph-showcase .label {
-            font-size: 1em;
-            font-weight: 500;
-            color: var(--accent-color);
-            text-align: right;
-            padding-top: 0.1em;
-        }
-
-        .grid-overlay-container {
-            position: relative;
-            font-size: 2.5em;
-            line-height: 1.2;
-            /* 确保容器不会因为外部布局而收缩 */
-            display: inline-block;
-        }
-
-        .grid-layer {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-        .grid-layer table {
-            width: 100%;
-            height: 100%;
-            border-collapse: collapse;
-            /* 关键1: 固定表格布局，确保列宽严格均分 */
-            table-layout: fixed;
-        }
-        .grid-layer td {
-            border: 0.5pt solid var(--grid-color);
-            padding: 0;
-        }
-
-        .text-layer {
-            position: relative;
-            z-index: 2;
-            color: var(--text-color);
-            background-color: transparent;
-            white-space: pre-wrap;
-            word-break: break-all;
-            
-            /* 关键2: 使用 transform 进行精确的视觉居中微调 */
-            transform: translate(0.0em, 0.0em);
-        }
-
-        /* --- 特性与权重展示 --- */
-        .feature-card { background-color: var(--code-bg); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; }
-        .weight-italic-pair { display: flex; justify-content: space-between; align-items: center; margin-bottom: 5px; font-size: 2.0em; }
-        .weight-italic-pair .italic { font-style: italic; color: #f5c2e7; }
-
-        /* --- OpenType 特性对比 --- */
-        .opentype-table { width: 100%; border-collapse: collapse; }
-        .opentype-table th { border: 1px solid var(--border-color); padding: 1px; text-align: center; font-size: 1.0em; }
-        .opentype-table td { border: 1px solid var(--border-color); padding: 1px; text-align: center; font-size: 0.7em; }
-        .opentype-table th { color: var(--accent-color); font-weight: 600; }
-        .opentype-table td:first-child { width: 135px; font-size: 0.7em; color: var(--text-color); }
-        /* .ot-def { font-feature-settings: "calt" on, "zero" on, "cv01" on, "cv02" off, "cv03" on, "cv04" off, "cv05" off, "cv06" off, "cv07" on, "cv08" off, "cv09" off, "cv10" on, "cv31" off, "cv32" off, "cv33" off, "cv34" off, "cv35" on, "cv36" off, "cv37" off, "cv38" off, "cv39" off, "cv40" on, "cv41" off, "cv42" off, "cv43" on, "cv61" off, "cv62" off, "cv63" off, "cv64" off, "cv65" off, "ss01" off, "ss02" off, "ss03" off, "ss04" off, "ss05" off, "ss06" on, "ss07" off, "ss08" off, "ss09" off, "ss10" off, "ss11" off; color: var(--yellow-color); } */
-        .ot-def { color: var(--yellow-color); }
-        /* .ot-off { font-feature-settings: "calt" on, "zero" off, "cv01" off, "cv02" off, "cv03" off, "cv04" off, "cv05" off, "cv06" off, "cv07" off, "cv08" off, "cv09" off, "cv10" off, "cv31" off, "cv32" off, "cv33" off, "cv34" off, "cv35" off, "cv36" off, "cv37" off, "cv38" off, "cv39" off, "cv40" off, "cv41" off, "cv42" off, "cv43" off, "cv61" off, "cv62" off, "cv63" off, "cv64" off, "cv65" off, "ss01" off, "ss02" off, "ss03" off, "ss04" off, "ss05" off, "ss06" off, "ss07" off, "ss08" off, "ss09" off, "ss10" off, "ss11" off; color: var(--red-color); } */
-        .ot-off { color: var(--red-color); }
-        /* .ot-on { font-feature-settings: "calt" on, "zero" off, "cv01" off, "cv02" off, "cv03" off, "cv04" off, "cv05" off, "cv06" off, "cv07" off, "cv08" off, "cv09" off, "cv10" off, "cv31" off, "cv32" off, "cv33" off, "cv34" off, "cv35" off, "cv36" off, "cv37" off, "cv38" off, "cv39" off, "cv40" off, "cv41" off, "cv42" off, "cv43" off, "cv61" off, "cv62" off, "cv63" off, "cv64" off, "cv65" off, "ss01" off, "ss02" off, "ss03" off, "ss04" off, "ss05" off, "ss06" off, "ss07" off, "ss08" off, "ss09" off, "ss10" off, "ss11" off; color: var(--green-color); } */
-        .ot-on { color: var(--green-color); }
-
-        /* --- 页脚 --- */
-        .footer { text-align: center; margin-top: 20px; padding-top: 0px; margin-bottom: 0px; padding-bottom: 0px; border-top: 1px solid var(--border-color); color: var(--border-color); font-size: 1.0em; }
-
-        /* --- 参考字体 --- */
-        .XWMonoGB-font { font-family: '霞鹜文楷等宽 GB', 'Tiangong Mono', 'Maple Mono NF CN', monospace; }
-        .MapleMonoNF-font { font-family: 'Maple Mono NF CN', 'Tiangong Mono', '霞鹜文楷等宽 GB', monospace; }
-
-        /* =================================================================== */
-        /* =================== 打印样式与分页控制 (Print Styles) =================== */
-        /* =================================================================== */
+        pre { overflow-x: auto; font-size: clamp(.96rem,2vw,1.35rem); line-height: 1.48 }
+        pre code { font-family: inherit }
+        .drawing-note { display:inline-block; width:38ch }
+        .widths { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(18rem,100%),1fr)); gap: .9rem }
+        .width-card { overflow-x: auto }
+        .ruler,.grid-overlay-container { background-image: repeating-linear-gradient(to right,var(--grid) 0 1px,transparent 1px 1ch); border-bottom: 1px solid var(--grid) }
+        .ruler { font-size: 1.5rem; width: max-content; white-space: pre; line-height: 1.5 }
+        .glyph-showcase-wrapper { overflow-x: auto }
+        .glyph-showcase { display:grid; grid-template-columns: max-content max-content; gap:.55rem 1rem; align-items: baseline }
+        .glyph-showcase .label { color:var(--blue); font-size:.9rem }
+        .grid-overlay-container { font-size:clamp(1.35rem,2.7vw,2.05rem); width:max-content; min-width:29ch; white-space:pre; line-height:1.35 }
+        .weight-italic-pair,.trial-line { overflow-wrap:anywhere; font-size:clamp(1.4rem,3.5vw,2rem) }
+        .weight-italic-pair i,.trial-line i { color:#f5c2e7 }
+        .vertical { writing-mode:vertical-rl; font-size:1.45rem; height:7em; margin:.6rem 0 }
+        .trial-text { width:100%; padding:.45rem .6rem }
+        .trial-line { margin:.45rem 0; white-space:pre-wrap }
+        .trial-code { color:var(--muted); overflow-wrap:anywhere }
+        .table-wrap { overflow:auto }
+        table { width:100%; border-collapse:collapse }
+        th,td { text-align:left; vertical-align:top; padding:.6rem .55rem; border-bottom:1px solid var(--line) }
+        th { color:var(--blue) }
+        .feature-name { min-width:14rem; max-width:23rem }
+        .feature-name small { display:block; color:var(--muted); font-weight:400 }
+        .feature-name code { color:var(--ink) }
+        .sample-cell { font-size:1.2rem; line-height:1.5; white-space:pre-wrap; min-width:6rem }
+        .sample-cell:last-child { color:#a6e3a1 }
+        footer { border-top:1px solid var(--line); margin-top:2rem; padding-top:1rem }
         @media print {
-            /* --- 基础与布局调整 --- */
-            /* body { */
-                /* 打印时移除内外边距，让内容占满页面 */
-                /* padding: 20px;
-                margin: 0; */
-                /* 打印时使用更适合纸张的字体大小 */
-                /* font-size: 10pt;  */
-            /* } */
-
-            /* .poster-container { */
-                /* 移除最大宽度限制，让内容适应纸张宽度 */
-                /* max-width: none;
-                width: 100%; */
-                /* 移除阴影等不必要的装饰 */
-                /* box-shadow: none;
-                border: none; */
-            /* } */
-
-            /* --- 1. 解决表格分页时表头重复的问题 --- */
-            /* .opentype-table thead { */
-                /* 将 thead 视为普通行组，而不是页眉 */
-                /* display: table-row-group; */
-            /* } */
-
-            /* --- 2. 在关键节点前强制分页 --- */
-            /* 为需要分页的元素添加 .page-break-before 类 */
-            .page-break-before {
-                break-before: page; 
-                page-break-before: page; 
-            }
-            
-            /* 在页脚前也插入一个分页符 */
-            /* .footer {
-                break-before: page;
-                page-break-before: page;
-            } */
-
-            /* --- 3. 防止元素内部被切断 --- */
-            /* 避免这些容器被分页符从中间截断 */
-            /* .feature-card,
-            .glyph-showcase-wrapper,
-            pre {
-                break-inside: avoid;
-                page-break-inside: avoid;
-            } */
-
-            /* 同样，避免表格的某一行被切断 */
-            /* .opentype-table tr {
-                break-inside: avoid;
-                page-break-inside: avoid;
-            } */
+            :root { color-scheme:light; --bg:white; --panel:white; --ink:#151520; --accent:#222; --blue:#313146; --muted:#484852; --line:#ccc; --grid:#ccc }
+            .poster-container { max-width:none; padding:0 } nav,.controls,.links,.screen-only { display:none }
+            .page-break-before { break-before:page }
+            .table-wrap,pre,.glyph-showcase-wrapper { overflow:visible }
+            .ruler,.grid-overlay-container { print-color-adjust:exact }
+            tr,.width-card { break-inside:avoid } th,td { padding:.25rem } .sample-cell { font-size:.9rem }
+            .sample-cell:last-child,.weight-italic-pair i,.trial-line i { color:#222 }
         }
-
     </style>
 </head>
 <body>
-
     <div class="poster-container">
-
         <header>
             <h1>天工等宽</h1>
-            <p class="tagline">Tiangong Mono · 为现代工程制图而生@ZHY</p>
+            <p>Tiangong Mono · v1.003 · 为现代工程制图而生 @ZHY</p>
+            <nav aria-label="本页目录"><a href="#widths">字宽与设计</a><a href="#glyphs">字形预览</a><a href="#weights">字重与斜体</a><a href="#features">OpenType 特性</a><a href="dist/v1.003/Print-specimen.html">六页静态样张</a><a href="dist/v1.003/Print-specimen.pdf">A3 PDF</a></nav>
         </header>
 
         <main>
-            <pre><code><span style="color: #cba6f7;">// 设计说明</span>
-1. 本字体综合了GB/T 14691-93《技术制图——字体》与现代等宽字体的新特点。
-2. 国家标准规定汉字为长仿宋体，本字体改为了霞鹜文楷，风格非常近似但更接近无衬线字体。
-3. 西文字符采用Maple Mono风格统一，融合Nerd Fonts，显示多种图标。
-4. 国标规定汉字宽高比1/√2，字母数字约6/14，本字体统一为0.6，真1:1等宽。
-5. 继承Maple Mono所有OpenType特性，切换部分特性开关提高制图辨识度。
-6. 依照国标所规定的，字母数字可以使用直体或斜体，汉字均为直体。并提供5种平衡的字重。
-</code></pre>
-
+            <section id="widths">
+                <h2>字宽与设计</h2>
+                <p>西文取自 Maple Mono v8.0-beta.4，含单格 Nerd Fonts 图标；中文取自霞鹜文楷等宽 GB v1.530。设计参考 GB/T 14691-93《技术制图——字体》，以字格对齐尺寸、公差和中西文标注。</p>
+                <p>原设计以制图中的长仿宋为参照，比较过汉字宽高比 1/√2 与字母数字约 6/14 的比例。成品另提供以下两种字格，便于在紧凑标注和常规中西文混排之间选择。</p>
+                <p>底纹的一格是一位西文数字的前进宽度。上下两行的竖线对齐。左栏一个 0 对一个「十」，右栏两个 0 对一个「十」。</p>
+                <div class="widths">
+                    <article class="width-card"><h3>Tiangong Mono · 真等宽 1:1</h3>
+                        <div class="ruler sample" style="--sample:TG-single">|0|0|0|0|<br>|十|A|十|B|</div>
+                        <p>西文与汉字各占 600。汉字横向收窄并校准竖笔。逗号、句号、括号等使用同字重文楷的原形，靠字格的相应一侧排放。</p></article>
+                    <article class="width-card"><h3>Tiangong Mono DW · 常规等宽 2:1</h3>
+                        <div class="ruler sample" style="--sample:TG-double">|00|0|00|0|<br>|十|A|十|B|</div>
+                        <p>西文 600，汉字 1200。DW 为 Double Width。文楷字形保持纵横比例，在双格中居中。</p></article>
+                </div>
+                <p class="note">以上数值以 1000 单位/em 计。字宽指排下一个字前的前进距离，笔画两侧的留白也计入其中。</p>
+                <div class="controls"><label>后续字样使用
+                    <select id="family"><option value="single">Tiangong Mono · 1:1</option><option value="double">Tiangong Mono DW · 2:1</option></select>
+                </label><span class="note" id="font-status" role="status"></span></div>
+            </section>
+            <h2>工程图示与代码</h2>
             <pre><code><span style="color: #cba6f7;">// 工程图示</span>
 |◀─────<span style="color: #f9e2af;"> 120 ±0.1 </span>─────▶|◀─<span style="color: #f9e2af;"> Ø60 H7/g6 </span>─▶|
 |         ┌─<span style="color: #f9e2af;"> R1.5 </span>     |               |
 |         ▼            |               |
 +---------+------------+---------------+
-| 技术要求：                                |
-| 1. 未注公差尺寸按GB/T 1804-m。               |
-| 2. 材料：45#钢，调质处理。                     |
-| 3. 表面粗糙度 Ra3.2。                      |
+|<span class="drawing-note"> 技术要求：</span>|
+|<span class="drawing-note"> 1. 未注公差尺寸按GB/T 1804-m。</span>|
+|<span class="drawing-note"> 2. 材料：45#钢，调质处理。</span>|
+|<span class="drawing-note"> 3. 表面粗糙度 Ra3.2。</span>|
 +--------------------------------------+</code></pre>
             
             <pre style="margin-top: 20px;"><code><span style="color: #cba6f7;">// 代码示例</span>
 <span style="color: #89b4fa;">const</span> <span style="color: #94e2d5;">point</span> = { <span style="color: #94e2d5;">x</span>: <span style="color: #fab387;">10</span>, <span style="color: #94e2d5;">y</span>: <span style="color: #fab387;">20.5</span> };
 <span style="color: #f9e2af;">if</span> (point.<span style="color: #94e2d5;">x</span> >= <span style="color: #fab387;">0</span>) { <span style="color: #cba6f7;"><i>// -> 检查坐标</i></span> }</code></pre>
 
-            <section>
-                <h2 class="page-break-before">字形预览</h2>
-                <!-- HTML 结构已彻底重构 -->
-                <div class="glyph-showcase-wrapper">
-                    <div class="glyph-showcase">
-                        <div class="label">汉字</div>
-                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
-                            <div class="grid-layer"></div>
-                            <div class="text-layer">天工开物 万码奔腾 图形绘制 数据结构</div>
-                        </div>
-                        <div class="label"></div>
-                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
-                            <div class="grid-layer"></div>
-                            <div class="text-layer">字体工整 笔画清楚 间隔均匀 排列整齐</div>
-                        </div>
-
-                        <div class="label">字母</div>
-                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
-                            <div class="grid-layer"></div>
-                            <div class="text-layer">abcdefghi jklmnopqr stuvwxyz</div>
-                        </div>
-                        <div class="label"></div>
-                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
-                            <div class="grid-layer"></div>
-                            <div class="text-layer">ABCDEFGHI JKLMNOPQR STUVWXYZ</div>
-                        </div>
-
-                        <div class="label">数字</div>
-                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
-                            <div class="grid-layer"></div>
-                            <div class="text-layer">0123456789</div>
-                        </div>
-
-                        <div class="label">字符</div>
-                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
-                            <div class="grid-layer"></div>
-                            <div class="text-layer">。，、：；《（【｛‘“！？……——</div>
-                        </div>
-                        <div class="label"></div>
-                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
-                            <div class="grid-layer"></div>
-                            <div class="text-layer">.,\:;&lt;([{'&quot;!?…*-_</div>
-                        </div>
-                        
-                        <div class="label">易混淆字符</div>
-                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
-                            <div class="grid-layer"></div>
-                            <div class="text-layer">i1lLI DOQØ0o 2Zz 5S$ 8B&amp; g9q</div>
-                        </div>
-                        
-                        <div class="label">图标</div>
-                        <div class="grid-overlay-container" data-cols="29" data-rows="1">
-                            <div class="grid-layer"></div>
-                            <div class="text-layer">        󰻬 󰽉</div>
-                        </div>
-                    </div>
-                </div>
+            <section id="glyphs"><h2 class="page-break-before">字形预览</h2>
+                <div class="glyph-showcase-wrapper"><div class="glyph-showcase">
+                    <div class="label">汉字</div><div class="grid-overlay-container">天工开物 万码奔腾 图形绘制 数据结构</div>
+                    <div class="label"></div><div class="grid-overlay-container">字体工整 笔画清楚 间隔均匀 排列整齐</div>
+                    <div class="label">字母</div><div class="grid-overlay-container">abcdefghi jklmnopqr stuvwxyz</div>
+                    <div class="label"></div><div class="grid-overlay-container">ABCDEFGHI JKLMNOPQR STUVWXYZ</div>
+                    <div class="label">数字</div><div class="grid-overlay-container">0123456789</div>
+                    <div class="label">字符</div><div class="grid-overlay-container">。，、：；《（【｛‘“！？……——</div>
+                    <div class="label"></div><div class="grid-overlay-container">.,\:;&lt;([{'&quot;!?…*-_</div>
+                    <div class="label">工程符号</div><div class="grid-overlay-container">⏥⌭⌖⌓⌒⌯⌰⟂⌴⌵　10㎜　10mm</div>
+                    <div class="label">易混淆字符</div><div class="grid-overlay-container">i1lLI DOQØ0o 2Zz 5S$ 8B&amp; g9q</div>
+                    <div class="label">图标</div><div class="grid-overlay-container">        󰻬 󰽉</div>
+                </div></div>
             </section>
-            
-            <section>
+            <section id="weights">
                 <h2>字重与斜体</h2>
-                <div class="feature-card">
-                    <div class="weight-italic-pair" style="font-weight: 300;">
-                        <span>（细体）&emsp;&emsp; Light</span>
-                        <span class="italic">Light Italic &emsp;（细斜体）</span>
-                    </div>
-                    <hr style="border-color: var(--border-color); border-style: dashed; margin: 10px 0;">
-                    <div class="weight-italic-pair" style="font-weight: 400;">
-                        <span>【常规】&emsp;&emsp; Regular</span>
-                        <span class="italic">Italic &emsp;&emsp;【斜体】</span>
-                    </div>
-                    <hr style="border-color: var(--border-color); border-style: dashed; margin: 10px 0;">
-                    <div class="weight-italic-pair" style="font-weight: 500;">
-                        <span>（中等）&emsp;&emsp; Medium</span>
-                        <span class="italic">Medium Italic &emsp;（中斜体）</span>
-                    </div>
-                    <hr style="border-color: var(--border-color); border-style: dashed; margin: 10px 0;">
-                    <div class="weight-italic-pair" style="font-weight: 600;">
-                        <span>（半粗体）&emsp; SemiBold</span>
-                        <span class="italic">SemiBold Italic （半粗斜体）</span>
-                    </div>
-                    <hr style="border-color: var(--border-color); border-style: dashed; margin: 10px 0;">
-                    <div class="weight-italic-pair" style="font-weight: 700;">
-                        <span>【粗体】&emsp;&emsp; Bold</span>
-                        <span class="italic">Bold Italic &emsp;【粗斜体】</span>
-                    </div>
-                    <p style="text-align:center; color: var(--border-color); font-size: 2.0em; margin-top: 5px; margin-bottom: 2px;">
-                        (包含五个字重及对应斜体，汉字以直代斜)
-                    </p>
-                </div>
+                <p>每个家族各有五档字重，每档含正体和西文斜体。此版的斜体保留直立汉字，便于对齐工程标注。</p>
+                <div class="controls"><label>字重 <select id="weight">
+                    <option value="300">Light · 300</option><option selected value="400">Regular · 400</option><option value="500">Medium · 500</option><option value="600">SemiBold · 600</option><option value="700">Bold · 700</option>
+                </select></label><a href="dist/v1.003/Weight-specimen.html">并排查看五档与两种字宽</a></div>
+                <div class="weight-italic-pair" id="weight-sample"><div>H十H　尺寸：⌀60㎜　【】〖〗　⌖⌭⌴⌵　⋯⋯</div><i>H十H　尺寸：⌀60㎜　【】〖〗　⌖⌭⌴⌵　⋯⋯</i></div>
+                <p>工程符号使用 Iosevka 的直立轮廓，真等宽占一格，DW 占两格。单位字符 ㎜ 由本款 Maple 正体的两个小写 m 合成，普通 mm 仍是两个独立字母。两家族按代表笔画校准粗细。</p>
+                <h3 style="margin-top:1.2rem">字体内置预览文字</h3>
+                <p class="sample" lang="zh-CN">"不以规矩，不能成方圆。" ——《孟子·离娄上》</p>
+                <p class="sample" lang="en">The quick brown fox jumps over the lazy dog.</p>
+                <h3 style="margin-top:1.2rem">中文竖排与省略号</h3>
+                <p class="sample">数学居中省略号　⋯　⋯⋯　⋯⋯⋯</p>
+                <p>U+22EF 的点距直接写入字形。每字符前进 600，单个与连续输入的点距均为 200，关闭 calt 也等距。</p>
+                <div class="vertical">《天工》「十」。<br>图一，标注……</div>
+                <p>横排单个 <span class="sample">…</span> 默认取 Maple；连续两个 <span class="sample">……</span> 在 calt 开启时改用文楷居中字形。<span class="sample">⋯</span> 是 Maple 的数学居中省略号，<span class="sample">...</span> 是三个英文句点。竖排的括号、句读与省略号由 vert 调用文楷竖排字形。</p>
+                <a href="dist/v1.003/Regular-specimen.html#ellipsis">对照三点与六点的来源、占格及竖排</a>
             </section>
-
-            <section>
+            <section id="features">
                 <h2 class="page-break-before">OpenType 特性</h2>
-                <div class="feature-card">
-                    <table class="opentype-table js-opentype-features">
-                        <thead>
-                            <tr>
-                                <th>特性 (Tag)</th>
-                                <th>默认 (Default)</th>
-                                <th>关闭 (Off)</th>
-                                <th>启用 (On)</th>
-                            </tr>
-                        </thead>
-                        <!-- 关键: 这个 tbody 将由 JS 动态填充 -->
-                        <tbody></tbody>
-                    </table>
+                <h3>组合试排</h3>
+                <p>勾选特性，观察同一段文字在正体和斜体中的变化。可以单独打开 cv69 看 @，或关闭 calt 再打开 ss06 看斜体 ff。</p>
+                <div class="panel">
+                    <label for="trial-text">试排文字</label>
+                    <input class="trial-text" id="trial-text" value="@ ~@　0O　i í　J7　|&gt;　al ull ff ﬀ　… ……">
+                    <div id="switches" class="controls" role="group" aria-label="组合特性"></div>
+                    <div class="trial-line" id="trial-upright"></div><div class="trial-line"><i id="trial-italic"></i></div>
+                    <code id="trial-css" class="trial-code"></code>
                 </div>
+                <h3 style="margin-top:1.3rem">逐项对照</h3>
+                <p>两列分别显式关闭和开启该行标签。斜体专用项以真实斜体排印。cv95 至 cv98 使用当前家族的中文格宽，1:1 为一格，DW 为两格。</p>
+                <div class="controls"><label>显示 <select id="group">
+                    <option value="all">全部特性</option><option value="custom">本版默认及相关开关</option><option>正体</option><option>斜体</option><option>通用</option><option>中文</option><option>排版</option>
+                </select></label><label>查找 <input type="search" id="search" placeholder="标签、字形或说明"></label><span id="matches" class="note" role="status"></span></div>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="单项特性对照表">
+                    <table><thead><tr><th scope="col">特性与开启效果</th><th scope="col">关闭 · 0</th><th scope="col">开启 · 1</th></tr></thead><tbody id="feature-rows"></tbody></table>
+                </div>
+                <p class="note">ccmp 负责字符组合，locl 根据语言选择本地字形，aalt 供支持字形面板的软件列出替代字形。vert 随上方的纵向排版演示。完整的脚本、语言及替换关系见<a href="dist/v1.003/feature-audit.zip">字体特性审计包</a>。</p>
             </section>
-
+            <section><h2>构建选项</h2>
+                <p>字宽由安装后的家族名选择。构建时可在 <a href="regular.toml">regular.toml</a> 的 <code>width_profiles</code> 选择输出家族；<code>chinese_italic</code> 可选直立汉字 <code>upright</code> 或随西文倾斜的 <code>oblique</code>。本页展示 upright 成品。</p>
+                <p><code>feature_freeze</code> 设定构建默认外观，<code>reversible_defaults</code> 指定哪些默认项保留应用内反选。字重校准、选项修改和重建方法见<a href="构建与维护.md">构建与维护</a>。</p>
+                <details><summary>查看本版采用的其他构建设置</summary>
+                    <ul>
+                        <li><code>width = "default"</code>，Maple 西文前进宽度为 600。两个家族共用西文字宽。</li>
+                        <li><code>standard_zero = true</code>，配合 <code>zero = "ignore"</code> 保留点心零默认、斜杠零可选。</li>
+                        <li><code>ligature = true</code>、<code>infinite_arrow = true</code>、<code>remove_tag_liga = false</code>，保留编程连字、可延长箭头和标签连字。</li>
+                        <li><code>normal_preset = false</code>，由项目设置指定默认字形；<code>use_hinted = true</code>，使用带显示提示的西文字形。</li>
+                    </ul>
+                </details>
+            </section>
         </main>
-
-        <footer class="footer">
-            <p>天工等宽 · Tiangong Mono == <span class="XWMonoGB-font">霞鹜文楷等宽 GB</span> + <span class="MapleMonoNF-font">Maple Mono NF</span></p>
+        <footer><p>天工等宽 v1.003 · 两个家族，五档字重，正体与斜体共 20 款。</p>
+            <div class="links"><a href="dist/v1.003/TiangongMono.ttc" download>下载天工等宽 · 1:1 TTC</a><a href="dist/v1.003/TiangongMonoDW.ttc" download>下载天工等宽 DW · 2:1 TTC</a><a href="发行说明.md">发行说明</a><a href="https://github.com/zhyzzb25">制作与整合 · zhyzzb25</a><a href="#widths">返回字宽对照</a></div>
         </footer>
-
     </div>
-
-    <!-- 关键: 将 JSON 数据存储在 script 标签中 -->
     <script id="opentype-data" type="application/json">
-    {
-      "properties": {
-        "calt": { "description": "'!= <= ~@ |> 0x1'" },
-        "zero": { "description": "[v7.0] Dot style '0'" },
-        "cv01": { "description": "[v7.0] Normalize special symbols ('@ $ & % Q => ->')" },
-        "cv02": { "description": "[v7.0] Alternative 'a' with top arm, no effect in italic style" },
-        "cv03": { "description": "[v7.0] Alternative 'i' without left bottom bar" },
-        "cv04": { "description": "[v7.0] Alternative 'l' with left bottom bar, like consolas, will be overrided by 'cv35' in italic style" },
-        "cv05": { "description": "[v7.1] Alternative 'g' in double story style, no effect in italic style" },
-        "cv06": { "description": "[v7.1] Alternative 'i' without bottom bar, no effect in italic style" },
-        "cv07": { "description": "[v7.1] Alternative 'J' without top bar, no effect in italic style" },
-        "cv08": { "description": "[v7.1] Alternative 'r' with bottom bar, no effect in italic style" },
-        "cv09": { "description": "[v7.5] Alternative '7' with middle bar, no effect in italic style" },
-        "cv10": { "description": "[v7.5] Alternative 'Z' and 'z' with middle bar, no effect in italic style" },
-        "cv31": { "description": "[v7.0] Alternative italic 'a' with top arm" },
-        "cv32": { "description": "[v7.0] Alternative Italic 'f' without bottom tail" },
-        "cv33": { "description": "[v7.0] Alternative Italic 'i' and 'j' with left bottom bar and horizen top bar" },
-        "cv34": { "description": "[v7.0] Alternative Italic 'k' without center circle" },
-        "cv35": { "description": "[v7.0] Alternative Italic 'l' without center tail" },
-        "cv36": { "description": "[v7.0] Alternative Italic 'x' without top and bottom tails" },
-        "cv37": { "description": "[v7.0] Alternative Italic 'y' with straight intersection" },
-        "cv38": { "description": "[v7.1] Alternative italic 'g' in double story style" },
-        "cv39": { "description": "[v7.1] Alternative Italic 'i' without bottom bar" },
-        "cv40": { "description": "[v7.1] Alternative italic 'J' without top bar" },
-        "cv41": { "description": "[v7.1] Alternative italic 'r' with bottom bar" },
-        "cv42": { "description": "[v7.5] Alternative italic '7' with middle bar" },
-        "cv43": { "description": "[v7.5] Alternative italic 'Z' and 'z' with middle bar" },
-        "cv61": { "description": "[v7.1] Alternative ',' and ';' with straight tail" },
-        "cv62": { "description": "[v7.1] Alternative '?' with larger openings" },
-        "cv63": { "description": "[v7.1] Alternative '<=' in arrow style" },
-        "cv64": { "description": "[v7.3] Alternative '<=' and '>=' with horizen bottom bar" },
-        "cv65": { "description": "[v7.3] Alternative '&' in handwriting style" },
-        "cv96": { "description": "[v7.0] Full width quotes ('\u201c' / '\u201d' / '\u2018' / '\u2019')" },
-        "cv97": { "description": "[v7.0] Full width ellipsis ('\u2026')" },
-        "cv98": { "description": "[v7.0] Full width emdash ('\u2014')" },
-        "cv99": { "description": "[v7.0] Traditional centered punctuations (',', '.', ':', ';')" },
-        "ss01": { "description": "[v7.0] Broken multiple equals ligatures ('==', '===', '!=', '!==')" },
-        "ss02": { "description": "[v7.0] Broken compare and equal ligatures ('<=', '>=')" },
-        "ss03": { "description": "[v7.0] Allow to use any case in all tags ('[info]')" },
-        "ss04": { "description": "[v7.0] Broken multiple underscores ligatures ('__', '#__')" },
-        "ss05": { "description": "[v7.0] Revert thin backslash in escape symbols ('\\\\', '\\\"', '\\.')" },
-        "ss06": { "description": "[v7.0] Break connected strokes between italic letters ('al', 'il', 'ull')" },
-        "ss07": { "description": "[v7.0] Relax the conditions for multiple greaters ligatures ('>>', '>>>')" },
-        "ss08": { "description": "[v7.0] Double headed arrows and reverse arrows ligatures ('>>=', '-<<', '->>', '>>-')" },
-        "ss09": { "description": "[v7.1] Asciitilde equal as not equal to ligature ('~=')" },
-        "ss10": { "description": "[v7.1] Approximately equal to and approximately not equal to ligatures ('=~', '!~')" },
-        "ss11": { "description": "[v7.1] Equal and extra punctuation ligatures ('|=', '/=', '?=', '&=')" }
-      }
-    }
+    [
+        ["zero","通用","0 O Ø 010","默认点心零，开启后为斜杠零。"],
+        ["cv69","通用","@ ~@","传统 @ 切换为有间隙的 @；~@ 连字中的 @ 同时改变。"],
+        ["ss06","斜体","Cl al cl el il ll tl ul xl\nall ell ill ull ff tt\nﬀ","默认分笔，开启后恢复这 15 组连笔，关闭 calt 也有效。预组字符 ﬀ 占一格，输入 ff 占两格。"],
+        ["cv01","通用","@ ~@ $ & % Q => ->","整组恢复 Maple 原造型。仅想改变 @ 时可使用 cv69。"],
+        ["cv03","正体","i í ï ı ӏ","默认 i 无底横，开启后出现右侧短底横。"],
+        ["cv06","正体","i í ï ı ӏ","开启后恢复完整底横；与 cv03 同开时取此形。"],
+        ["cv07","正体","J Ĵ Ϳ","默认无顶横，开启后恢复 J 的顶横。"],
+        ["cv09","正体","7 17","默认有腰横，开启后去掉腰横。"],
+        ["cv35","斜体","l ĺ ľ","独立 l 默认无中尾，开启后恢复 Maple 原来的中尾。ss06 连笔中的 l 随整枚连字造型。"],
+        ["cv40","斜体","J Ĵ Ϳ","恢复斜体 J 的顶横。"],
+        ["cv42","斜体","7 17","去掉斜体 7 的腰横。"],
+        ["cv66","通用","|> <| <|>\n||> <|| |||> <|||","开启后切回 Maple 原版的七种管道箭头。示例使用 calt 生成连字。"],
+        ["calt","通用","!= => ~@ |>\n… ……","通常默认开启。生成编程连字，并将相邻两个 U+2026 换为两枚居中的文楷省略号。"],
+        ["cv02","正体","a á","使用带顶端延笔的 a。"],
+        ["cv04","正体","l 1 ĺ","使用带左底横的 l，数字 1 也有对应变体。"],
+        ["cv05","正体","g ğ","改用双层 g。"],
+        ["cv08","正体","r ŕ","给 r 增加底横。"],
+        ["cv10","正体","Z z","给 Z、z 增加腰横。"],
+        ["cv11","正体","f","给 f 增加底横。"],
+        ["cv12","正体","u ú","使用无尾的 u。"],
+        ["cv13","正体","y ý","使用转折较圆的 y。"],
+        ["cv31","斜体","a á","给斜体 a 增加顶端延笔。"],
+        ["cv32","斜体","f ﬀ","去掉斜体 f 的底部尾笔。"],
+        ["cv33","斜体","i j","使用带左底横、顶笔平直的 i、j。"],
+        ["cv34","斜体","k","取消 k 中部的环。"],
+        ["cv36","斜体","x","去掉 x 上下两端的尾笔。"],
+        ["cv37","斜体","y","使用笔画交接较直的 y。"],
+        ["cv38","斜体","g","使用双层斜体 g。"],
+        ["cv39","斜体","i í","去掉 i 的底横。"],
+        ["cv41","斜体","r","给斜体 r 增加底横。"],
+        ["cv43","斜体","Z z","给斜体 Z、z 增加腰横。"],
+        ["cv44","斜体","f ﬀ","给斜体 f 增加底横。"],
+        ["cv45","斜体","u ú","使用无尾的斜体 u。"],
+        ["cv46","斜体","l ĺ","改用带左底横的斜体 l。"],
+        ["cv61","通用",", ;","把英文逗号、分号的尾部改为直笔。"],
+        ["cv62","通用","?","加大问号的开口。"],
+        ["cv63","通用","<=","把 <= 连字改为箭头形。"],
+        ["cv64","通用","<= >=","比较连字改用水平底横。"],
+        ["cv65","通用","& && &&&","使用手写式 &，也作用于连字；与 cv01 同开仍取手写式。"],
+        ["cv67","通用","| ||","使用更长的竖线。"],
+        ["cv68","通用","===","把三等号连字改为双横线造型。"],
+        ["cv95","中文","Ⅻ ① ⓐ","罗马数字、带圈数字和字母换用中文格宽。"],
+        ["cv96","中文","“” ‘ ’","弯引号换用中文格宽。"],
+        ["cv97","中文","… ……","单枚 … 从 Maple 低位字形切换为文楷居中字形。双枚在默认 calt 下已经居中。"],
+        ["cv98","中文","甲—乙　甲——乙","破折号换用中文格宽。DW 横排时，相邻破折号连成一线，单独使用时保留两端留白。"],
+        ["cv99","中文","，。、：；！？","中文标点改用居中的传统样式。"],
+        ["ss01","通用","== === != !==","让多重等号连字的横线在字符之间断开。"],
+        ["ss02","通用","<= >=","断开比较符与等号的连笔。"],
+        ["ss03","通用","[iNfO] [WaRn]","混合大小写的标签也可触发连字。"],
+        ["ss04","通用","__ #__","断开连续下划线的连笔。"],
+        ["ss05","通用","\\\\ \\\" \\.","转义序列会切换反斜杠字形；本版两个字形的轮廓相同，开关两列外观一致。"],
+        ["ss07","通用","Vec<T<U>>","放宽连续大于号的连字条件，可观察嵌套泛型末尾的 >>。"],
+        ["ss08","通用",">>= -<< ->> >>-","使用双箭头或反向箭头连字。"],
+        ["ss09","通用","~=","将 ~= 排为不等号造型。"],
+        ["ss10","通用","=~ !~","使用约等于和不约等于的连字。"],
+        ["ss11","通用","|= /= ?= &=","组合等号与邻接标点。"],
+        ["ss12","通用","Д д л т","使用保加利亚式西里尔字形。"],
+        ["ss13","通用","б","使用塞尔维亚式西里尔字形。"],
+        ["cpct","中文","，。、：；","改用居中标点，与本版 cv99 共用相关字形。"],
+        ["case","排版","´ ˘ ˇ","将重音符换为适配大写字母的高度。"],
+        ["frac","排版","1/2 3/4","将斜线分数排为分子、分数斜线和分母。"],
+        ["numr","排版","012345","分子数字造型。"],
+        ["dnom","排版","012345","分母数字造型。"],
+        ["sups","排版","H2 x3","使用上标字形。"],
+        ["subs","排版","H2 CO2","使用下标字形。"],
+        ["sinf","排版","H2 CO2","使用科学下标字形。"],
+        ["ordn","排版","1a 1o","在相应序数上下文使用上标造型。"]
+    ]
     </script>
-
-    <!-- 关键: 自动化脚本 -->
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // 关键5: 动态生成网格表格的脚本
-            function initializeVectorGrid() {
-                const containers = document.querySelectorAll('.grid-overlay-container');
-                
-                containers.forEach(container => {
-                    const cols = parseInt(container.dataset.cols, 10) || 1;
-                    const rows = parseInt(container.dataset.rows, 10) || 1;
-                    const gridLayer = container.querySelector('.grid-layer');
-
-                    if (!gridLayer) return;
-
-                    /* 
-                     * 关键3: 动态设置容器的尺寸，使其与字体度量完全挂钩
-                     * 宽度 = 列数 * 1ch
-                     * 高度 = 行数 * 行高 (1.2em)
-                     */
-                    container.style.width = `${cols}ch`;
-                    container.style.height = `${rows * 1.2}em`;
-
-                    const table = document.createElement('table');
-                    for (let i = 0; i < rows; i++) {
-                        const tr = table.insertRow();
-                        for (let j = 0; j < cols; j++) {
-                            tr.insertCell();
-                        }
-                    }
-                    gridLayer.appendChild(table);
-                });
+    const get = id => document.getElementById(id);
+    const catalog = JSON.parse(get("opentype-data").textContent);
+    const labels = {single: "Tiangong Mono", double: "Tiangong Mono DW"};
+    const styles = {300: "Light", 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold"};
+    for (const [family, name] of Object.entries(labels)) {
+        for (const [weight, style] of Object.entries(styles)) {
+            for (const italic of [false, true]) {
+                const fileStyle = italic ? (style === "Regular" ? "Italic" : style + "Italic") : style;
+                const file = name.replaceAll(" ", "") + "-" + fileStyle + ".ttf";
+                const url = new URL("dist/v1.003/" + file, document.baseURI);
+                const face = new FontFace("TG-" + family, 'url("' + url.href + '")', {weight, style: italic ? "italic" : "normal"});
+                document.fonts.add(face);
             }
+        }
+    }
 
-            initializeVectorGrid();
-            // --- 1. 动态生成表格内容 ---
-            const jsonData = JSON.parse(document.getElementById('opentype-data').textContent);
-            const features = jsonData.properties;
-            const tableBody = document.querySelector('.js-opentype-features tbody');
+    let selection = 0;
+    async function updateFamily() {
+        const request = ++selection;
+        const family = get("family").value;
+        const weight = get("weight").value;
+        const face = "TG-" + family;
+        document.documentElement.style.setProperty("--sample", face);
+        get("weight-sample").style.fontWeight = weight;
+        get("font-status").textContent = "正在载入成品字体…";
+        try {
+            const faces = await Promise.all(["400 16px TG-single", "400 16px TG-double", "italic 400 16px " + face,
+                weight + " 16px " + face, "italic " + weight + " 16px " + face].map(rule => document.fonts.load(rule)));
+            if (faces.some(matches => matches.length === 0)) throw new Error("Missing font");
+            if (request === selection) get("font-status").textContent = "已载入 " + labels[family] + " · v1.003";
+        } catch {
+            if (request === selection) get("font-status").textContent = "成品字体加载失败。请确认 dist/v1.003 与本页同处项目内，或打开下方内嵌字样的五档样张。";
+        }
+    }
 
-            const charExtractorRegex = /'([^']+)'/g;
-            const featureTagFilterRegex = /^((cv|ss)\d{2}|calt|zero)$/;
+    const quick = ["calt", "zero", "cv01", "cv69", "cv03", "cv06", "cv35", "cv65", "cv66", "ss06", "cv97"];
+    for (const tag of quick) {
+        const label = document.createElement("label");
+        const box = document.createElement("input");
+        box.type = "checkbox"; box.value = tag; box.checked = tag === "calt";
+        label.append(box, tag);
+        get("switches").append(label);
+    }
+    function updateTrial() {
+        const settings = [];
+        for (const box of get("switches").querySelectorAll("input")) {
+            if (box.checked !== (box.value === "calt")) settings.push('"' + box.value + '" ' + Number(box.checked));
+        }
+        const css = settings.join(", ") || "normal";
+        for (const id of ["trial-upright", "trial-italic"]) {
+            get(id).textContent = get("trial-text").value;
+            get(id).style.fontFeatureSettings = css;
+        }
+        get("trial-css").textContent = "font-feature-settings: " + css + ";";
+    }
 
-            for (const tag in features) {
-                // 关键修复: 在循环开始时检查是否需要隐藏该特性
-                if (tag.startsWith('cv')) {
-                    const featureNum = parseInt(tag.substring(2), 10);
-                    if (featureNum >= 96 && featureNum <= 99) {
-                        continue; // 跳过 cv96-cv99
-                    }
-                }
-                const description = features[tag].description;
-                let rawExamples = [];
-                let match;
-
-                while ((match = charExtractorRegex.exec(description)) !== null) {
-                    rawExamples.push(match[1]);
-                }
-
-                const examples = rawExamples.filter(example => !featureTagFilterRegex.test(example));
-
-                if (examples.length === 0) continue;
-
-                const exampleString = ` ${examples.join(' ')} `;
-                const row = tableBody.insertRow();
-
-                const cellName = row.insertCell();
-                const cellDef = row.insertCell();
-                const cellOff = row.insertCell();
-                const cellOn = row.insertCell();
-
-                cellName.dataset.featureTag = tag;
-                cellName.textContent = `${tag.startsWith('ss') ? '风格集' : tag.startsWith('cv') ? '字符变体' : '特性'} (${tag})`;
-                
-                cellDef.className = 'ot-def';
-                cellDef.textContent = exampleString;
-
-                cellOff.className = 'ot-off';
-                cellOff.textContent = exampleString;
-
-                cellOn.className = 'ot-on';
-                cellOn.textContent = exampleString;
-
-                // 关键修复: 精准判断斜体特性 (cv31-cv43、ss06)
-                if (tag.startsWith('cv')) {
-                    const featureNum = parseInt(tag.substring(2), 10);
-                    if (featureNum >= 31 && featureNum <= 43) {
-                        cellDef.style.fontStyle = 'italic';
-                        cellOff.style.fontStyle = 'italic';
-                        cellOn.style.fontStyle = 'italic';
-                    }
-                }
-                if (tag.startsWith('ss')) {
-                    const featureNum = parseInt(tag.substring(2), 10);
-                    if (featureNum >= 6 && featureNum <= 6) {
-                        cellDef.style.fontStyle = 'italic';
-                        cellOff.style.fontStyle = 'italic';
-                        cellOn.style.fontStyle = 'italic';
-                    }
-                }
+    const custom = new Set([...quick, "cv07", "cv09", "cv40", "cv42", "cv46"]);
+    function showFeatures() {
+        const group = get("group").value;
+        const query = get("search").value.trim().toLowerCase();
+        const body = get("feature-rows");
+        body.replaceChildren();
+        for (const [tag, scope, sample, desc] of catalog) {
+            if (group === "custom" ? !custom.has(tag) : group !== "all" && scope !== group) continue;
+            if (![tag, scope, sample, desc].join(" ").toLowerCase().includes(query)) continue;
+            const row = body.insertRow();
+            const heading = document.createElement("th");
+            heading.scope = "row"; heading.className = "feature-name";
+            const label = document.createElement("code");
+            label.textContent = tag + " · " + scope;
+            const note = document.createElement("small"); note.textContent = desc;
+            heading.append(label, note); row.append(heading);
+            for (const state of [0, 1]) {
+                const cell = row.insertCell();
+                cell.lang = scope === "中文" ? "zh-CN" : tag === "ss12" || tag === "ss13" ? "ru" : "en";
+                cell.className = "sample-cell";
+                cell.textContent = sample;
+                if (scope === "斜体") cell.style.fontStyle = "italic";
+                cell.style.fontFeatureSettings = '"' + tag + '" ' + state;
             }
-
-            // --- 2. 应用 OpenType 特性样式 ---
-            const featureTable = document.querySelector('.js-opentype-features');
-            if (!featureTable) return;
-
-            const rows = featureTable.querySelectorAll('tbody tr');
-
-            rows.forEach(row => {
-                const featureCell = row.cells[0];
-                const defCell = row.cells[1];
-                const offCell = row.cells[2];
-                const onCell = row.cells[3];
-
-                const featureTag = featureCell.dataset.featureTag;
-
-                if (featureTag && defCell && offCell && onCell) {
-                    // defCell.style.fontFeatureSettings = 'normal';
-                    // if (featureTag === 'calt') {
-                    offCell.style.fontFeatureSettings = `"${featureTag}" off`;
-                    // }
-                    onCell.style.fontFeatureSettings = `"${featureTag}" on`;
-                    
-                    //if (featureTag === 'ss06') {
-                    //    onCell.style.fontFeatureSettings = `"cv35" on, "${featureTag}" on`;
-                    //}
-                }
-            });
-        });
+        }
+        get("matches").textContent = body.rows.length ? body.rows.length + " 项" : "没有匹配的特性";
+    }
+    get("family").addEventListener("change", updateFamily);
+    get("weight").addEventListener("change", updateFamily);
+    get("trial-text").addEventListener("input", updateTrial);
+    get("switches").addEventListener("change", updateTrial);
+    get("group").addEventListener("change", showFeatures);
+    get("search").addEventListener("input", showFeatures);
+    updateTrial();
+    showFeatures();
+    updateFamily();
     </script>
-
 </body>
 </html>

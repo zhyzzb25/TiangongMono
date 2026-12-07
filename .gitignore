@@ -1,0 +1,14 @@
+.venv/
+upstream/
+dist/*
+!dist/v1.003/
+dist/v1.003/*
+!dist/v1.003/Print-specimen.html
+!dist/v1.003/Print-specimen.pdf
+!dist/v1.003/Print-specimen-[1-6].png
+!dist/v1.003/Regular-specimen.html
+!dist/v1.003/Weight-specimen.html
+!dist/v1.003/*-measurements.json
+!dist/v1.003/feature-audit.zip
+!dist/v1.003/*-OFL.txt
+__pycache__/

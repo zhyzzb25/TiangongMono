@@ -1,0 +1,33 @@
+[maple]
+repository = "https://github.com/subframe7536/maple-font.git"
+tag = "v8.0-beta.4"
+commit = "6d4ea0d1f1317ce5b37829df8c880f7a822a1a2f"
+
+[wenkai_gb]
+repository = "https://github.com/lxgw/LxgwWenkaiGB.git"
+tag = "v1.530"
+commit = "603cad835e132872f26831e36b989c574f3d0a5a"
+regular = "fonts/TTF/LXGWWenKaiMonoGB-Regular.ttf"
+regular_sha256 = "4baa9679b0aae3983a8b03c49f5cccce796b503b95e900120e8e6f3c07a6519c"
+light = "fonts/TTF/LXGWWenKaiMonoGB-Light.ttf"
+light_sha256 = "ca0963dc4c644d615b0ea97332044e39803d4b32ef76c079d2734883e2c6ce17"
+medium = "fonts/TTF/LXGWWenKaiMonoGB-Medium.ttf"
+medium_sha256 = "34d96d3858ba2c89732e2517f08b236e56047171e82ba0e18f2db7e2921759bc"
+
+[wenkai_gb.shared]
+path = "sources/shared"
+repository = "https://github.com/lxgw/LxgwWenKai-shared.git"
+commit = "aeae21120f60d2765bd0a893433a454a5ebf815a"
+
+[iosevka]
+tag = "v34.9.1"
+archive = "https://github.com/be5invis/Iosevka/releases/download/v34.9.1/PkgTTF-Iosevka-34.9.1.zip"
+directory = "upstream/measurement-source/iosevka-34.9.1"
+
+[iosevka.sha256]
+"Iosevka-Light.ttf" = "a7478ca797ee1b70e59a1d9acffc136e92c29f6ecea0db029a6f781186e3c382"
+"Iosevka-Regular.ttf" = "1ba24b81d82df65a68c9d0bb44bda306fdcdb5d7763afe89b0dea29ea827d1a2"
+"Iosevka-Medium.ttf" = "80b584637e29881e5dfdafbc1cf7046bb5a76ed716ea1df86d00435088a89a79"
+"Iosevka-SemiBold.ttf" = "0475dbd8bc1cbc7235ef6fd31213628eb71819193f81d418538bd9df25db2b7e"
+"Iosevka-Bold.ttf" = "1988973571c96725d240c97bd2131b5deecdedfc537ffd30e11aff6ec0286488"
+"OFL.txt" = "4ba53c7c1cb39279aae5f8d7d22054c485c71169920e5a36ed098b115e2e3c5d"

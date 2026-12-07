@@ -1,0 +1,77 @@
+[release]
+version = "1.003"
+publisher = "zhyzzb25"
+website = "https://github.com/zhyzzb25"
+vendor_id = "Z_HY"
+copyright = "Copyright 2026 zhyzzb25 (Tiangong Mono integration)"
+designer = "Tiangong Mono integration: zhyzzb25; Maple Mono: subframe7536; LXGW WenKai: LXGW; Klee: The Klee Project Authors; Iosevka: Renzhi Li"
+description_en = "A monospaced typeface for Chinese and Latin text in engineering drawings. It combines Maple Mono for Latin text with LXGW WenKai Mono GB for Chinese and offers five weights with matching italics."
+description_zh = "工程制图用中西文等宽字体。西文采用 Maple Mono，中文采用霞鹜文楷等宽 GB，提供五档字重及斜体。"
+sample_en = "The quick brown fox jumps over the lazy dog."
+sample_zh = '"不以规矩，不能成方圆。" ——《孟子·离娄上》'
+
+[build]
+# Maple 的 Normal 字形组合（与 default 字宽互相独立）。
+normal_preset = false
+width_profiles = ["2to1", "1to1"]
+# upright 让中文在西文斜体中保持直立，oblique 按西文斜角倾斜。
+chinese_italic = "upright"
+# 以下标签设为 enable 时保留应用内的反向选择；移出本列表即恢复 Maple 原生冻结方式。
+reversible_defaults = ["cv01", "cv03", "cv06", "cv07", "cv09", "cv35", "cv40", "cv42", "cv66", "ss06"]
+
+[maple]
+width = "default"
+standard_zero = true
+ligature = true
+infinite_arrow = true
+remove_tag_liga = false
+use_hinted = true
+line_height = 1.0
+
+[maple.feature_freeze]
+# ignore 沿用 Maple 默认；enable 采用替代外观；disable 沿用上游禁用行为。
+# reversible_defaults 中的 enable 项可在应用内切换，cv69 会跟随 cv01 的默认外观。
+zero = "ignore"
+cv01 = "enable"
+cv03 = "enable"
+cv06 = "enable"
+cv07 = "enable"
+cv09 = "enable"
+cv35 = "enable"
+cv40 = "enable"
+cv42 = "enable"
+cv66 = "enable"
+ss06 = "enable"
+
+[maple.weight_mapping]
+# Maple 上游静态 Regular 的设置。天工的五档输出轴值由下面的 latin 目标求得。
+regular = 400
+
+# 字干以 1000 UPM 的字体单位填写，顺序为 Light 至 Bold。
+[stems]
+styles = ["Light", "Regular", "Medium", "SemiBold", "Bold"]
+classes = [300, 400, 500, 600, 700]
+latin = [58, 66, 74, 82, 90]
+han_double = [60, 68, 76, 84, 92]
+han_single = [45, 51, 57, 63, 69]
+
+[wenkai]
+# Radicals, ideographic description characters, Chinese punctuation, Bopomofo,
+# CJK strokes, unified/compatibility ideographs, vertical and fullwidth forms.
+ranges = [
+    "2E80-2FFF", "3000-303F", "3100-312F", "31A0-31BF", "31C0-31EF",
+    "3400-4DBF", "4E00-9FFF", "F900-FAFF", "FE10-FE19", "FE30-FE4F",
+    "FF01-FF60", "FFE0-FFE6", "20000-2FA1F", "30000-3347F",
+]
+
+[profiles."2to1"]
+cells = 2
+preserve_aspect = true
+family = "Tiangong Mono DW"
+family_zh = "天工等宽 DW"
+
+[profiles."1to1"]
+cells = 1
+preserve_aspect = false
+family = "Tiangong Mono"
+family_zh = "天工等宽"

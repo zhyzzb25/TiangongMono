@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>天工等宽 RELEASE_VERSION · Regular 字宽对照</title>
+<style>
+@font-face { font-family: Double; src: url(data:font/ttf;base64,FONT_2to1) format('truetype'); }
+@font-face { font-family: Single; src: url(data:font/ttf;base64,FONT_1to1) format('truetype'); }
+@font-face { font-family: DoubleItalic; src: url(data:font/ttf;base64,FONT_italic_2to1) format('truetype'); }
+@font-face { font-family: SingleItalic; src: url(data:font/ttf;base64,FONT_italic_1to1) format('truetype'); }
+* { box-sizing: border-box; }
+body { max-width: 54rem; margin: 3rem auto; padding: 0 1.25rem; background: #fbfaf6; color: #182b37; font: 1rem/1.55 system-ui,sans-serif; }
+h1 { font-weight: 650; font-size: clamp(1.65rem, 4vw, 2.25rem); }
+h2 { color: #215d62; font-size: 1.2rem; margin: 2rem 0 .6rem; }
+section { overflow: auto; }
+pre { width: max-content; min-width: 100%; margin: 0; padding: .4em 0; font-size: 24px; line-height: 1.65; background: repeating-linear-gradient(to right,#cbd8d8 0 1px,transparent 1px 1ch); }
+.small { font-size: 16px; background: none; }
+.double pre { font-family: Double; } .single pre { font-family: Single; }
+table { border-collapse: collapse; width: 100%; }
+td, th { padding: .35rem .5rem; text-align: left; border-bottom: 1px solid #cbd8d8; }
+#feature-examples td:not(:first-child) { font: 24px/1.5 SAMPLE_FAMILY; white-space: pre; }
+.vertical { writing-mode: vertical-rl; text-orientation: mixed; height: 8em; font-size: 28px; margin: .6rem 0; }
+.double .vertical { font-family: Double; } .single .vertical { font-family: Single; }
+.double .slant { font: 24px DoubleItalic; } .single .slant { font: 24px SingleItalic; }
+#ellipsis { --face: Double; scroll-margin-top: 1rem; }
+#ellipsis h2 { margin-bottom: .3rem; }
+#ellipsis .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.2rem; margin: .8rem 0; }
+#ellipsis select { font: inherit; }
+#ellipsis table { background: #fff; border-top: 2px solid #215d62; }
+#ellipsis th, #ellipsis td { vertical-align: middle; }
+#ellipsis tbody th { font-weight: 550; }
+#ellipsis small { display: block; font: .83rem/1.45 system-ui,sans-serif; color: #465963; }
+#ellipsis .ink { display: inline-block; vertical-align: middle; font: 36px/1.4 var(--face); color: #162e36; background: repeating-linear-gradient(to right,#d3dfdc 0 1px,#f4f8f6 1px 1ch); box-shadow: 1px 0 #d3dfdc; }
+#ellipsis .down { writing-mode: vertical-rl; text-orientation: upright; background: repeating-linear-gradient(to bottom,#d3dfdc 0 1px,#f4f8f6 1px 1em); box-shadow: 0 1px #d3dfdc; }
+@media(max-width: 540px) { #ellipsis .ink { font-size: 26px; } #ellipsis td, #ellipsis th { padding: .35em; } }
+</style>
+<main>
+<h1>天工等宽 RELEASE_VERSION · Regular 字宽对照</h1>
+<p>数学居中省略号 U+22EF 直接采用等距轮廓，单个与连续输入的点距都为 200 单位。中文省略号 U+2026 的上下文行为可在下表切换。</p>
+<section id="ellipsis" aria-labelledby="ellipsis-title"><h2 id="ellipsis-title">三点与六点省略号</h2>
+<p>横排底纹每格等于一个西文数字的宽度。下方标注当前字形来源和占用宽度，悬停可查看成品内部的字形名。文楷 GB 指霞鹜文楷等宽 GB。</p>
+<div class="controls">
+<label>字宽 <select id="ellipsis-profile"></select></label>
+<label><input id="ellipsis-calt" type="checkbox" checked> 上下文替换 <code>calt</code></label>
+<label><input id="ellipsis-cv97" type="checkbox"> 中文省略号 <code>cv97</code></label>
+</div>
+<table><thead><tr><th scope="col">输入</th><th scope="col">三点</th><th scope="col">六点</th></tr></thead><tbody>
+<tr><th scope="row">横排省略号<small>U+2026</small></th><td><span class="ink">…</span><small></small></td><td><span class="ink">……</span><small></small></td></tr>
+<tr><th scope="row">数学居中省略号<small>U+22EF</small></th><td><span class="ink">⋯</span><small></small></td><td><span class="ink">⋯⋯</span><small></small></td></tr>
+<tr><th scope="row">英文句点<small>U+002E</small></th><td><span class="ink">...</span><small></small></td><td><span class="ink">......</span><small></small></td></tr>
+<tr><th scope="row">竖排省略号<small>U+2026</small></th><td><span class="ink down">…</span><small></small></td><td><span class="ink down">……</span><small></small></td></tr>
+</tbody></table></section>
+<p>每格是一位西文数字的宽度。上下两行的竖线应对齐，小字号行用于查看密笔画。</p>
+<section class="double"><h2>Tiangong Mono DW · 汉字占两格</h2>
+<pre>⏥⌭⌖⌓⌒⌯⌰⟂⌴⌵　10㎜　10mm　⋯⋯</pre>
+<pre>|0000|0000|0000|
+|中文|制图|精度|
+A国B，。〈〉  Ø60 H7/g6 ±0.1
+i1lLI  0OQØ  JZz  !=  =&gt;  -&gt;  </pre>
+<pre class="small">轴承座剖视图  公差等级  重叠  鬱  囊  警</pre>
+<p>西文斜体</p><p class="slant">H十H  轴承座剖视图  鬱囊警  ilJ7</p>
+<div class="vertical">《天工》「十」。（图一）试排，标注……</div></section>
+<section class="double"><h2>DW 破折号接缝</h2>
+<pre>默认　甲—乙　甲——乙　甲———乙</pre>
+<pre style='font-feature-settings:"cv98" 1'>cv98　甲—乙　甲——乙　甲———乙</pre></section>
+<section class="single"><h2>Tiangong Mono · 汉字占一格</h2>
+<pre>⏥⌭⌖⌓⌒⌯⌰⟂⌴⌵　10㎜　10mm　⋯⋯</pre>
+<pre>甲，乙。甲、乙：甲；乙！甲？乙
+甲（乙）甲【乙】甲《乙》甲「乙」　【】〖〗　〄〠
+A, B. C: D; E! F? (H7)</pre>
+<pre style='font-feature-settings:"cv99" 1'>cv99　甲，乙。甲、乙：甲；乙！甲？乙</pre>
+<pre>|00|00|00|
+|中文|制图|精度|
+A国B，。〈〉  Ø60 H7/g6 ±0.1
+i1lLI  0OQØ  JZz  !=  =&gt;  -&gt;  </pre>
+<pre class="small">轴承座剖视图  公差等级  重叠  鬱  囊  警</pre>
+<p>西文斜体</p><p class="slant">H十H  轴承座剖视图  鬱囊警  ilJ7</p>
+<div class="vertical">《天工》「十」。（图一）试排，标注……</div></section>
+<section id="switches"><h2>单项字形开关</h2>
+<p>每行只切换所列特性。对照 @ 与 ~@ 可看到 cv69 同时改变单字符和连字。斜体 ss06 一行包含全部 15 种连笔组合。</p>
+<table id="feature-examples"><thead><tr><th>款式 / 特性</th><th>关（0）</th><th>开（1）</th></tr></thead><tbody></tbody></table></section>
+</main>
+<script>
+const ellipsisData = ELLIPSIS_DATA;
+const ellipsisSection = document.getElementById("ellipsis");
+const profile = document.getElementById("ellipsis-profile");
+const calt = document.getElementById("ellipsis-calt");
+const cv97 = document.getElementById("ellipsis-cv97");
+for (const key of Object.keys(ellipsisData)) {
+  profile.add(new Option(key === "1to1" ? "1:1 真等宽" : "2:1 常规等宽", key));
+}
+function updateEllipsis() {
+  const settings = '"calt" ' + Number(calt.checked) + ', "cv97" ' + Number(cv97.checked);
+  const rows = ellipsisData[profile.value][String(Number(calt.checked)) + Number(cv97.checked)];
+  ellipsisSection.style.setProperty("--face", profile.value === "1to1" ? "Single" : "Double");
+  ellipsisSection.querySelectorAll(".ink").forEach((sample, i) => {
+    sample.style.fontFeatureSettings = settings;
+    sample.title = rows[i][1];
+    sample.nextElementSibling.textContent = rows[i][0];
+  });
+}
+ellipsisSection.addEventListener("change", updateEllipsis);
+updateEllipsis();
+const examples = {
+  zero: "0OØ  010", cv01: "@ $ & % Q => ->", cv03: "i1l", cv07: "J Ϳ",
+  cv06: "i í ï ı ӏ", cv09: "7 17", cv10: "Zz2", cv12: "u v", cv13: "y g", cv65: "& && &&&",
+  cv66: "|> <| ||> <|| <|> |||> <|||", cv67: "| ||", cv68: "== ===", cv69: "@ ~@", calt: "!=  =>  --->  [TODO]"
+};
+const italicExamples = {cv35: "l ĺ ľ", cv40: "J Ĵ Ϳ", cv42: "7 17", cv46: "l al", cv69: "@ ~@",
+  ss06: "Cl al cl el il ll tl ul xl\nall ell ill ull ff tt  ﬀ"};
+for (const [style, rows] of [["正体", examples], ["斜体", italicExamples]]) {
+ for (const [tag, sample] of Object.entries(rows)) {
+  const row = document.querySelector("#feature-examples tbody").insertRow();
+  row.insertCell().textContent = style + " " + tag;
+  for (const state of [0, 1]) {
+    const cell = row.insertCell();
+    if (style === "斜体") cell.style.fontFamily = "SAMPLE_FAMILYItalic";
+    cell.style.fontFeatureSettings = '"' + tag + '" ' + state;
+    cell.textContent = sample;
+  }
+ }
+}
+</script>
+</html>

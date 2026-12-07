@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天工等宽 RELEASE_VERSION · 五档字重</title>
+<style>
+/* FONTS */
+body{font:16px/1.5 system-ui,sans-serif;color:#21343b;background:#fbfaf6;margin:2em auto;padding:0 1rem;max-width:70rem}
+label{display:inline-block;margin:0 .9em .6em 0} select{font:inherit} th,td{text-align:left;padding:.4em .6em;border-bottom:1px solid #cfdbd5}
+table{border-collapse:collapse;white-space:nowrap} section{overflow:auto}.sample{font-size:var(--size,24px);color:#172729}
+</style>
+<h1>天工等宽 RELEASE_VERSION · 五档字重</h1>
+<label>字宽 <select id="ratio"><option value="">两种</option><option>2:1</option><option>1:1</option></select></label>
+<label>西文字形 <select id="slant"><option>正体</option><option>斜体</option><option value="">两种</option></select></label>
+<label>字号 <select id="size"><option>16</option><option selected>24</option><option>36</option></select> px</label>
+<section><table><thead><tr><th>字重</th><th>字宽</th><th>西文</th><th>字样</th></tr></thead><tbody><!-- ROWS --></tbody></table></section>
+<script>
+const text="H十H  十田国  轴承座剖视图  鬱囊警  Ø60 H7/g6 ±0.1  尺寸：⌀60（公差），见图。  【】〖〗  〄〠  ⏥⌭⌖⌓⌒⌯⌰⟂⌴⌵  10㎜  ⋯⋯";
+const select=id=>document.getElementById(id);
+function update(){
+ document.body.style.setProperty("--size",select("size").value+"px");
+ for(const row of document.querySelectorAll("tbody tr")){
+  row.hidden=(select("ratio").value && row.cells[1].textContent!==select("ratio").value) ||
+             (select("slant").value && row.cells[2].textContent!==select("slant").value);
+  row.cells[3].textContent=text;
+ }
+}
+document.addEventListener("change",update);update();
+</script></html>
