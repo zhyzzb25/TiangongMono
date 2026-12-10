@@ -85,33 +85,52 @@ jobs:
         run: |
           .venv/bin/python - <<'PY'
           import hashlib, os, pathlib, textwrap, tomllib
+          from time import gmtime
+          from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-          version = tomllib.loads(pathlib.Path("regular.toml").read_text("utf8"))["release"]["version"]
+          cfg = tomllib.loads(pathlib.Path("regular.toml").read_text("utf8"))
+          version = cfg["release"]["version"]
+          epoch = max(int(cfg["release"]["timestamp"]), 315532800)
+          stamp = gmtime(epoch)[:6]
           repo = os.environ["GITHUB_REPO"]
           dist = pathlib.Path(f"dist/v{version}")
-          names = [
-              "TiangongMono.ttc",
-              "TiangongMonoDW.ttc",
-              "TiangongMono-Basic.ttc",
-              "TiangongMonoDW-Basic.ttc",
-              "Print-specimen.pdf",
-              "Print-specimen.html",
-              "Regular-specimen.html",
-              "Weight-specimen.html",
-              "feature-audit.zip",
-              "regular-measurements.json",
-              "weight-measurements.json",
-              *sorted(p.name for p in dist.glob("*-OFL.txt")),
-              *sorted(p.name for p in dist.glob("NerdFonts-*.txt")),
+          assets_dir = dist / "release-assets"
+          assets_dir.mkdir(parents=True, exist_ok=True)
+
+          license_files = [
+              ("OFL.txt", dist / "Tiangong-OFL.txt"),
+              ("licenses/Maple-OFL.txt", dist / "Maple-OFL.txt"),
+              ("licenses/WenKaiGB-OFL.txt", dist / "WenKaiGB-OFL.txt"),
+              ("licenses/Iosevka-OFL.txt", dist / "Iosevka-OFL.txt"),
+              ("licenses/NerdFonts-LICENSE.txt", dist / "NerdFonts-LICENSE.txt"),
+              ("licenses/NerdFonts-Audit.txt", dist / "NerdFonts-Audit.txt"),
           ]
-          lines = []
-          for name in names:
-              path = dist / name
-              if not path.is_file():
-                  raise FileNotFoundError(f"Missing release artifact: {path}")
-              digest = hashlib.sha256(path.read_bytes()).hexdigest()
-              lines.append(f"{digest}  {name}\n")
-          (dist / "SHA256SUMS.txt").write_text("".join(lines), encoding="utf8")
+          bundles = [
+              (f"TiangongMono-v{version}.zip", "TiangongMono.ttc"),
+              (f"TiangongMono-Basic-v{version}.zip", "TiangongMono-Basic.ttc"),
+              (f"TiangongMonoDW-v{version}.zip", "TiangongMonoDW.ttc"),
+              (f"TiangongMonoDW-Basic-v{version}.zip", "TiangongMonoDW-Basic.ttc"),
+          ]
+
+          def add_file(zf, arcname, src):
+              if not src.is_file():
+                  raise FileNotFoundError(f"Missing release input: {src}")
+              info = ZipInfo(arcname, stamp)
+              info.create_system = 3
+              info.external_attr = 0o644 << 16
+              zf.writestr(info, src.read_bytes(), compress_type=ZIP_DEFLATED, compresslevel=6)
+
+          sums = []
+          for zip_name, ttc_name in bundles:
+              zip_path = assets_dir / zip_name
+              with ZipFile(zip_path, "w", ZIP_DEFLATED, compresslevel=6) as zf:
+                  add_file(zf, ttc_name, dist / ttc_name)
+                  for arcname, src in license_files:
+                      add_file(zf, arcname, src)
+              digest = hashlib.sha256(zip_path.read_bytes()).hexdigest()
+              sums.append(f"{digest}  {zip_name}\n")
+
+          (assets_dir / "SHA256SUMS.txt").write_text("".join(sums), encoding="utf8")
 
           body = textwrap.dedent(f"""\
               # 天工等宽 Tiangong Mono v{version}
@@ -120,18 +139,18 @@ jobs:
 
               ## 安装包选择指南
 
-              同一家族的 **完整版（10 款，5 字重 × 正/斜体）** 与 **基本版（4 款 RIBBI：`Regular / Italic / Bold / BoldItalic`）** 共用相同的家族名称，**每个家族请只二选一安装**：
+              每个 `.zip` 均已打包对应 `.ttc` 字体、根目录 `OFL.txt` 与 `licenses/` 上游许可文件；同一家族的 **完整版（10 款，5 字重 × 正/斜体）** 与 **基本版（4 款 RIBBI：`Regular / Italic / Bold / BoldItalic`）** 共用相同的家族名称，**每个家族请只二选一安装**：
 
-              | 文件 | 家族与比例 | 包含样式 | 推荐场景 |
+              | 压缩包 | 内含字体 | 包含样式 | 推荐场景 |
               |---|---|---|---|
-              | `TiangongMono.ttc` | 天工等宽（1:1） | 10 款（Light–Bold 正/斜） | 现代 IDE、多字重工程制图与排版 |
-              | `TiangongMono-Basic.ttc` | 天工等宽（1:1） | 4 款（Regular/Italic/Bold/BoldItalic） | AutoCAD、Office、轻量安装（体积缩减约 60%） |
-              | `TiangongMonoDW.ttc` | 天工等宽 DW（2:1） | 10 款（Light–Bold 正/斜） | 代码与中文注释混排、多字重技术文档 |
-              | `TiangongMonoDW-Basic.ttc` | 天工等宽 DW（2:1） | 4 款（Regular/Italic/Bold/BoldItalic） | 轻量技术正文、CAD/Office 基本四字重环境 |
+              | `TiangongMono-v{version}.zip` | `TiangongMono.ttc` | 10 款（Light–Bold 正/斜） | 现代 IDE、多字重工程制图与排版 |
+              | `TiangongMono-Basic-v{version}.zip` | `TiangongMono-Basic.ttc` | 4 款（Regular/Italic/Bold/BoldItalic） | AutoCAD、Office、轻量安装（体积缩减约 60%） |
+              | `TiangongMonoDW-v{version}.zip` | `TiangongMonoDW.ttc` | 10 款（Light–Bold 正/斜） | 代码与中文注释混排、多字重技术文档 |
+              | `TiangongMonoDW-Basic-v{version}.zip` | `TiangongMonoDW-Basic.ttc` | 4 款（Regular/Italic/Bold/BoldItalic） | 轻量技术正文、CAD/Office 基本四字重环境 |
 
               - 详细说明与特性列表见 [README](https://github.com/{repo}/blob/v{version}/README.md) 与 [发行说明](https://github.com/{repo}/blob/v{version}/发行说明.md)。
-              - 静态六页 A3 样张可下载附件 `Print-specimen.pdf` 或 `Print-specimen.html` 查看。
-              - 请使用附件中的 `SHA256SUMS.txt` 核对本 Release 下载产物的校验值。
+              - 静态六页 A3 样张见仓库内 [六页 A3 样张 PDF](https://github.com/{repo}/blob/v{version}/dist/v{version}/Print-specimen.pdf)。
+              - 请使用附件中的 `SHA256SUMS.txt` 核对本 Release 下载 `.zip` 压缩包的校验值。
           """)
           pathlib.Path("/tmp/release-body.md").write_text(body, encoding="utf8")
           PY
@@ -141,16 +160,11 @@ jobs:
         with:
           name: tiangong-mono-release
           path: |
-            dist/v*/TiangongMono*.ttc
-            dist/v*/Print-specimen.pdf
-            dist/v*/Print-specimen.html
-            dist/v*/Regular-specimen.html
-            dist/v*/Weight-specimen.html
-            dist/v*/SHA256SUMS.txt
+            dist/v*/release-assets/*.zip
+            dist/v*/release-assets/SHA256SUMS.txt
             dist/v*/feature-audit.zip
             dist/v*/*-measurements.json
-            dist/v*/*-OFL.txt
-            dist/v*/NerdFonts-*.txt
+            dist/v*/*.html
 
       - name: Attach to GitHub Release on tag push
         if: startsWith(github.ref, 'refs/tags/v')
@@ -160,13 +174,5 @@ jobs:
           body_path: /tmp/release-body.md
           fail_on_unmatched_files: true
           files: |
-            dist/v*/TiangongMono*.ttc
-            dist/v*/Print-specimen.pdf
-            dist/v*/Print-specimen.html
-            dist/v*/Regular-specimen.html
-            dist/v*/Weight-specimen.html
-            dist/v*/SHA256SUMS.txt
-            dist/v*/feature-audit.zip
-            dist/v*/*-measurements.json
-            dist/v*/*-OFL.txt
-            dist/v*/NerdFonts-*.txt
+            dist/v*/release-assets/TiangongMono*.zip
+            dist/v*/release-assets/SHA256SUMS.txt
