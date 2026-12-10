@@ -80,43 +80,61 @@ jobs:
           .venv/bin/python build_regular.py --all-weights
 
       - name: Package release checksums and notes
+        env:
+          GITHUB_REPO: ${{ github.repository }}
         run: |
-          VERSION=$(.venv/bin/python -c 'import tomllib; print(tomllib.load(open("regular.toml","rb"))["release"]["version"])')
-          cd "dist/v${VERSION}"
-          sha256sum \
-            TiangongMono.ttc \
-            TiangongMonoDW.ttc \
-            TiangongMono-Basic.ttc \
-            TiangongMonoDW-Basic.ttc \
-            Print-specimen.pdf \
-            Print-specimen.html \
-            Regular-specimen.html \
-            Weight-specimen.html \
-            feature-audit.zip \
-            regular-measurements.json \
-            weight-measurements.json \
-            *-OFL.txt \
-            NerdFonts-*.txt > SHA256SUMS.txt
-          cat > /tmp/release-body.md <<EOF
-          # 天工等宽 Tiangong Mono v${VERSION}
+          .venv/bin/python - <<'PY'
+          import hashlib, os, pathlib, textwrap, tomllib
 
-          面向中西文工程制图与技术混排的开源等宽字体（**1:1** `Tiangong Mono` 与 **2:1** `Tiangong Mono DW`）。
+          version = tomllib.loads(pathlib.Path("regular.toml").read_text("utf8"))["release"]["version"]
+          repo = os.environ["GITHUB_REPO"]
+          dist = pathlib.Path(f"dist/v{version}")
+          names = [
+              "TiangongMono.ttc",
+              "TiangongMonoDW.ttc",
+              "TiangongMono-Basic.ttc",
+              "TiangongMonoDW-Basic.ttc",
+              "Print-specimen.pdf",
+              "Print-specimen.html",
+              "Regular-specimen.html",
+              "Weight-specimen.html",
+              "feature-audit.zip",
+              "regular-measurements.json",
+              "weight-measurements.json",
+              *sorted(p.name for p in dist.glob("*-OFL.txt")),
+              *sorted(p.name for p in dist.glob("NerdFonts-*.txt")),
+          ]
+          lines = []
+          for name in names:
+              path = dist / name
+              if not path.is_file():
+                  raise FileNotFoundError(f"Missing release artifact: {path}")
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              lines.append(f"{digest}  {name}\n")
+          (dist / "SHA256SUMS.txt").write_text("".join(lines), encoding="utf8")
 
-          ## 安装包选择指南
+          body = textwrap.dedent(f"""\
+              # 天工等宽 Tiangong Mono v{version}
 
-          同一家族的 **完整版（10 款，5 字重 × 正/斜体）** 与 **基本版（4 款 RIBBI：`Regular / Italic / Bold / BoldItalic`）** 共用相同的家族名称，**每个家族请只二选一安装**：
+              面向中西文工程制图与技术混排的开源等宽字体（**1:1** `Tiangong Mono` 与 **2:1** `Tiangong Mono DW`）。
 
-          | 文件 | 家族与比例 | 包含样式 | 推荐场景 |
-          |---|---|---|---|
-          | `TiangongMono.ttc` | 天工等宽（1:1） | 10 款（Light–Bold 正/斜） | 现代 IDE、多字重工程制图与排版 |
-          | `TiangongMono-Basic.ttc` | 天工等宽（1:1） | 4 款（Regular/Italic/Bold/BoldItalic） | AutoCAD、Office、轻量安装（体积减半） |
-          | `TiangongMonoDW.ttc` | 天工等宽 DW（2:1） | 10 款（Light–Bold 正/斜） | 代码与中文注释混排、多字重技术文档 |
-          | `TiangongMonoDW-Basic.ttc` | 天工等宽 DW（2:1） | 4 款（Regular/Italic/Bold/BoldItalic） | 轻量技术正文、CAD/Office 基本四字重环境 |
+              ## 安装包选择指南
 
-          - 详细说明与特性列表见 [README](https://github.com/${{ github.repository }}/blob/v${VERSION}/README.md) 与 [发行说明](https://github.com/${{ github.repository }}/blob/v${VERSION}/发行说明.md)。
-          - 静态六页 A3 样张可下载附件 `Print-specimen.pdf` 或 `Print-specimen.html` 查看。
-          - 请使用附件中的 `SHA256SUMS.txt` 核对本 Release 下载产物的校验值。
-          EOF
+              同一家族的 **完整版（10 款，5 字重 × 正/斜体）** 与 **基本版（4 款 RIBBI：`Regular / Italic / Bold / BoldItalic`）** 共用相同的家族名称，**每个家族请只二选一安装**：
+
+              | 文件 | 家族与比例 | 包含样式 | 推荐场景 |
+              |---|---|---|---|
+              | `TiangongMono.ttc` | 天工等宽（1:1） | 10 款（Light–Bold 正/斜） | 现代 IDE、多字重工程制图与排版 |
+              | `TiangongMono-Basic.ttc` | 天工等宽（1:1） | 4 款（Regular/Italic/Bold/BoldItalic） | AutoCAD、Office、轻量安装（体积缩减约 60%） |
+              | `TiangongMonoDW.ttc` | 天工等宽 DW（2:1） | 10 款（Light–Bold 正/斜） | 代码与中文注释混排、多字重技术文档 |
+              | `TiangongMonoDW-Basic.ttc` | 天工等宽 DW（2:1） | 4 款（Regular/Italic/Bold/BoldItalic） | 轻量技术正文、CAD/Office 基本四字重环境 |
+
+              - 详细说明与特性列表见 [README](https://github.com/{repo}/blob/v{version}/README.md) 与 [发行说明](https://github.com/{repo}/blob/v{version}/发行说明.md)。
+              - 静态六页 A3 样张可下载附件 `Print-specimen.pdf` 或 `Print-specimen.html` 查看。
+              - 请使用附件中的 `SHA256SUMS.txt` 核对本 Release 下载产物的校验值。
+          """)
+          pathlib.Path("/tmp/release-body.md").write_text(body, encoding="utf8")
+          PY
 
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
