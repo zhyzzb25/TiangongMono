@@ -21,13 +21,19 @@ def archive(version, snapshot=None, current_files=False):
     if not re.fullmatch(r"v\d{1,4}\.\d{3}", version):
         raise ValueError("Expected a version in the form vX.YYY")
     release = DIST / version
-    if not all((release / name).is_file() for name in ("TiangongMono.ttc", "TiangongMonoDW.ttc")):
+    config_source = (snapshot or ROOT) / "regular.toml"
+    config = tomllib.loads(config_source.read_text("utf8"))
+    expected = [config["profiles"][k]["family"].replace(" ", "")+".ttc" for k in config["build"]["width_profiles"]]
+    if not expected or not all((release/name).is_file() for name in expected):
         raise ValueError(f"Missing release collections in {release}")
     files = {}
-    for folder in (release, DIST / ("review-" + version)):
-        for path in sorted(folder.rglob("*")):
-            if path.is_file():
-                files[path.relative_to(ROOT).as_posix()] = path
+    for path in sorted(release.rglob("*")):
+        if path.is_file():
+            files[path.relative_to(ROOT).as_posix()] = path
+    for name in ("修订方案.md", "verification.json"):
+        path = DIST / ("review-" + version) / name
+        if path.is_file():
+            files[path.relative_to(ROOT).as_posix()] = path
     if snapshot:
         if not snapshot.is_dir():
             raise ValueError(f"Missing snapshot {snapshot}")
@@ -38,9 +44,13 @@ def archive(version, snapshot=None, current_files=False):
         config = tomllib.loads((ROOT / "regular.toml").read_text("utf8"))
         if "v" + config["release"]["version"] != version:
             raise ValueError("Root configuration does not match the requested version")
-        for pattern in ("*.py", "*.toml", "*.md", "*.html", "requirements.txt"):
+        for pattern in ("*.py", "*.toml", "README.md", "发行说明.md", "构建与维护.md",
+                        "*.html", "requirements.txt", "OFL.txt", "SCRIPTS-LICENSE.txt",
+                        "NerdFonts-*.txt", ".gitignore", ".gitattributes",
+                        ".github/workflows/*.yml", ".github/ISSUE_TEMPLATE/*"):
             for path in sorted(ROOT.glob(pattern)):
-                files[path.name] = path
+                if path.is_file():
+                    files[path.relative_to(ROOT).as_posix()] = path
     hashes = {}
     for name, path in files.items():
         with path.open("rb") as stream:

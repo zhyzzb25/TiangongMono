@@ -27,9 +27,9 @@ h3{font:6.2mm/1.3 TGDouble;color:var(--lilac);margin-bottom:4mm}
 .example{font-size:6mm;line-height:1.55}.code{font:6.4mm/1.5 TGSingle}
 table{border-collapse:collapse;width:100%}
 .technical{font-size:5.5mm;line-height:1.8}
-.engineering{table-layout:fixed;margin:3mm 0}.engineering .ratio{width:25mm}.engineering .unit{width:22mm}
+.engineering{table-layout:fixed;margin:3mm 0}.engineering .ratio{width:22mm}.engineering .unit{width:19mm}
 .engineering td,.engineering th{border:.28mm solid var(--rule);text-align:center;padding:2mm 0;font-weight:400}
-.engineering td{font-size:7mm;white-space:nowrap}.engineering th,.glyphs small,.weights th,.slants th{color:var(--sky);font:4.4mm/1.35 TGSingle}
+.engineering td{font-size:6.2mm;white-space:nowrap}.engineering th,.glyphs small,.weights th,.slants th{color:var(--sky);font:4.4mm/1.35 TGSingle}
 .forms{gap:3.8mm}.forms .panel{padding:3.4mm 6mm}.forms h3{font-size:5.8mm;margin-bottom:2.4mm}
 .forms .title{padding:1mm 0 3mm}.forms .desc{margin-top:1.4mm;font-size:3.7mm}.forms .foot{margin-top:auto}
 .glyphs{display:grid;grid-template-columns:26mm max-content;gap:.9mm 2mm;align-items:center}
@@ -45,8 +45,8 @@ table{border-collapse:collapse;width:100%}
 .feature td{height:9mm}.feature th:first-child{width:18mm}.feature th:nth-child(2){width:15mm}.feature th:nth-child(3),.feature th:nth-child(4){width:47mm}
 .feature td.tag{font-size:4.8mm}.feature .scope{color:var(--soft);font:4.6mm TGSingle}
 .feature td.off,.feature td.on{font-size:5.5mm;line-height:1.22;white-space:pre;text-align:center}.feature th:nth-child(3),.feature th:nth-child(4){text-align:center}
-.off{color:var(--pink)}.on{color:var(--mint)}.effect{font:4.7mm/1.25 TGSingle}.feature tfoot{display:none}
-.feature .panel{margin-top:2mm}.feature .example{font-size:7mm}.spacious td{height:11mm}.languages td{height:10mm}
+.off{color:var(--pink)}.on{color:var(--mint)}.effect,.desc,.notes,.key{font-variant-ligatures:none;font-feature-settings:"calt" 0}.effect{font:4.7mm/1.25 TGSingle}.feature tfoot{display:none}
+.feature .panel{margin-top:2mm}.feature .example{font-size:7mm}.spacious td{height:11mm}.languages td{height:9.2mm}
 .writing-pair{display:grid;grid-template-columns:1fr 1fr;border-block:.25mm solid var(--rule);margin:4mm 0}
 .writing-pair>div{display:grid;grid-template-rows:auto 1fr;justify-items:center;padding:4mm 2mm}.writing-pair>div+div{border-left:.25mm solid var(--rule)}
 .writing h4{color:var(--sky);font:4.3mm/1.3 TGDouble;margin:0 0 4mm}
@@ -54,14 +54,14 @@ table{border-collapse:collapse;width:100%}
 @media print{body{background:var(--paper)}.sheet{margin:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body><main>
 <section class="sheet cover">
-<header class="mast"><h1>天工等宽</h1><p>Tiangong Mono · 为现代工程制图而生 @ZHY</p></header>
+<header class="mast"><h1>天工等宽</h1><p>Tiangong Mono · 为现代工程制图而生 CREDIT</p></header>
 <div class="panel intro"><h3>// 设计说明</h3><ol class="notes">
 <li>本字体参考 GB/T 14691-93《技术制图——字体》，兼顾现代等宽字体的排版与阅读。</li>
 <li>汉字以技术制图常用的长仿宋为参照，选用霞鹜文楷等宽 GB，保留了楷书笔画自然的起笔与收笔。</li>
 <li>西文采用 Maple Mono，融合 Nerd Fonts 单格图标，便于图纸与代码共用。</li>
 <li>参照汉字宽高比 1/√2、字母数字约 6/14 的制图比例，另以两种字格来安排中西文混排。</li>
 <li>真等宽让每个汉字与西文字母各占一格，适合图框内的尺寸标注、零件明细栏和需要逐字对齐的表格。</li>
-<li>DW 让每个汉字占两格，保留文楷字形原来的比例，适合中西文混排的技术说明、注释与终端输出。</li>
+<li>DW 让每个汉字占两格，保留文楷字形原来的比例，适合中西文混排的技术说明、注释与技术文件。</li>
 <li>保留 Maple 的 OpenType 特性，可切换易混字符与连字。零默认点心，可选斜杠。</li>
 <li>两个家族均有五档平衡的字重及西文斜体。汉字在斜体中默认直立，可在构建时选择随西文一同倾斜。</li>
 </ol></div>
@@ -83,7 +83,7 @@ table{border-collapse:collapse;width:100%}
 |  2. 未注倒角 1 × 45°。                       |
 +-----------------------------------------+</pre></div>
 <div class="panel"><h3>2:1 等宽 · 常规文本 · 汉字为主</h3><p class="double technical">这套轴承座原先只有一张纸图。我们把它整理成 CAD 图纸时，在剖视图上补出了轴肩，又把孔径 ⌀60 和配合代号 H7/g6 标在一起。这样，装配人员读到尺寸就能找到对应的轴段，也能顺着图上的基准核对端面。</p></div>
-<div class="panel"><h3>工程符号与毫米</h3><table class="engineering"><colgroup><col class="ratio"><col span="10"><col span="2" class="unit"></colgroup><tbody>SIGN_ROWS</tbody></table><p class="desc">十个几何符号取自 Iosevka。每列以同一中线对照两种字宽。㎜ 是由两个 Maple 正体 m 合成的单位字符，宽度随汉字；普通 mm 始终占两个西文字格。</p></div>
+<div class="panel"><h3>工程符号与单位</h3><table class="engineering"><colgroup><col class="ratio"><col span="16"><col span="2" class="unit"></colgroup><tbody>SIGN_ROWS</tbody></table><p class="single example">1:1　㎝ ㎞ ㎡ ㎥ ㎛ ㎚ ㎫ ㎪ ㎐　　cm km m² m³ μm nm MPa kPa Hz</p><p class="double example">2:1　㎝ ㎞ ㎡ ㎥ ㎛ ㎚ ㎫ ㎪ ㎐</p><p class="desc">几何符号取自 Iosevka，按代表笔画校准线宽；十个单位由同档 Maple 正体组合，宽度随汉字，可与普通西文直接对照。</p></div>
 <div class="panel"><h3>代码与行内注释</h3><pre class="code"><span class="pink">const</span> point = { x: <span class="gold">10</span>, y: <span class="gold">20.5</span> };
 <span class="pink">if</span> (point.x &gt;= 0) { <span class="mint">// -&gt; 检查坐标</span> }</pre></div>
 <footer class="foot"></footer></section>
@@ -103,8 +103,8 @@ table{border-collapse:collapse;width:100%}
 <small>易混淆字符</small><span class="gridline">i1lLI DOQØ0o 2Zz 5S$ 8B&amp; g9q</span>
 <small>单格图标</small><span class="gridline">        󰻬 󰽉</span></div></div>
 <div class="panel"><h3>五档字重</h3><table class="weights"><thead><tr><th>2:1 等宽</th><th colspan="2">1:1 等宽 · 正体</th><th colspan="2">1:1 等宽 · 斜体</th><th>2:1 等宽</th></tr></thead><tbody>WEIGHT_ROWS</tbody></table><p class="desc">【】标出常用的常规、斜体、粗体、粗斜体。两端的「直」「斜」取自 2:1 等宽的对应发行字款，汉字以直代斜。</p></div>
-<div class="panel"><h3>中文斜体可选</h3><table class="slants"><thead><tr><th></th><th>西文斜体 · 中文直立</th><th>西文斜体 · 中文倾斜</th></tr></thead><tbody>SLANT_ROWS</tbody></table><p class="desc">左列为发行版，右列取自单独构建的 Oblique Han 字款。切换由构建设置 chinese_italic 控制。</p></div>
-<div class="panel"><h3>省略号的位置与节距</h3><p class="single example">数学　⋯　⋯⋯　⋯⋯⋯　　 中文　…　……　　 英文　...　......</p><p class="desc">数学用 ⋯ 每格三点，点心间隔为 200 单位。中文连续输入两枚 …，默认由 calt 换用文楷居中点形；英文句点沿基线排列。</p></div>
+<div class="panel"><h3>中文斜体可选</h3><table class="slants"><thead><tr><th></th><th>西文斜体 · 中文直立</th><th>西文斜体 · 中文倾斜</th></tr></thead><tbody>SLANT_ROWS</tbody></table><p class="desc">左列为发行版，右列取自单独构建的 Oblique Han 字款（1:1 倾角 7°、2:1 倾角 10°）。切换由构建设置 chinese_italic 控制。</p></div>
+<div class="panel"><h3>省略号的位置与节距</h3><p class="single example">数学　⋯　⋯⋯　⋯⋯⋯　　 中文　…　……　　 英文　...　......</p><p class="desc">数学用 ⋯ 每格三点，点心间隔为 200 单位。中文连续输入两枚及以上 …，默认由 calt 换用文楷居中点形；英文句点沿基线排列。</p></div>
 <footer class="foot"></footer></section>
 
 <section class="sheet feature"><header class="title"><h2>正体与斜体字形</h2><p>OpenType · 字母与数字的笔形</p></header>
@@ -118,7 +118,7 @@ SYMBOL_TABLE
 <footer class="foot"></footer></section>
 
 <section class="sheet feature languages"><header class="title"><h2>中文与排版特性</h2><p>OpenType · 标点、语言与数字位置</p></header>
-<p class="key">中文示例使用 2:1 等宽，以便看清格宽的变化。西里尔字形示例按俄语排版，再单独切换标签。</p>
+<p class="key">中文示例使用 2:1 等宽，以便看清格宽与 ss14 单格符号切换。西里尔字形示例按俄语排版，再单独切换标签。</p>
 LAYOUT_TABLE
 <div class="panel writing"><h3>横排与竖排</h3><div class="writing-pair">
 <div><h4>横排 · 自左向右</h4><div class="horizontal-reading">天工开物。<br>（剖视图）</div></div>

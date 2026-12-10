@@ -21,6 +21,7 @@ from fontTools import subset
 from fontTools.fontBuilder import FontBuilder
 from fontTools.misc.roundTools import otRound
 from fontTools.ttLib import TTFont
+from font_finish import add_presentation_forms, add_ss14_feature, finish_tables
 from cjk_layout import prepare_component
 from engineering import create_symbols, space_math_dots, verify_engineering
 from feature_defaults import apply_defaults, native_options
@@ -47,11 +48,17 @@ def check_checkout(folder, expected):
     check(actual == expected, f"Check out {expected} in {folder}")
 
 
-def build_maple(config, commit, normal_preset):
+def locked_file(folder, commit, filename):
+    return subprocess.check_output(["git", "-c", f"safe.directory={folder.as_posix()}", "-C",
+                                    folder, "show", f"{commit}:{filename}"])
+
+
+def build_maple(config, commit, normal_preset, work_root):
     python = MAPLE / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     # beta.4 looks for config.json in its source tree. Export a private build
     # tree so that local settings never edit the upstream checkout.
-    work = ROOT / "upstream" / ("build-maple-" + commit[:12])
+    work_root.mkdir(parents=True,exist_ok=True)
+    work = work_root.resolve() / ("build-maple-" + commit[:12])
     if not work.is_dir():
         with tempfile.TemporaryDirectory(dir=work.parent) as tmp:
             tree = Path(tmp) / "tree"
@@ -64,7 +71,7 @@ def build_maple(config, commit, normal_preset):
                 with tarfile.open(fileobj=archive) as tar:
                     tar.extractall(tree, filter="data")
             tree.rename(work)
-    defaults = json.loads((MAPLE / "config.json").read_text("utf-8"))
+    defaults = json.loads(locked_file(MAPLE, commit, "config.json"))
     for key, value in config.items():
         check(key in defaults or key == "ligature", f"Unknown Maple option: {key}")
         if isinstance(value, dict):
@@ -107,6 +114,8 @@ def rename_font(font, donor, profile, release, weight, weight_class, italic):
     style = ("Italic" if weight == "Regular" else weight + " Italic") if italic else weight
     ps_name = family.replace(" ", "") + "-" + style.replace(" ", "")
     linked_family = family if weight in ("Regular", "Bold") else f"{family} {weight}"
+    linked_family = linked_family.replace(" Oblique Han", " Obl")
+    check(len(linked_family.encode("utf-16-le")) <= 62, "GDI family name too long")
     linked_style = style if weight == "Bold" else ("Italic" if italic else "Regular")
     replacements = {
         0: "\n".join([names.getDebugName(0), donor["name"].getDebugName(0), release["copyright"]]),
@@ -119,7 +128,7 @@ def rename_font(font, donor, profile, release, weight, weight_class, italic):
     for index, value in replacements.items():
         names.removeNames(nameID=index)
         names.setName(value, index, 3, 1, 0x409)
-    localized = {1: family_zh + linked_family[len(family):], 2: linked_style,
+    localized = {1: family_zh + ("" if weight in ("Regular","Bold") else " " + weight), 2: linked_style,
                  4: f"{family_zh} {style}", 10: release["description_zh"],
                  16: family_zh, 17: style, 19: release["sample_zh"]}
     for index, value in localized.items():
@@ -162,7 +171,7 @@ def verify(path, base_path, selected, cells, unit):
             check(shape(result, sample, features) == shape(base, sample, features),
                   f"Maple shaping changed for {sample!r}")
     for sample, count in [("A中B", 2 + cells), ("国鬱，。", 4*cells),
-                          ("Ø60 H7/g6", 9), ("⌀", 1)]:
+                          ("⌀60 H7/g6", 9), ("⌀", 1)]:
         shaped = shape(result, sample)
         check(all(gid for gid, *_ in shaped) and sum(v[1] for v in shaped) == count * unit,
               f"Bad shaped width or missing glyph for {sample!r}")
@@ -172,7 +181,7 @@ def verify_vertical(path, mapping, cells, unit, contextual_ellipsis):
     face = hb.Font(hb.Face(path.read_bytes()))
     with TTFont(path) as font:
         cmap = font.getBestCmap()
-        for char in "中十，。、「」（）《》…":
+        for char in "中十，。、「」（）《》…—":
             name = cmap[ord(char)]
             buf = hb.Buffer()
             buf.add_str(char)
@@ -184,12 +193,13 @@ def verify_vertical(path, mapping, cells, unit, contextual_ellipsis):
             pos = buf.glyph_positions[0]
             check(pos.y_advance == -font["vmtx"][target][0] and pos.x_advance == 0,
                   f"Vertical advance failed: {char} in {path.name}")
-            if char in "，。（）《》…":
+            if char in "，。（）《》…—":
                 check(name != target, f"Missing vertical alternate: {char}")
         if contextual_ellipsis:
-            pair = shape(face, "……")
-            check(len(pair) == 2 and all(a == cells*unit for _, a, *_ in pair),
-                  "Contextual ellipsis")
+            for count in (2,3,4,7):
+                run = shape(face, "…" * count)
+                check(len(run) == count and {g for g,*_ in run} == {font.getGlyphID("ellipsis.full")}
+                      and all(a == cells*unit for _,a,*_ in run), "Contextual ellipsis")
         mark = hb.Buffer()
         mark.add_str("十\u302a")
         mark.direction, mark.script, mark.language = "ttb", "Hani", "zh"
@@ -200,7 +210,7 @@ def verify_vertical(path, mapping, cells, unit, contextual_ellipsis):
 
 def build_profile(base_path, maple_upright, donor, layer, component, profile, weight, weight_class,
                   italic, stage, work, config):
-    additions, selected, donor_uvs, vertical, vert_map, feature = layer
+    additions, selected, donor_uvs, vertical, vert_map, feature, collision_stats = layer
     features = component.with_suffix(".fea")
     features.write_text(feature, encoding="utf-8")
     merged = stage / f"merged-{component.stem}-{italic}.ttf"
@@ -216,15 +226,24 @@ def build_profile(base_path, maple_upright, donor, layer, component, profile, we
         iso_path = iso_dir / f"Iosevka-{weight}.ttf"
         stem_index = config["stems"]["styles"].index(weight)
         with TTFont(iso_path) as iso:
-            symbols, measurements = create_symbols(iso, iso_path, maple_upright, unit, profile["cells"], upm, axis,
-                                                    config["stems"]["han_single"][stem_index])
+            symbols, narrow_symbols, measurements = create_symbols(
+                iso, iso_path, maple_upright, unit, profile["cells"], upm, axis,
+                config["stems"]["han_single"][stem_index])
             iso_credit = iso["name"].getDebugName(0)
         cmap = font.getBestCmap() | additions
         for char, glyph in symbols.items():
             name = f"tg.engineering.u{ord(char):04X}"
             font["glyf"][name] = glyph
-            font["hmtx"][name] = unit * profile["cells"], glyph.xMin
+            font["hmtx"][name] = (unit if char == "⌀" else unit * profile["cells"]), glyph.xMin
             cmap[ord(char)] = name
+        ss14_map = {}
+        for char, glyph in narrow_symbols.items():
+            wide_name = f"tg.engineering.u{ord(char):04X}"
+            narrow_name = wide_name + ".narrow"
+            font["glyf"][narrow_name] = glyph
+            font["hmtx"][narrow_name] = unit, glyph.xMin
+            vertical[narrow_name] = upm, round(0.88 * upm) - getattr(glyph, "yMax", 0)
+            ss14_map[wide_name] = narrow_name
         fb = FontBuilder(font=font)
         fb.setupCharacterMap(cmap, uvs + donor_uvs or None)
         fallback_origin = round(0.88 * upm)
@@ -240,8 +259,13 @@ def build_profile(base_path, maple_upright, donor, layer, component, profile, we
         font["OS/2"].recalcCodePageRanges(font)
         ps_name = rename_font(font, donor, profile, config["release"], weight, weight_class, italic)
         names = font["name"]
-        names.setName(names.getDebugName(0) + "\n" + iso_credit, 0, 3, 1, 0x409)
+        names.setName("\n".join([names.getDebugName(0), iso_credit]), 0, 3, 1, 0x409)
         apply_defaults(font, config["selected"], italic, config["maple"]["ligature"])
+        if ss14_map:
+            add_ss14_feature(font, ss14_map)
+        with TTFont(maple_upright) as upright:
+            add_presentation_forms(font, upright, unit, config["stems"]["latin"][stem_index] * upm / 1000)
+        finish_tables(font, config["epoch"], config["stems"]["latin"][stem_index]*upm/1000)
         path = stage / (ps_name + ".ttf")
         font.save(path)
     verify(path, base_path, selected, profile["cells"], unit)
@@ -255,6 +279,8 @@ def specimen_font(path, text):
     with TTFont(path) as font:
         options = subset.Options()
         options.layout_features = ["*"]
+        font.flavor = "woff2"
+        font.recalcTimestamp = False
         subsetter = subset.Subsetter(options)
         subsetter.populate(text=text)
         subsetter.subset(font)
@@ -346,7 +372,6 @@ def build_weight(vfs, axis, source, source_stem, row, config, rules, stage, incl
     work = vfs[0].parents[2]
     ref_path = work / "sources/cjk/variable-source/MapleMono-CJK-Base-VF.ttf"
     with TTFont(source) as donor, TTFont(ref_path) as template:
-        instantiateVariableFont(template, {"wght": axis}, inplace=True)
         for key in config["build"]["width_profiles"]:
             profile = config["profiles"][key]
             target = double if profile["cells"] == 2 else single
@@ -356,7 +381,8 @@ def build_weight(vfs, axis, source, source_stem, row, config, rules, stage, incl
                 if layer is None or slant:
                     component = stage / f"component-{style}-{key}-{int(slant)}.ttf"
                     with TTFont(base) as probe:
-                        angle = -probe["post"].italicAngle if slant else 0
+                        angle = (config["build"].get("oblique_angle_single", 7.0)
+                                 if profile["cells"] == 1 else -probe["post"].italicAngle) if slant else 0
                         outlines = WenKaiOutlines(source, donor, probe["head"].unitsPerEm,
                                                   double, target, source_stem)
                         layer = prepare_component(component, probe, donor, template,
@@ -372,7 +398,7 @@ def build_weight(vfs, axis, source, source_stem, row, config, rules, stage, incl
                       f"Han stem: {path.name}")
                 result.update(file=path.name, profile=key, style=style, italic=bool(italic),
                               maple_axis=axis, donor=source.name, donor_stem=source_stem,
-                              engineering_strokes=symbol_measurements)
+                              engineering_strokes=symbol_measurements, han_contacts=layer[-1])
                 records.append(result)
     return records
 
@@ -382,8 +408,8 @@ def weight_specimen(rows, stage, version):
     css, lines = [], []
     for i, r in enumerate(rows):
         name = f"s{i}"
-        data = specimen_font(stage / r["file"], template)
-        css.append(f"@font-face{{font-family:{name};src:url(data:font/ttf;base64,{data})}}")
+        data = specimen_font(stage / r["file"], json.loads(re.search(r"const text=(.*?);", template)[1]))
+        css.append(f"@font-face{{font-family:{name};src:url(data:font/woff2;base64,{data})}}")
         ratio = r["profile"].replace("to", ":")
         lines.append(f'<tr><td>{r["weight"]} {r["style"]}</td><td>{ratio}</td>'
                      f'<td>{"斜体" if r["italic"] else "正体"}</td>'
@@ -396,12 +422,21 @@ def weight_specimen(rows, stage, version):
 
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--all-weights", action="store_true")
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--all-weights", action="store_true",
+                      help="Build all five weights, full TTCs, and basic 4-style RIBBI TTCs")
+    mode.add_argument("--basic-weights", action="store_true",
+                      help="Build only Regular and Bold weights and basic 4-style RIBBI TTCs")
     cli.add_argument("--chinese-italic", choices=["upright", "oblique"],
                      help="Override the Chinese outlines used in italic faces")
+    cli.add_argument("--maple-work-root", type=Path, default=ROOT / "upstream")
+    cli.add_argument("--config", type=Path, default=ROOT / "regular.toml")
+    cli.add_argument("--output-root", type=Path, default=ROOT / "dist")
     args = cli.parse_args()
     lock = tomllib.loads((ROOT / "sources.lock.toml").read_text("utf-8"))
-    config = tomllib.loads((ROOT / "regular.toml").read_text("utf-8"))
+    config = tomllib.loads(args.config.read_text("utf-8"))
+    config["epoch"] = int(os.environ.get("SOURCE_DATE_EPOCH", config["release"]["timestamp"]))
+    os.environ.update(SOURCE_DATE_EPOCH=str(config["epoch"]), PYTHONHASHSEED="0")
     config["iosevka"] = lock["iosevka"]
     iso_dir = ROOT / lock["iosevka"]["directory"]
     for name, digest in lock["iosevka"]["sha256"].items():
@@ -412,12 +447,12 @@ def main():
     version = config["release"]["version"]
     check(re.fullmatch(r"[0-9]{1,4}\.[0-9]{3}", version), "Expected release version X.YYY")
     check(re.fullmatch(r"[ -~]{4}", config["release"]["vendor_id"]), "Expected four ASCII vendor characters")
-    output_dir = ROOT / "dist" / ("v" + version)
+    output_dir = args.output_root / ("v" + version)
     if config["build"]["chinese_italic"] == "oblique":
         output_dir = output_dir / "oblique"
         for profile in config["profiles"].values():
             profile["family"] += " Oblique Han"
-            profile["family_zh"] += " Oblique Han"
+            profile["family_zh"] += " 斜汉"
     profiles = config["build"]["width_profiles"]
     check(bool(profiles) and len(profiles) == len(set(profiles))
           and set(profiles) <= config["profiles"].keys(), "Invalid width_profiles")
@@ -432,8 +467,11 @@ def main():
         with TTFont(source) as font:
             donors.append((source, stem(font, "十")))
     native, config["selected"] = native_options(config)
-    vfs = build_maple(native, lock["maple"]["commit"], config["build"]["normal_preset"])
+    for name, expected in lock["nerd_fonts"]["sha256"].items():
+        check(hashlib.sha256((ROOT/name).read_bytes()).hexdigest() == expected, f"NF notice mismatch: {name}")
+    vfs = build_maple(native, lock["maple"]["commit"], config["build"]["normal_preset"], args.maple_work_root)
     resolved = json.loads((vfs[0].parents[1] / "build-config.json").read_text("utf-8"))
+    config["resolved_freeze"] = resolved["feature_freeze"]
     config["dash_mode"] = resolved["feature_freeze"]["cv98"]
     # --normal can hard-freeze additional tags after Maple reads config.json.
     config["selected"] = [t for t in config["selected"] if resolved["feature_freeze"][t] == "ignore"]
@@ -441,7 +479,9 @@ def main():
     goals = config["stems"]
     weights = list(zip(*(goals[k] for k in ("styles", "classes", "latin", "han_double", "han_single")),
                        strict=True))
-    if not args.all_weights:
+    if args.basic_weights:
+        weights = [r for r in weights if r[0] in ("Regular", "Bold")]
+    elif not args.all_weights:
         weights = [r for r in weights if r[0] == "Regular"]
     axes = choose_axes(vfs, [r[2] for r in weights])
     ranges = [tuple(int(x, 16) for x in r.split("-")) for r in config["wenkai"]["ranges"]]
@@ -475,19 +515,31 @@ def main():
             if cells == 1 and reference and not slanted:
                 verify_punctuation_shapes(stage / row["file"], reference)
         outputs.append(write_audit(stage, config))
+        basic_rows = [r for r in records if r["style"] in ("Regular", "Bold")]
         if args.all_weights:
             outputs.append(weight_specimen(records, stage, version))
             outputs.extend(build_collections(stage, records))
+        if len({r["style"] for r in basic_rows}) == 2 and all(
+                {bool(r["italic"]) for r in basic_rows if r["style"] == s} == {False, True}
+                for s in ("Regular", "Bold")):
+            outputs.extend(build_collections(stage, basic_rows, suffix="-Basic"))
         reports = {"regular-measurements.json": [r for r in records if r["style"] == "Regular"]}
         if args.all_weights:
             reports["weight-measurements.json"] = records
+        elif args.basic_weights:
+            reports["basic-measurements.json"] = records
         for name, rows in reports.items():
             report = stage / name
             report.write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             outputs.append(report)
-        for upstream, name in [(MAPLE, "Maple-OFL.txt"), (WENKAI, "WenKaiGB-OFL.txt"),
-                               (iso_dir, "Iosevka-OFL.txt")]:
-            outputs.append(Path(shutil.copyfile(upstream / "OFL.txt", stage / name)))
+        for folder,key,name in ((MAPLE,"maple","Maple-OFL.txt"),(WENKAI,"wenkai_gb","WenKaiGB-OFL.txt")):
+            license_path = stage / name
+            license_path.write_bytes(locked_file(folder,lock[key]["commit"],"OFL.txt"))
+            outputs.append(license_path)
+        for src,name in ((ROOT/"OFL.txt","Tiangong-OFL.txt"),(iso_dir/"OFL.txt","Iosevka-OFL.txt"),
+                         (ROOT/"NerdFonts-LICENSE.txt","NerdFonts-LICENSE.txt"),
+                         (ROOT/"NerdFonts-Audit.txt","NerdFonts-Audit.txt")):
+            outputs.append(Path(shutil.copyfile(src,stage/name)))
         for path in outputs:
             path.replace(output_dir / path.name)
 

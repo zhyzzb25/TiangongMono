@@ -1,0 +1,154 @@
+name: Build and Release Tiangong Mono
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout TiangongMono
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install system ttfautohint
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ttfautohint
+
+      - name: Install project Python dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/python -m pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
+
+      - name: Prepare locked upstream repositories and Iosevka
+        run: |
+          python - <<'PY'
+          import hashlib, pathlib, subprocess, tomllib, urllib.request, zipfile
+          lock = tomllib.loads(pathlib.Path("sources.lock.toml").read_text("utf8"))
+          for key, dest in (("maple", "upstream/maple"), ("wenkai_gb", "upstream/wenkai")):
+              subprocess.run(["git", "clone", "--depth", "1", "--branch", lock[key]["tag"], lock[key]["repository"], dest], check=True)
+              head = subprocess.check_output(["git", "-C", dest, "rev-parse", "HEAD"], text=True).strip()
+              if head != lock[key]["commit"]:
+                  subprocess.run(["git", "-C", dest, "fetch", "--depth", "1", "origin", lock[key]["commit"]], check=True)
+                  subprocess.run(["git", "-C", dest, "checkout", lock[key]["commit"]], check=True)
+          iso_dir = pathlib.Path(lock["iosevka"]["directory"])
+          iso_dir.mkdir(parents=True, exist_ok=True)
+          zip_path = iso_dir / "iosevka.zip"
+          urllib.request.urlretrieve(lock["iosevka"]["archive"], zip_path)
+          with zipfile.ZipFile(zip_path) as z:
+              for name, expected_sha in lock["iosevka"]["sha256"].items():
+                  if name == "OFL.txt":
+                      continue
+                  written = False
+                  for member in z.namelist():
+                      if member.endswith("/" + name) or member == name:
+                          data = z.read(member)
+                          if hashlib.sha256(data).hexdigest() == expected_sha:
+                              (iso_dir / name).write_bytes(data)
+                              written = True
+                              break
+                  if not written:
+                      raise ValueError(f"Could not find SHA-256-matched {name} in Iosevka archive")
+          zip_path.unlink()
+          tag = lock["iosevka"]["tag"]
+          urllib.request.urlretrieve(f"https://raw.githubusercontent.com/be5invis/Iosevka/{tag}/LICENSE.md", iso_dir / "OFL.txt")
+          PY
+
+      - name: Set up Maple upstream environment
+        run: |
+          python -m venv upstream/maple/.venv
+          upstream/maple/.venv/bin/python -m pip install --upgrade pip
+          upstream/maple/.venv/bin/pip install -r upstream/maple/requirements.txt
+
+      - name: Run checks and full release build
+        run: |
+          .venv/bin/python -m unittest test_font_rules -v
+          .venv/bin/python audit_upstream.py --check-lock
+          .venv/bin/python sync_release.py --check --skip-checksums
+          .venv/bin/python build_regular.py --all-weights
+
+      - name: Package release checksums and notes
+        run: |
+          VERSION=$(.venv/bin/python -c 'import tomllib; print(tomllib.load(open("regular.toml","rb"))["release"]["version"])')
+          cd "dist/v${VERSION}"
+          sha256sum \
+            TiangongMono.ttc \
+            TiangongMonoDW.ttc \
+            TiangongMono-Basic.ttc \
+            TiangongMonoDW-Basic.ttc \
+            Print-specimen.pdf \
+            Print-specimen.html \
+            Regular-specimen.html \
+            Weight-specimen.html \
+            feature-audit.zip \
+            regular-measurements.json \
+            weight-measurements.json \
+            *-OFL.txt \
+            NerdFonts-*.txt > SHA256SUMS.txt
+          cat > /tmp/release-body.md <<EOF
+          # 天工等宽 Tiangong Mono v${VERSION}
+
+          面向中西文工程制图与技术混排的开源等宽字体（**1:1** `Tiangong Mono` 与 **2:1** `Tiangong Mono DW`）。
+
+          ## 安装包选择指南
+
+          同一家族的 **完整版（10 款，5 字重 × 正/斜体）** 与 **基本版（4 款 RIBBI：`Regular / Italic / Bold / BoldItalic`）** 共用相同的家族名称，**每个家族请只二选一安装**：
+
+          | 文件 | 家族与比例 | 包含样式 | 推荐场景 |
+          |---|---|---|---|
+          | `TiangongMono.ttc` | 天工等宽（1:1） | 10 款（Light–Bold 正/斜） | 现代 IDE、多字重工程制图与排版 |
+          | `TiangongMono-Basic.ttc` | 天工等宽（1:1） | 4 款（Regular/Italic/Bold/BoldItalic） | AutoCAD、Office、轻量安装（体积减半） |
+          | `TiangongMonoDW.ttc` | 天工等宽 DW（2:1） | 10 款（Light–Bold 正/斜） | 代码与中文注释混排、多字重技术文档 |
+          | `TiangongMonoDW-Basic.ttc` | 天工等宽 DW（2:1） | 4 款（Regular/Italic/Bold/BoldItalic） | 轻量技术正文、CAD/Office 基本四字重环境 |
+
+          - 详细说明与特性列表见 [README](https://github.com/${{ github.repository }}/blob/v${VERSION}/README.md) 与 [发行说明](https://github.com/${{ github.repository }}/blob/v${VERSION}/发行说明.md)。
+          - 静态六页 A3 样张可下载附件 `Print-specimen.pdf` 或 `Print-specimen.html` 查看。
+          - 请使用附件中的 `SHA256SUMS.txt` 核对本 Release 下载产物的校验值。
+          EOF
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: tiangong-mono-release
+          path: |
+            dist/v*/TiangongMono*.ttc
+            dist/v*/Print-specimen.pdf
+            dist/v*/Print-specimen.html
+            dist/v*/Regular-specimen.html
+            dist/v*/Weight-specimen.html
+            dist/v*/SHA256SUMS.txt
+            dist/v*/feature-audit.zip
+            dist/v*/*-measurements.json
+            dist/v*/*-OFL.txt
+            dist/v*/NerdFonts-*.txt
+
+      - name: Attach to GitHub Release on tag push
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "天工等宽 Tiangong Mono ${{ github.ref_name }}"
+          body_path: /tmp/release-body.md
+          fail_on_unmatched_files: true
+          files: |
+            dist/v*/TiangongMono*.ttc
+            dist/v*/Print-specimen.pdf
+            dist/v*/Print-specimen.html
+            dist/v*/Regular-specimen.html
+            dist/v*/Weight-specimen.html
+            dist/v*/SHA256SUMS.txt
+            dist/v*/feature-audit.zip
+            dist/v*/*-measurements.json
+            dist/v*/*-OFL.txt
+            dist/v*/NerdFonts-*.txt

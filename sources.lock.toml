@@ -31,3 +31,11 @@ directory = "upstream/measurement-source/iosevka-34.9.1"
 "Iosevka-SemiBold.ttf" = "0475dbd8bc1cbc7235ef6fd31213628eb71819193f81d418538bd9df25db2b7e"
 "Iosevka-Bold.ttf" = "1988973571c96725d240c97bd2131b5deecdedfc537ffd30e11aff6ec0286488"
 "OFL.txt" = "4ba53c7c1cb39279aae5f8d7d22054c485c71169920e5a36ed098b115e2e3c5d"
+
+[nerd_fonts]
+repository = "https://github.com/ryanoasis/nerd-fonts"
+tag = "v3.5.0"
+
+[nerd_fonts.sha256]
+"NerdFonts-Audit.txt" = "c2a3f634fa1e5001912f4f19a42fa86fdef5654691b70000f936089325aa404f"
+"NerdFonts-LICENSE.txt" = "1f6ad4edae6479aaace3112ede5279a23284ae54b2a34db66357aef5f64df160"

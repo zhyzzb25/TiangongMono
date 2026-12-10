@@ -1,0 +1,47 @@
+name: 问题反馈 / Bug Report
+description: 反馈字体渲染、字形缺失、OpenType 特性或工程制图对齐问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: 感谢反馈问题！请尽量提供完整环境信息与复现文本，以便定位排查。
+  - type: dropdown
+    id: edition
+    attributes:
+      label: 使用的字体家族与版本
+      options:
+        - Tiangong Mono (1:1 完整版 TTC)
+        - Tiangong Mono-Basic (1:1 基本四款 TTC)
+        - Tiangong Mono DW (2:1 完整版 TTC)
+        - Tiangong Mono DW-Basic (2:1 基本四款 TTC)
+        - 本地构建（含 Oblique Han / 自定义配置）
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 字体版本号
+      placeholder: 例如 v1.005
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 操作系统与软件环境
+      placeholder: 例如 Windows 11 / AutoCAD 2024 / VS Code 1.x / Windows Terminal
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与复现文本
+      description: 请附上具体出错字符（或 Unicode 码位）、开启的 OpenType 特性及期望效果。
+      placeholder: 例如：在启用 ss14 后，DW 版在某终端中……
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: 截图或补充说明
+      description: 可直接粘贴截图或提供对比图。

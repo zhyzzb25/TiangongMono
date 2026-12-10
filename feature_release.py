@@ -5,9 +5,12 @@ import io
 import json
 from collections import defaultdict
 from contextlib import ExitStack
-from zipfile import ZipFile, ZIP_DEFLATED
+from time import gmtime
+import warnings
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 import uharfbuzz as hb
+from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.ttLib import TTCollection, TTFont
 from fontTools.ttLib.tables.otBase import BaseTable
 
@@ -65,6 +68,11 @@ def write_audit(stage, config):
     inputs.extend(sorted(p for p in stage.glob("*.ttf")
                          if not p.name.startswith(("base-", "component-", "merged-"))))
     with ZipFile(path, "w", ZIP_DEFLATED, compresslevel=5) as archive:
+        def write(name, data):
+            info = ZipInfo(name, gmtime(max(config["epoch"],315532800))[:6])
+            info.create_system = 3
+            info.external_attr = 0o644 << 16
+            archive.writestr(info,data,compress_type=ZIP_DEFLATED,compresslevel=5)
         for p in inputs:
             with TTFont(p) as font:
                 digest = hashlib.sha256()
@@ -77,21 +85,21 @@ def write_audit(stage, config):
                     folder = p.stem
                     unique[key] = folder
                     index = {t: feature_index(font, t) for t in tables}
-                    archive.writestr(folder + "/features.json",
+                    write(folder + "/features.json",
                                      json.dumps(index, indent=1, ensure_ascii=False))
-                    archive.writestr(folder + "/glyph-features.json",
+                    write(folder + "/glyph-features.json",
                                      json.dumps(glyph_features(index), ensure_ascii=False, indent=1))
                     xml = io.BytesIO()
                     font.saveXML(xml, tables=tables)
-                    archive.writestr(folder + "/layout.ttx", xml.getvalue())
+                    write(folder + "/layout.ttx", xml.getvalue())
                 catalog[p.name] = unique[key]
-        archive.writestr("index.json", json.dumps(
+        write("index.json", json.dumps(
             {"reversible_defaults": config["selected"], "layouts_by_face": catalog},
             indent=2, ensure_ascii=False))
     return path
 
 
-def build_collections(stage, rows, output_dir=None):
+def build_collections(stage, rows, output_dir=None, suffix=""):
     families = defaultdict(list)
     for row in rows:
         with TTFont(stage / row["file"], lazy=True) as font:
@@ -100,7 +108,7 @@ def build_collections(stage, rows, output_dir=None):
     target = stage if output_dir is None else output_dir
     outputs = []
     for family, members in families.items():
-        filename = family.replace(" ", "") + ".ttc"
+        filename = family.replace(" ", "") + suffix + ".ttc"
         path = target / filename
         if path.parent != target or path in outputs:
             raise ValueError(f"Ambiguous collection name: {family}")
@@ -109,30 +117,198 @@ def build_collections(stage, rows, output_dir=None):
     return outputs
 
 
+def _raw_glyf_map(font):
+    raw = font.reader["glyf"]
+    locs = font["loca"].locations
+    return {gn: raw[locs[i]:locs[i+1]] for i, gn in enumerate(font.getGlyphOrder())}
+
+
+def _reorder_coverage(cov, gid_of, parallel=None):
+    if not cov or not cov.glyphs:
+        return
+    order = sorted(range(len(cov.glyphs)), key=lambda i: gid_of(cov.glyphs[i]))
+    cov.glyphs = [cov.glyphs[i] for i in order]
+    if parallel is not None:
+        parallel[:] = [parallel[i] for i in order]
+
+
+def sort_coverages(font):
+    gid_of = font.getGlyphID
+    for tag in ("GSUB", "GPOS"):
+        if tag not in font:
+            continue
+        for lk in font[tag].table.LookupList.Lookup:
+            for sub in lk.SubTable:
+                s = getattr(sub, "ExtSubTable", sub)
+                cov = getattr(s, "Coverage", None)
+                if isinstance(cov, list):
+                    for c in cov:
+                        _reorder_coverage(c, gid_of)
+                elif cov is not None:
+                    fmt = getattr(s, "Format", 1)
+                    if tag == "GSUB" and lk.LookupType == 5 and fmt == 1:
+                        _reorder_coverage(cov, gid_of, s.SubRuleSet)
+                    elif tag == "GSUB" and lk.LookupType == 6 and fmt == 1:
+                        _reorder_coverage(cov, gid_of, s.ChainSubRuleSet)
+                    elif tag == "GSUB" and lk.LookupType == 8:
+                        _reorder_coverage(cov, gid_of, s.Substitute)
+                    elif tag == "GPOS" and lk.LookupType == 1 and fmt == 2:
+                        _reorder_coverage(cov, gid_of, s.Value)
+                    elif tag == "GPOS" and lk.LookupType == 2 and fmt == 1:
+                        _reorder_coverage(cov, gid_of, s.PairSet)
+                        for ps in s.PairSet:
+                            ps.PairValueRecord.sort(key=lambda r: gid_of(r.SecondGlyph))
+                    elif tag == "GPOS" and lk.LookupType == 3:
+                        _reorder_coverage(cov, gid_of, s.EntryExitRecord)
+                    elif tag == "GPOS" and lk.LookupType == 7 and fmt == 1:
+                        _reorder_coverage(cov, gid_of, s.PosRuleSet)
+                    elif tag == "GPOS" and lk.LookupType == 8 and fmt == 1:
+                        _reorder_coverage(cov, gid_of, s.ChainPosRuleSet)
+                    else:
+                        _reorder_coverage(cov, gid_of)
+                for attr in ("BacktrackCoverage", "InputCoverage", "LookAheadCoverage"):
+                    for c in getattr(s, attr, []) or []:
+                        _reorder_coverage(c, gid_of)
+                if tag == "GPOS":
+                    if lk.LookupType == 4:
+                        _reorder_coverage(s.MarkCoverage, gid_of, s.MarkArray.MarkRecord)
+                        _reorder_coverage(s.BaseCoverage, gid_of, s.BaseArray.BaseRecord)
+                    elif lk.LookupType == 5:
+                        _reorder_coverage(s.MarkCoverage, gid_of, s.MarkArray.MarkRecord)
+                        _reorder_coverage(s.LigatureCoverage, gid_of, s.LigatureArray.LigatureAttach)
+                    elif lk.LookupType == 6:
+                        _reorder_coverage(s.Mark1Coverage, gid_of, s.Mark1Array.MarkRecord)
+                        _reorder_coverage(s.Mark2Coverage, gid_of, s.Mark2Array.Mark2Record)
+
+
 def build_collection(stage, rows, path):
-    with ExitStack() as files:
-        collection = TTCollection()
-        collection.fonts = [files.enter_context(TTFont(stage / r["file"], lazy=True,
-                                                       recalcTimestamp=False)) for r in rows]
+    by_style = defaultdict(dict)
+    for row in rows:
+        by_style[row["style"]][bool(row["italic"])] = row
+    can_share = len(rows) >= 2 and all(set(pair) == {False, True} for pair in by_style.values())
+    if can_share:
+        first_pair = next(iter(by_style.values()))
+        with TTFont(stage / first_pair[False]["file"], lazy=True) as u0, \
+             TTFont(stage / first_pair[True]["file"], lazy=True) as i0:
+            um0, im0 = _raw_glyf_map(u0), _raw_glyf_map(i0)
+            shared_count = sum(1 for gn in (set(um0) & set(im0)) if um0[gn] == im0[gn])
+            if shared_count < 10000:
+                can_share = False
+
+    if not can_share:
+        with ExitStack() as files:
+            collection = TTCollection()
+            collection.fonts = [files.enter_context(TTFont(stage / r["file"], lazy=True,
+                                                           recalcTimestamp=False)) for r in rows]
+            collection.save(path, shareTables=True)
+        with TTCollection(path, lazy=True) as packed:
+            if len(packed) != len(rows):
+                raise ValueError("Incomplete collection")
+            seen = set()
+            for face, row in zip(packed.fonts, rows, strict=True):
+                with TTFont(stage / row["file"], lazy=True) as source:
+                    ps = face["name"].getDebugName(6)
+                    if ps in seen or ps + ".ttf" != row["file"] or set(face.keys()) != set(source.keys()):
+                        raise ValueError(f"Unexpected member: {ps}")
+                    seen.add(ps)
+                    for t in source.reader.keys():
+                        a, b = source.reader[t], face.reader[t]
+                        if t == "head":
+                            a, b = a[:8] + a[12:], b[:8] + b[12:]
+                        if a != b:
+                            raise ValueError(f"TTC changed {ps} {t}")
+        return
+
+    union_diff, only_i_all = set(), set()
+    base_u_order, base_i_order = [], []
+    for pair in by_style.values():
+        with TTFont(stage / pair[False]["file"], lazy=True) as u, \
+             TTFont(stage / pair[True]["file"], lazy=True) as it:
+            um, im = _raw_glyf_map(u), _raw_glyf_map(it)
+            u_order, i_order = u.getGlyphOrder(), it.getGlyphOrder()
+            if not base_u_order:
+                base_u_order, base_i_order = u_order, i_order
+            if u_order != base_u_order or i_order != base_i_order:
+                raise ValueError("Inconsistent glyph orders across styles for TTC sharing")
+            u_set, i_set = set(u_order), set(i_order)
+            only_i_all |= (i_set - u_set)
+            for gn in (u_set & i_set):
+                if gn != ".notdef" and um[gn] != im[gn]:
+                    union_diff.add(gn)
+    u_set = set(base_u_order)
+    rename = {gn: "it." + gn for gn in union_diff}
+    i_extra = [rename.get(gn, gn) for gn in base_i_order if gn != ".notdef" and (gn in union_diff or gn in only_i_all)]
+    shared_order = list(base_u_order) + i_extra
+
+    font_by_file = {}
+    for pair in by_style.values():
+        u = TTFont(stage / pair[False]["file"], recalcTimestamp=False)
+        u.ensureDecompiled()
+        it = TTFont(stage / pair[True]["file"], recalcTimestamp=False)
+        _ = it["post"]
+        it.setGlyphOrder([rename.get(gn, gn) for gn in it.getGlyphOrder()])
+        it.ensureDecompiled()
+        it["post"].extraNames = []
+        it["post"].mapping = {}
+        u_glyf, i_glyf = u["glyf"], it["glyf"]
+        shared_glyf = {gn: (u_glyf[gn] if gn in u_glyf.glyphs and gn in u_set else i_glyf[gn])
+                       for gn in shared_order}
+        for f in (u, it):
+            f.setGlyphOrder(shared_order)
+            f["glyf"].glyphOrder = shared_order
+            f["glyf"].glyphs = dict(shared_glyf)
+            f["head"].indexToLocFormat = 1
+            unit = f["hmtx"][f.getBestCmap()[48]][0]
+            upm = f["head"].unitsPerEm
+            for gn in shared_order:
+                f["hmtx"].metrics.setdefault(gn, (unit, 0))
+                if "vmtx" in f:
+                    f["vmtx"].metrics.setdefault(gn, (upm, 0))
+            sort_coverages(f)
+        font_by_file[pair[False]["file"]] = u
+        font_by_file[pair[True]["file"]] = it
+
+    collection = TTCollection()
+    collection.fonts = [font_by_file[r["file"]] for r in rows]
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
         collection.save(path, shareTables=True)
-    # Reopen the delivered container by index. The standalone checksum
-    # adjustment in head is the only field a TTC writer may change here.
-    with TTCollection(path, lazy=True) as packed:
+    for w in caught:
+        if "Coverage is not sorted" in str(w.message):
+            raise ValueError(f"Unsorted coverage warning in {path.name}: {w.message}")
+    for f in font_by_file.values():
+        f.close()
+
+    with TTCollection(path) as packed:
         if len(packed) != len(rows):
             raise ValueError("Incomplete collection")
+        glyf_offsets = {f.reader.tables["glyf"].offset for f in packed.fonts}
+        loca_offsets = {f.reader.tables["loca"].offset for f in packed.fonts}
+        if len(glyf_offsets) != len(by_style) or len(loca_offsets) != len(by_style):
+            raise ValueError(f"Expected {len(by_style)} shared glyf/loca tables, got {len(glyf_offsets)}/{len(loca_offsets)}")
         seen = set()
         for face, row in zip(packed.fonts, rows, strict=True):
-            with TTFont(stage / row["file"], lazy=True) as source:
+            with TTFont(stage / row["file"]) as source:
                 ps = face["name"].getDebugName(6)
                 if ps in seen or ps + ".ttf" != row["file"] or set(face.keys()) != set(source.keys()):
                     raise ValueError(f"Unexpected member: {ps}")
                 seen.add(ps)
-                for t in source.reader.keys():
-                    a, b = source.reader[t], face.reader[t]
-                    if t == "head":
-                        a, b = a[:8] + a[12:], b[:8] + b[12:]
-                    if a != b:
-                        raise ValueError(f"TTC changed {ps} {t}")
+                fc, sc = face.getBestCmap(), source.getBestCmap()
+                if set(fc.keys()) != set(sc.keys()):
+                    raise ValueError(f"TTC cmap mismatch in {ps}")
+                for cp in sc:
+                    if face["hmtx"][fc[cp]] != source["hmtx"][sc[cp]]:
+                        raise ValueError(f"TTC hmtx mismatch at U+{cp:04X} in {ps}")
+                    if face["vmtx"][fc[cp]] != source["vmtx"][sc[cp]]:
+                        raise ValueError(f"TTC vmtx mismatch at U+{cp:04X} in {ps}")
+                f_set, s_set = face.getGlyphSet(), source.getGlyphSet()
+                for ch in ("A", "a", "á", "f", "ﬀ", "H", "十", "鬱", "⌀", "⏥", "⌱", "⌲", "⌳", "㎜", "\u302a", "\u3099", "\ue0b0"):
+                    if ord(ch) in sc:
+                        r1, r2 = DecomposingRecordingPen(f_set), DecomposingRecordingPen(s_set)
+                        f_set[fc[ord(ch)]].draw(r1)
+                        s_set[sc[ord(ch)]].draw(r2)
+                        if r1.value != r2.value:
+                            raise ValueError(f"TTC outline mismatch at {ch!r} in {ps}")
 
 
 def glyph_run(face, font, text, features):
@@ -159,7 +335,6 @@ def verify_punctuation(path, cells, dash_mode, slanted):
                     if (advance != unit or ink.xMin + offset < 0 or
                             ink.xMax + offset > unit):
                         raise ValueError(f"{path.name}: single-cell punctuation {char} {opts}")
-            return
         if dash_mode == "disable":
             return
         opts = {"cv98": True, "calt": False}
@@ -167,18 +342,23 @@ def verify_punctuation(path, cells, dash_mode, slanted):
             run = glyph_run(face, font, "甲" + "—" * count + "乙", opts)[1:-1]
             expected = ["first", *(["middle"] * (count - 2)), "last"]
             if len(run) != count:
-                raise ValueError(f"{path.name}: DW dash count {count}")
+                raise ValueError(f"{path.name}: {cells}:1 dash count {count}")
             for (name, advance, x, y), role in zip(run, expected, strict=True):
-                if (not name.endswith("." + role) or advance != 2 * unit or x or y):
-                    raise ValueError(f"{path.name}: DW dash {role}")
+                if (not name.endswith("." + role) or advance != cells * unit or x or y):
+                    raise ValueError(f"{path.name}: {cells}:1 dash {role}")
                 ink = glyf[name]
                 if not slanted and ((role != "first" and ink.xMin != 0)
-                                    or (role != "last" and ink.xMax != advance)):
-                    raise ValueError(f"{path.name}: open DW dash seam")
+                                    or (role != "last" and ink.xMax != advance)
+                                    or ink.xMin < 0 or ink.xMax > advance):
+                    raise ValueError(f"{path.name}: {cells}:1 dash seam or bounds")
         single = glyph_run(face, font, "—", opts)[0]
         separate = glyph_run(face, font, "—甲—", opts)
-        if separate[::2] != [single, single] or single[1] != 2 * unit:
-            raise ValueError(f"{path.name}: isolated DW dash")
+        if separate[::2] != [single, single] or single[1] != cells * unit:
+            raise ValueError(f"{path.name}: isolated {cells}:1 dash")
+        if not slanted:
+            ink = glyf[single[0]]
+            if ink.xMin < 0 or ink.xMax > single[1]:
+                raise ValueError(f"{path.name}: isolated {cells}:1 dash bounds")
         if dash_mode == "ignore" and any(row[1] != unit for row in glyph_run(face, font, "——", {})):
             raise ValueError(f"{path.name}: default Maple dash")
         buf = hb.Buffer()
@@ -234,7 +414,7 @@ def verify_switches(path, base_path, italic, config):
                 raise ValueError(f"No visible change in {path.name}: {text!r} {opts}")
 
         def active(tag):
-            return config["maple"]["feature_freeze"].get(tag, "ignore") == "ignore"
+            return config["resolved_freeze"].get(tag, "ignore") == "ignore"
 
         with_liga = config["maple"]["ligature"]
         # Verify every single-substitution pair, including unencoded symbols,
@@ -297,13 +477,23 @@ def verify_switches(path, base_path, italic, config):
             for text in ("|>", "<|", "||>", "<||", "<|>", "|||>", "<|||"):
                 compare(text, {}, {"cv66": 1})
                 compare(text, {"cv66": 1}, {})
+        if not italic and active("cv11"):
+            base_ff = glyph_run(rf, result, "ﬀ", {})
+            cv11_ff = glyph_run(rf, result, "ﬀ", {"cv11": 1})
+            if base_ff == cv11_ff or base_ff[0][1] != cv11_ff[0][1]:
+                raise ValueError(f"{path.name}: upright U+FB00 cv11 switch")
+            for opts in ({}, {"cv11": 1}):
+                [(name, advance, offset, _)] = glyph_run(rf, result, "ﬀ", opts)
+                glyph = result["glyf"][name]
+                if not 0 <= glyph.xMin + offset < glyph.xMax + offset <= advance:
+                    raise ValueError(f"{path.name}: upright encoded ff spills at {opts}")
         if italic and with_liga and "ss06" in chosen:
-            compare("ﬀ", {}, {"ss06": 1})
-            compare("ﬀ", {"ss06": 1}, {})
-            for tag in ("cv32", "cv44"):
-                if active(tag):
-                    compare("ﬀ", {tag: 1}, {"ss06": 1, tag: 1})
-                    compare("ﬀ", {"ss06": 1, tag: 1}, {tag: 1})
+            for opts in ({}, {"ss06":1}, {"cv32":1}, {"cv44":1}, {"ss06":1,"cv44":1}):
+                [(name,advance,offset,_)] = glyph_run(rf,result,"ﬀ",opts)
+                glyph = result["glyf"][name]
+                if not 0 <= glyph.xMin+offset < glyph.xMax+offset <= advance:
+                    raise ValueError(f"{path.name}: encoded ff spills at {opts}")
+            demonstrate("ﬀ", {"ss06":1})
             for text in ("Cl", "al", "cl", "el", "il", "ll", "tl", "ul", "xl",
                          "all", "ell", "ill", "ull", "ff", "tt"):
                 compare(text, {}, {"calt": 0, "cv35": int("cv35" in chosen)})

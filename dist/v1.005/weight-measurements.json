@@ -1,0 +1,3712 @@
+[
+  {
+    "name": "TiangongMonoDW-Light",
+    "weight": 300,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 386,
+      "vertical_stems": [
+        58,
+        58
+      ],
+      "crossbar": 58.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 856,
+      "vertical_stems": [
+        60
+      ],
+      "crossbar": 54.1341
+    },
+    "file": "TiangongMonoDW-Light.ttf",
+    "profile": "2to1",
+    "style": "Light",
+    "italic": false,
+    "maple_axis": 155,
+    "donor": "LXGWWenKaiMonoGB-Light.ttf",
+    "donor_stem": 60.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌭": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌖": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌓": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌒": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌯": {
+        "before": 49.0,
+        "reference": 49.0,
+        "finished": 49.0
+      },
+      "⌰": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⟂": {
+        "before": 58,
+        "reference": 50.0,
+        "finished": 50
+      },
+      "⌴": {
+        "before": 50,
+        "reference": 50,
+        "finished": 50
+      },
+      "⌵": {
+        "before": 56.57,
+        "reference": 50.0,
+        "finished": 49.73
+      },
+      "⌮": {
+        "before": 50.02,
+        "reference": 50.02,
+        "finished": 50.02
+      },
+      "⏢": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⏊": {
+        "before": 30,
+        "reference": 50.0,
+        "finished": 50
+      },
+      "⌱": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌲": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌳": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌀": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 78
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 78
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 48
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 48
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 78
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 78
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 54
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 44
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 78
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 58,
+        "finished": 58,
+        "gap": 102
+      }
+    },
+    "han_contacts": {
+      "overhang": 0,
+      "left_adjusted": 0,
+      "right_adjusted": 0,
+      "adjusted_count": 0,
+      "adjusted_sample": []
+    }
+  },
+  {
+    "name": "TiangongMonoDW-LightItalic",
+    "weight": 300,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 510.2201,
+      "vertical_stems": [
+        57.5955,
+        58.4045
+      ],
+      "crossbar": 58.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 856,
+      "vertical_stems": [
+        60
+      ],
+      "crossbar": 54.1341
+    },
+    "file": "TiangongMonoDW-LightItalic.ttf",
+    "profile": "2to1",
+    "style": "Light",
+    "italic": true,
+    "maple_axis": 155,
+    "donor": "LXGWWenKaiMonoGB-Light.ttf",
+    "donor_stem": 60.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌭": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌖": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌓": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌒": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌯": {
+        "before": 49.0,
+        "reference": 49.0,
+        "finished": 49.0
+      },
+      "⌰": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⟂": {
+        "before": 58,
+        "reference": 50.0,
+        "finished": 50
+      },
+      "⌴": {
+        "before": 50,
+        "reference": 50,
+        "finished": 50
+      },
+      "⌵": {
+        "before": 56.57,
+        "reference": 50.0,
+        "finished": 49.73
+      },
+      "⌮": {
+        "before": 50.02,
+        "reference": 50.02,
+        "finished": 50.02
+      },
+      "⏢": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⏊": {
+        "before": 30,
+        "reference": 50.0,
+        "finished": 50
+      },
+      "⌱": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌲": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌳": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌀": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 78
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 78
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 48
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 48
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 78
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 78
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 54
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 44
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 78
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 58,
+        "finished": 58,
+        "gap": 102
+      }
+    },
+    "han_contacts": {
+      "overhang": 0,
+      "left_adjusted": 0,
+      "right_adjusted": 0,
+      "adjusted_count": 0,
+      "adjusted_sample": []
+    }
+  },
+  {
+    "name": "TiangongMono-Light",
+    "weight": 300,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 386,
+      "vertical_stems": [
+        58,
+        58
+      ],
+      "crossbar": 58.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 523,
+      "vertical_stems": [
+        45
+      ],
+      "crossbar": 54.1628
+    },
+    "file": "TiangongMono-Light.ttf",
+    "profile": "1to1",
+    "style": "Light",
+    "italic": false,
+    "maple_axis": 155,
+    "donor": "LXGWWenKaiMonoGB-Light.ttf",
+    "donor_stem": 60.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 51.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌭": {
+        "before": 60.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌖": {
+        "before": 60.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌓": {
+        "before": 59.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌒": {
+        "before": 59.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌯": {
+        "before": 59.0,
+        "reference": 49.0,
+        "finished": 49.0
+      },
+      "⌰": {
+        "before": 60.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⟂": {
+        "before": 58,
+        "reference": 50.0,
+        "finished": 50
+      },
+      "⌴": {
+        "before": 60,
+        "reference": 50,
+        "finished": 50
+      },
+      "⌵": {
+        "before": 67.88,
+        "reference": 50.0,
+        "finished": 50.53
+      },
+      "⌮": {
+        "before": 60.05,
+        "reference": 50.02,
+        "finished": 50.03
+      },
+      "⏢": {
+        "before": 60.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⏊": {
+        "before": 30,
+        "reference": 50.0,
+        "finished": 50
+      },
+      "⌱": {
+        "before": 60.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌲": {
+        "before": 58.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌳": {
+        "before": 51.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌀": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 32
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 32
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 22
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 24
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 23
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 23
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 26
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 26
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 28
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 45.0,
+        "finished": 45,
+        "gap": 55
+      }
+    },
+    "han_contacts": {
+      "overhang": 252,
+      "left_adjusted": 0,
+      "right_adjusted": 116,
+      "adjusted_count": 116,
+      "adjusted_sample": [
+        "tg.cjkcompatibilityideographf9a7han.600",
+        "tg.cjkcompatibilityideographf9behan.600",
+        "tg.u20D2B.600",
+        "tg.u20F2D.600",
+        "tg.u21967.600",
+        "tg.u2308F.600",
+        "tg.u23090.600",
+        "tg.u2370C.600",
+        "tg.u24B01.600",
+        "tg.u24B0F.600",
+        "tg.u24B1B.600",
+        "tg.u2500F.600",
+        "tg.u27CB1.600",
+        "tg.u288E7.600",
+        "tg.u288E8.600",
+        "tg.u30072.600",
+        "tg.u30D74.600",
+        "tg.u3440.600",
+        "tg.u37B3.600",
+        "tg.u3820.600",
+        "tg.u3940.600",
+        "tg.u3A42.600",
+        "tg.u3AB4.600",
+        "tg.u3AB5.600",
+        "tg.u3AB6.600",
+        "tg.u3ABA.600",
+        "tg.u3AF0.600",
+        "tg.u3C62.600",
+        "tg.u3E33.600",
+        "tg.u3F0C.600",
+        "tg.u3F10.600",
+        "tg.u3F14.600",
+        "tg.u3FED.600",
+        "tg.u3FF0.600",
+        "tg.u41C6.600",
+        "tg.u4772.600",
+        "tg.u4D59.600",
+        "tg.u4DA9.600",
+        "tg.u4E51.600",
+        "tg.u4FF6.600"
+      ]
+    }
+  },
+  {
+    "name": "TiangongMono-LightItalic",
+    "weight": 300,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 510.2201,
+      "vertical_stems": [
+        57.5955,
+        58.4045
+      ],
+      "crossbar": 58.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 523,
+      "vertical_stems": [
+        45
+      ],
+      "crossbar": 54.1628
+    },
+    "file": "TiangongMono-LightItalic.ttf",
+    "profile": "1to1",
+    "style": "Light",
+    "italic": true,
+    "maple_axis": 155,
+    "donor": "LXGWWenKaiMonoGB-Light.ttf",
+    "donor_stem": 60.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 51.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌭": {
+        "before": 60.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌖": {
+        "before": 60.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌓": {
+        "before": 59.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌒": {
+        "before": 59.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌯": {
+        "before": 59.0,
+        "reference": 49.0,
+        "finished": 49.0
+      },
+      "⌰": {
+        "before": 60.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⟂": {
+        "before": 58,
+        "reference": 50.0,
+        "finished": 50
+      },
+      "⌴": {
+        "before": 60,
+        "reference": 50,
+        "finished": 50
+      },
+      "⌵": {
+        "before": 67.88,
+        "reference": 50.0,
+        "finished": 50.53
+      },
+      "⌮": {
+        "before": 60.05,
+        "reference": 50.02,
+        "finished": 50.03
+      },
+      "⏢": {
+        "before": 60.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⏊": {
+        "before": 30,
+        "reference": 50.0,
+        "finished": 50
+      },
+      "⌱": {
+        "before": 60.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌲": {
+        "before": 58.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌳": {
+        "before": 51.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "⌀": {
+        "before": 50.0,
+        "reference": 50.0,
+        "finished": 50.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 32
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 32
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 22
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 24
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 23
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 23
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 26
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 26
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 28
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 45.0,
+        "finished": 45,
+        "gap": 55
+      }
+    },
+    "han_contacts": {
+      "overhang": 252,
+      "left_adjusted": 0,
+      "right_adjusted": 116,
+      "adjusted_count": 116,
+      "adjusted_sample": [
+        "tg.cjkcompatibilityideographf9a7han.600",
+        "tg.cjkcompatibilityideographf9behan.600",
+        "tg.u20D2B.600",
+        "tg.u20F2D.600",
+        "tg.u21967.600",
+        "tg.u2308F.600",
+        "tg.u23090.600",
+        "tg.u2370C.600",
+        "tg.u24B01.600",
+        "tg.u24B0F.600",
+        "tg.u24B1B.600",
+        "tg.u2500F.600",
+        "tg.u27CB1.600",
+        "tg.u288E7.600",
+        "tg.u288E8.600",
+        "tg.u30072.600",
+        "tg.u30D74.600",
+        "tg.u3440.600",
+        "tg.u37B3.600",
+        "tg.u3820.600",
+        "tg.u3940.600",
+        "tg.u3A42.600",
+        "tg.u3AB4.600",
+        "tg.u3AB5.600",
+        "tg.u3AB6.600",
+        "tg.u3ABA.600",
+        "tg.u3AF0.600",
+        "tg.u3C62.600",
+        "tg.u3E33.600",
+        "tg.u3F0C.600",
+        "tg.u3F10.600",
+        "tg.u3F14.600",
+        "tg.u3FED.600",
+        "tg.u3FF0.600",
+        "tg.u41C6.600",
+        "tg.u4772.600",
+        "tg.u4D59.600",
+        "tg.u4DA9.600",
+        "tg.u4E51.600",
+        "tg.u4FF6.600"
+      ]
+    }
+  },
+  {
+    "name": "TiangongMonoDW-Regular",
+    "weight": 400,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 394,
+      "vertical_stems": [
+        66,
+        66
+      ],
+      "crossbar": 66.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 864.0,
+      "vertical_stems": [
+        68
+      ],
+      "crossbar": 62.1432
+    },
+    "file": "TiangongMonoDW-Regular.ttf",
+    "profile": "2to1",
+    "style": "Regular",
+    "italic": false,
+    "maple_axis": 209,
+    "donor": "LXGWWenKaiMonoGB-Regular.ttf",
+    "donor_stem": 70.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌭": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌖": {
+        "before": 60.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌓": {
+        "before": 60.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌒": {
+        "before": 60.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌯": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌰": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⟂": {
+        "before": 74,
+        "reference": 59.0,
+        "finished": 59
+      },
+      "⌴": {
+        "before": 59,
+        "reference": 59,
+        "finished": 59
+      },
+      "⌵": {
+        "before": 70.0,
+        "reference": 59.0,
+        "finished": 58.92
+      },
+      "⌮": {
+        "before": 59.02,
+        "reference": 59.02,
+        "finished": 59.02
+      },
+      "⏢": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⏊": {
+        "before": 38,
+        "reference": 59.0,
+        "finished": 59
+      },
+      "⌱": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌲": {
+        "before": 60.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌳": {
+        "before": 58.0,
+        "reference": 58.0,
+        "finished": 58.0
+      },
+      "⌀": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 78
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 78
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 48
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 48
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 78
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 78
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 53
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 53
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 78
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 67,
+        "finished": 67,
+        "gap": 94
+      }
+    },
+    "han_contacts": {
+      "overhang": 0,
+      "left_adjusted": 0,
+      "right_adjusted": 0,
+      "adjusted_count": 0,
+      "adjusted_sample": []
+    }
+  },
+  {
+    "name": "TiangongMonoDW-Italic",
+    "weight": 400,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 516.581,
+      "vertical_stems": [
+        65.4286,
+        66.5714
+      ],
+      "crossbar": 66.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 864.0,
+      "vertical_stems": [
+        68
+      ],
+      "crossbar": 62.1432
+    },
+    "file": "TiangongMonoDW-Italic.ttf",
+    "profile": "2to1",
+    "style": "Regular",
+    "italic": true,
+    "maple_axis": 209,
+    "donor": "LXGWWenKaiMonoGB-Regular.ttf",
+    "donor_stem": 70.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌭": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌖": {
+        "before": 60.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌓": {
+        "before": 60.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌒": {
+        "before": 60.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌯": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌰": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⟂": {
+        "before": 74,
+        "reference": 59.0,
+        "finished": 59
+      },
+      "⌴": {
+        "before": 59,
+        "reference": 59,
+        "finished": 59
+      },
+      "⌵": {
+        "before": 70.0,
+        "reference": 59.0,
+        "finished": 58.92
+      },
+      "⌮": {
+        "before": 59.02,
+        "reference": 59.02,
+        "finished": 59.02
+      },
+      "⏢": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⏊": {
+        "before": 38,
+        "reference": 59.0,
+        "finished": 59
+      },
+      "⌱": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌲": {
+        "before": 60.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌳": {
+        "before": 58.0,
+        "reference": 58.0,
+        "finished": 58.0
+      },
+      "⌀": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 78
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 78
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 48
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 48
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 78
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 78
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 53
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 53
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 78
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 67,
+        "finished": 67,
+        "gap": 94
+      }
+    },
+    "han_contacts": {
+      "overhang": 0,
+      "left_adjusted": 0,
+      "right_adjusted": 0,
+      "adjusted_count": 0,
+      "adjusted_sample": []
+    }
+  },
+  {
+    "name": "TiangongMono-Regular",
+    "weight": 400,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 394,
+      "vertical_stems": [
+        66,
+        66
+      ],
+      "crossbar": 66.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 529.0,
+      "vertical_stems": [
+        51
+      ],
+      "crossbar": 62.1714
+    },
+    "file": "TiangongMono-Regular.ttf",
+    "profile": "1to1",
+    "style": "Regular",
+    "italic": false,
+    "maple_axis": 209,
+    "donor": "LXGWWenKaiMonoGB-Regular.ttf",
+    "donor_stem": 70.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 60.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌭": {
+        "before": 72.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌖": {
+        "before": 72.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌓": {
+        "before": 72.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌒": {
+        "before": 72.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌯": {
+        "before": 72.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌰": {
+        "before": 72.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⟂": {
+        "before": 74,
+        "reference": 59.0,
+        "finished": 59
+      },
+      "⌴": {
+        "before": 72,
+        "reference": 59,
+        "finished": 59
+      },
+      "⌵": {
+        "before": 84.4,
+        "reference": 59.0,
+        "finished": 59.2
+      },
+      "⌮": {
+        "before": 72.04,
+        "reference": 59.02,
+        "finished": 59.05
+      },
+      "⏢": {
+        "before": 72.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⏊": {
+        "before": 38,
+        "reference": 59.0,
+        "finished": 59
+      },
+      "⌱": {
+        "before": 72.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌲": {
+        "before": 69.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌳": {
+        "before": 56.0,
+        "reference": 58.0,
+        "finished": 58.0
+      },
+      "⌀": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 31
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 31
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 28
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 28
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 32
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 32
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 27
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 26
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 26
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 51.0,
+        "finished": 51,
+        "gap": 49
+      }
+    },
+    "han_contacts": {
+      "overhang": 1135,
+      "left_adjusted": 6,
+      "right_adjusted": 971,
+      "adjusted_count": 977,
+      "adjusted_sample": [
+        "tg.cjkcompatibilityideograph2f9dehan.600",
+        "tg.cjkcompatibilityideographf919han.600",
+        "tg.cjkcompatibilityideographf91ahan.600",
+        "tg.cjkcompatibilityideographf924han.600",
+        "tg.cjkcompatibilityideographf926han.600",
+        "tg.cjkcompatibilityideographf927han.600",
+        "tg.cjkcompatibilityideographf932han.600",
+        "tg.cjkcompatibilityideographf937han.600",
+        "tg.cjkcompatibilityideographf93bhan.600",
+        "tg.cjkcompatibilityideographf93chan.600",
+        "tg.cjkcompatibilityideographf93dhan.600",
+        "tg.cjkcompatibilityideographf948han.600",
+        "tg.cjkcompatibilityideographf971han.600",
+        "tg.cjkcompatibilityideographf97bhan.600",
+        "tg.cjkcompatibilityideographf993han.600",
+        "tg.cjkcompatibilityideographf99bhan.600",
+        "tg.cjkcompatibilityideographf9a7han.600",
+        "tg.cjkcompatibilityideographf9behan.600",
+        "tg.cjkcompatibilityideographfa2fhan.600",
+        "tg.cjkcompatibilityideographfa50han.600",
+        "tg.u201D7.600",
+        "tg.u2026E.600",
+        "tg.u2040D.600",
+        "tg.u2052D.600",
+        "tg.u20BB6.600",
+        "tg.u20D2B.600",
+        "tg.u20D71.600",
+        "tg.u20D7C.600",
+        "tg.u20E96.600",
+        "tg.u20E98.600",
+        "tg.u20F2D.600",
+        "tg.u20FB4.600",
+        "tg.u21014.600",
+        "tg.u212E4.600",
+        "tg.u21647.600",
+        "tg.u21946.600",
+        "tg.u21967.600",
+        "tg.u21EB1.600",
+        "tg.u22650.600",
+        "tg.u22835.600"
+      ]
+    }
+  },
+  {
+    "name": "TiangongMono-Italic",
+    "weight": 400,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 516.581,
+      "vertical_stems": [
+        65.4286,
+        66.5714
+      ],
+      "crossbar": 66.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 529.0,
+      "vertical_stems": [
+        51
+      ],
+      "crossbar": 62.1714
+    },
+    "file": "TiangongMono-Italic.ttf",
+    "profile": "1to1",
+    "style": "Regular",
+    "italic": true,
+    "maple_axis": 209,
+    "donor": "LXGWWenKaiMonoGB-Regular.ttf",
+    "donor_stem": 70.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 60.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌭": {
+        "before": 72.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌖": {
+        "before": 72.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌓": {
+        "before": 72.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌒": {
+        "before": 72.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌯": {
+        "before": 72.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌰": {
+        "before": 72.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⟂": {
+        "before": 74,
+        "reference": 59.0,
+        "finished": 59
+      },
+      "⌴": {
+        "before": 72,
+        "reference": 59,
+        "finished": 59
+      },
+      "⌵": {
+        "before": 84.4,
+        "reference": 59.0,
+        "finished": 59.2
+      },
+      "⌮": {
+        "before": 72.04,
+        "reference": 59.02,
+        "finished": 59.05
+      },
+      "⏢": {
+        "before": 72.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⏊": {
+        "before": 38,
+        "reference": 59.0,
+        "finished": 59
+      },
+      "⌱": {
+        "before": 72.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "⌲": {
+        "before": 69.0,
+        "reference": 60.0,
+        "finished": 60.0
+      },
+      "⌳": {
+        "before": 56.0,
+        "reference": 58.0,
+        "finished": 58.0
+      },
+      "⌀": {
+        "before": 59.0,
+        "reference": 59.0,
+        "finished": 59.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 31
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 31
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 28
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 28
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 32
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 32
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 27
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 26
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 26
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 51.0,
+        "finished": 51,
+        "gap": 49
+      }
+    },
+    "han_contacts": {
+      "overhang": 1135,
+      "left_adjusted": 6,
+      "right_adjusted": 971,
+      "adjusted_count": 977,
+      "adjusted_sample": [
+        "tg.cjkcompatibilityideograph2f9dehan.600",
+        "tg.cjkcompatibilityideographf919han.600",
+        "tg.cjkcompatibilityideographf91ahan.600",
+        "tg.cjkcompatibilityideographf924han.600",
+        "tg.cjkcompatibilityideographf926han.600",
+        "tg.cjkcompatibilityideographf927han.600",
+        "tg.cjkcompatibilityideographf932han.600",
+        "tg.cjkcompatibilityideographf937han.600",
+        "tg.cjkcompatibilityideographf93bhan.600",
+        "tg.cjkcompatibilityideographf93chan.600",
+        "tg.cjkcompatibilityideographf93dhan.600",
+        "tg.cjkcompatibilityideographf948han.600",
+        "tg.cjkcompatibilityideographf971han.600",
+        "tg.cjkcompatibilityideographf97bhan.600",
+        "tg.cjkcompatibilityideographf993han.600",
+        "tg.cjkcompatibilityideographf99bhan.600",
+        "tg.cjkcompatibilityideographf9a7han.600",
+        "tg.cjkcompatibilityideographf9behan.600",
+        "tg.cjkcompatibilityideographfa2fhan.600",
+        "tg.cjkcompatibilityideographfa50han.600",
+        "tg.u201D7.600",
+        "tg.u2026E.600",
+        "tg.u2040D.600",
+        "tg.u2052D.600",
+        "tg.u20BB6.600",
+        "tg.u20D2B.600",
+        "tg.u20D71.600",
+        "tg.u20D7C.600",
+        "tg.u20E96.600",
+        "tg.u20E98.600",
+        "tg.u20F2D.600",
+        "tg.u20FB4.600",
+        "tg.u21014.600",
+        "tg.u212E4.600",
+        "tg.u21647.600",
+        "tg.u21946.600",
+        "tg.u21967.600",
+        "tg.u21EB1.600",
+        "tg.u22650.600",
+        "tg.u22835.600"
+      ]
+    }
+  },
+  {
+    "name": "TiangongMonoDW-Medium",
+    "weight": 500,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 400,
+      "vertical_stems": [
+        74,
+        74
+      ],
+      "crossbar": 74.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 872.0,
+      "vertical_stems": [
+        76
+      ],
+      "crossbar": 70.1524
+    },
+    "file": "TiangongMonoDW-Medium.ttf",
+    "profile": "2to1",
+    "style": "Medium",
+    "italic": false,
+    "maple_axis": 264,
+    "donor": "LXGWWenKaiMonoGB-Regular.ttf",
+    "donor_stem": 70.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌭": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌖": {
+        "before": 66.0,
+        "reference": 66.0,
+        "finished": 66.0
+      },
+      "⌓": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌒": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌯": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌰": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⟂": {
+        "before": 84,
+        "reference": 65.0,
+        "finished": 65
+      },
+      "⌴": {
+        "before": 65,
+        "reference": 65,
+        "finished": 65
+      },
+      "⌵": {
+        "before": 79.2,
+        "reference": 65.0,
+        "finished": 65.28
+      },
+      "⌮": {
+        "before": 65.02,
+        "reference": 65.02,
+        "finished": 65.02
+      },
+      "⏢": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⏊": {
+        "before": 44,
+        "reference": 65.0,
+        "finished": 65
+      },
+      "⌱": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌲": {
+        "before": 66.0,
+        "reference": 66.0,
+        "finished": 66.0
+      },
+      "⌳": {
+        "before": 64.0,
+        "reference": 64.0,
+        "finished": 64.0
+      },
+      "⌀": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 78
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 78
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 48
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 48
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 78
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 78
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 53
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 53
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 78
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 76,
+        "finished": 76,
+        "gap": 85
+      }
+    },
+    "han_contacts": {
+      "overhang": 0,
+      "left_adjusted": 0,
+      "right_adjusted": 0,
+      "adjusted_count": 0,
+      "adjusted_sample": []
+    }
+  },
+  {
+    "name": "TiangongMonoDW-MediumItalic",
+    "weight": 500,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 520.9508,
+      "vertical_stems": [
+        73.7873,
+        74.2127
+      ],
+      "crossbar": 74.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 872.0,
+      "vertical_stems": [
+        76
+      ],
+      "crossbar": 70.1524
+    },
+    "file": "TiangongMonoDW-MediumItalic.ttf",
+    "profile": "2to1",
+    "style": "Medium",
+    "italic": true,
+    "maple_axis": 264,
+    "donor": "LXGWWenKaiMonoGB-Regular.ttf",
+    "donor_stem": 70.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌭": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌖": {
+        "before": 66.0,
+        "reference": 66.0,
+        "finished": 66.0
+      },
+      "⌓": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌒": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌯": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌰": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⟂": {
+        "before": 84,
+        "reference": 65.0,
+        "finished": 65
+      },
+      "⌴": {
+        "before": 65,
+        "reference": 65,
+        "finished": 65
+      },
+      "⌵": {
+        "before": 79.2,
+        "reference": 65.0,
+        "finished": 65.28
+      },
+      "⌮": {
+        "before": 65.02,
+        "reference": 65.02,
+        "finished": 65.02
+      },
+      "⏢": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⏊": {
+        "before": 44,
+        "reference": 65.0,
+        "finished": 65
+      },
+      "⌱": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌲": {
+        "before": 66.0,
+        "reference": 66.0,
+        "finished": 66.0
+      },
+      "⌳": {
+        "before": 64.0,
+        "reference": 64.0,
+        "finished": 64.0
+      },
+      "⌀": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 78
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 78
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 48
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 48
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 78
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 78
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 53
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 53
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 78
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 76,
+        "finished": 76,
+        "gap": 85
+      }
+    },
+    "han_contacts": {
+      "overhang": 0,
+      "left_adjusted": 0,
+      "right_adjusted": 0,
+      "adjusted_count": 0,
+      "adjusted_sample": []
+    }
+  },
+  {
+    "name": "TiangongMono-Medium",
+    "weight": 500,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 400,
+      "vertical_stems": [
+        74,
+        74
+      ],
+      "crossbar": 74.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 535.0,
+      "vertical_stems": [
+        57
+      ],
+      "crossbar": 70.18
+    },
+    "file": "TiangongMono-Medium.ttf",
+    "profile": "1to1",
+    "style": "Medium",
+    "italic": false,
+    "maple_axis": 264,
+    "donor": "LXGWWenKaiMonoGB-Regular.ttf",
+    "donor_stem": 70.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌭": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌖": {
+        "before": 80.0,
+        "reference": 66.0,
+        "finished": 66.0
+      },
+      "⌓": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌒": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌯": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌰": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⟂": {
+        "before": 84,
+        "reference": 65.0,
+        "finished": 65
+      },
+      "⌴": {
+        "before": 78,
+        "reference": 65,
+        "finished": 65
+      },
+      "⌵": {
+        "before": 94.75,
+        "reference": 65.0,
+        "finished": 65.05
+      },
+      "⌮": {
+        "before": 78.07,
+        "reference": 65.02,
+        "finished": 65.03
+      },
+      "⏢": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⏊": {
+        "before": 44,
+        "reference": 65.0,
+        "finished": 65
+      },
+      "⌱": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌲": {
+        "before": 75.0,
+        "reference": 66.0,
+        "finished": 66.0
+      },
+      "⌳": {
+        "before": 59.0,
+        "reference": 64.0,
+        "finished": 64.0
+      },
+      "⌀": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 31
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 32
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 28
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 28
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 33
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 32
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 27
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 26
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 24
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 57.0,
+        "finished": 57,
+        "gap": 44
+      }
+    },
+    "han_contacts": {
+      "overhang": 2696,
+      "left_adjusted": 54,
+      "right_adjusted": 2454,
+      "adjusted_count": 2503,
+      "adjusted_sample": [
+        "tg.cjkcompatibilityideograph2f9dehan.600",
+        "tg.cjkcompatibilityideograph2f9dfhan.600",
+        "tg.cjkcompatibilityideographf912han.600",
+        "tg.cjkcompatibilityideographf916han.600",
+        "tg.cjkcompatibilityideographf919han.600",
+        "tg.cjkcompatibilityideographf91ahan.600",
+        "tg.cjkcompatibilityideographf922han.600",
+        "tg.cjkcompatibilityideographf924han.600",
+        "tg.cjkcompatibilityideographf926han.600",
+        "tg.cjkcompatibilityideographf927han.600",
+        "tg.cjkcompatibilityideographf92bhan.600",
+        "tg.cjkcompatibilityideographf932han.600",
+        "tg.cjkcompatibilityideographf937han.600",
+        "tg.cjkcompatibilityideographf93bhan.600",
+        "tg.cjkcompatibilityideographf93chan.600",
+        "tg.cjkcompatibilityideographf93dhan.600",
+        "tg.cjkcompatibilityideographf93fhan.600",
+        "tg.cjkcompatibilityideographf948han.600",
+        "tg.cjkcompatibilityideographf971han.600",
+        "tg.cjkcompatibilityideographf976han.600",
+        "tg.cjkcompatibilityideographf97bhan.600",
+        "tg.cjkcompatibilityideographf97chan.600",
+        "tg.cjkcompatibilityideographf989han.600",
+        "tg.cjkcompatibilityideographf98dhan.600",
+        "tg.cjkcompatibilityideographf993han.600",
+        "tg.cjkcompatibilityideographf996han.600",
+        "tg.cjkcompatibilityideographf99bhan.600",
+        "tg.cjkcompatibilityideographf9a7han.600",
+        "tg.cjkcompatibilityideographf9achan.600",
+        "tg.cjkcompatibilityideographf9b8han.600",
+        "tg.cjkcompatibilityideographf9behan.600",
+        "tg.cjkcompatibilityideographf9d4han.600",
+        "tg.cjkcompatibilityideographf9f9han.600",
+        "tg.cjkcompatibilityideographfa0fhan.600",
+        "tg.cjkcompatibilityideographfa22han.600",
+        "tg.cjkcompatibilityideographfa2fhan.600",
+        "tg.cjkcompatibilityideographfa31han.600",
+        "tg.cjkcompatibilityideographfa4ahan.600",
+        "tg.cjkcompatibilityideographfa50han.600",
+        "tg.cjkcompatibilityideographfa57han.600"
+      ]
+    }
+  },
+  {
+    "name": "TiangongMono-MediumItalic",
+    "weight": 500,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 520.9508,
+      "vertical_stems": [
+        73.7873,
+        74.2127
+      ],
+      "crossbar": 74.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 535.0,
+      "vertical_stems": [
+        57
+      ],
+      "crossbar": 70.18
+    },
+    "file": "TiangongMono-MediumItalic.ttf",
+    "profile": "1to1",
+    "style": "Medium",
+    "italic": true,
+    "maple_axis": 264,
+    "donor": "LXGWWenKaiMonoGB-Regular.ttf",
+    "donor_stem": 70.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌭": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌖": {
+        "before": 80.0,
+        "reference": 66.0,
+        "finished": 66.0
+      },
+      "⌓": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌒": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌯": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌰": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⟂": {
+        "before": 84,
+        "reference": 65.0,
+        "finished": 65
+      },
+      "⌴": {
+        "before": 78,
+        "reference": 65,
+        "finished": 65
+      },
+      "⌵": {
+        "before": 94.75,
+        "reference": 65.0,
+        "finished": 65.05
+      },
+      "⌮": {
+        "before": 78.07,
+        "reference": 65.02,
+        "finished": 65.03
+      },
+      "⏢": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⏊": {
+        "before": 44,
+        "reference": 65.0,
+        "finished": 65
+      },
+      "⌱": {
+        "before": 78.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "⌲": {
+        "before": 75.0,
+        "reference": 66.0,
+        "finished": 66.0
+      },
+      "⌳": {
+        "before": 59.0,
+        "reference": 64.0,
+        "finished": 64.0
+      },
+      "⌀": {
+        "before": 65.0,
+        "reference": 65.0,
+        "finished": 65.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 31
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 32
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 28
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 28
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 33
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 32
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 27
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 26
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 24
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 57.0,
+        "finished": 57,
+        "gap": 44
+      }
+    },
+    "han_contacts": {
+      "overhang": 2696,
+      "left_adjusted": 54,
+      "right_adjusted": 2454,
+      "adjusted_count": 2503,
+      "adjusted_sample": [
+        "tg.cjkcompatibilityideograph2f9dehan.600",
+        "tg.cjkcompatibilityideograph2f9dfhan.600",
+        "tg.cjkcompatibilityideographf912han.600",
+        "tg.cjkcompatibilityideographf916han.600",
+        "tg.cjkcompatibilityideographf919han.600",
+        "tg.cjkcompatibilityideographf91ahan.600",
+        "tg.cjkcompatibilityideographf922han.600",
+        "tg.cjkcompatibilityideographf924han.600",
+        "tg.cjkcompatibilityideographf926han.600",
+        "tg.cjkcompatibilityideographf927han.600",
+        "tg.cjkcompatibilityideographf92bhan.600",
+        "tg.cjkcompatibilityideographf932han.600",
+        "tg.cjkcompatibilityideographf937han.600",
+        "tg.cjkcompatibilityideographf93bhan.600",
+        "tg.cjkcompatibilityideographf93chan.600",
+        "tg.cjkcompatibilityideographf93dhan.600",
+        "tg.cjkcompatibilityideographf93fhan.600",
+        "tg.cjkcompatibilityideographf948han.600",
+        "tg.cjkcompatibilityideographf971han.600",
+        "tg.cjkcompatibilityideographf976han.600",
+        "tg.cjkcompatibilityideographf97bhan.600",
+        "tg.cjkcompatibilityideographf97chan.600",
+        "tg.cjkcompatibilityideographf989han.600",
+        "tg.cjkcompatibilityideographf98dhan.600",
+        "tg.cjkcompatibilityideographf993han.600",
+        "tg.cjkcompatibilityideographf996han.600",
+        "tg.cjkcompatibilityideographf99bhan.600",
+        "tg.cjkcompatibilityideographf9a7han.600",
+        "tg.cjkcompatibilityideographf9achan.600",
+        "tg.cjkcompatibilityideographf9b8han.600",
+        "tg.cjkcompatibilityideographf9behan.600",
+        "tg.cjkcompatibilityideographf9d4han.600",
+        "tg.cjkcompatibilityideographf9f9han.600",
+        "tg.cjkcompatibilityideographfa0fhan.600",
+        "tg.cjkcompatibilityideographfa22han.600",
+        "tg.cjkcompatibilityideographfa2fhan.600",
+        "tg.cjkcompatibilityideographfa31han.600",
+        "tg.cjkcompatibilityideographfa4ahan.600",
+        "tg.cjkcompatibilityideographfa50han.600",
+        "tg.cjkcompatibilityideographfa57han.600"
+      ]
+    }
+  },
+  {
+    "name": "TiangongMonoDW-SemiBold",
+    "weight": 600,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 408,
+      "vertical_stems": [
+        82,
+        82
+      ],
+      "crossbar": 82.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 880,
+      "vertical_stems": [
+        84
+      ],
+      "crossbar": 78.1698
+    },
+    "file": "TiangongMonoDW-SemiBold.ttf",
+    "profile": "2to1",
+    "style": "SemiBold",
+    "italic": false,
+    "maple_axis": 325,
+    "donor": "LXGWWenKaiMonoGB-Medium.ttf",
+    "donor_stem": 82.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌭": {
+        "before": 69.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⌖": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌓": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌒": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌯": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌰": {
+        "before": 69.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⟂": {
+        "before": 92,
+        "reference": 69.0,
+        "finished": 69
+      },
+      "⌴": {
+        "before": 69,
+        "reference": 69,
+        "finished": 69
+      },
+      "⌵": {
+        "before": 86.97,
+        "reference": 69.0,
+        "finished": 69.3
+      },
+      "⌮": {
+        "before": 69.02,
+        "reference": 69.02,
+        "finished": 69.02
+      },
+      "⏢": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⏊": {
+        "before": 46,
+        "reference": 69.0,
+        "finished": 69
+      },
+      "⌱": {
+        "before": 69.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⌲": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌳": {
+        "before": 69.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⌀": {
+        "before": 69.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 78
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 78
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 48
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 48
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 78
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 78
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 54
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 53
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 78
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 85,
+        "finished": 85,
+        "gap": 77
+      }
+    },
+    "han_contacts": {
+      "overhang": 0,
+      "left_adjusted": 0,
+      "right_adjusted": 0,
+      "adjusted_count": 0,
+      "adjusted_sample": []
+    }
+  },
+  {
+    "name": "TiangongMonoDW-SemiBoldItalic",
+    "weight": 600,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 527.327,
+      "vertical_stems": [
+        81.617,
+        82.383
+      ],
+      "crossbar": 82.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 880,
+      "vertical_stems": [
+        84
+      ],
+      "crossbar": 78.1698
+    },
+    "file": "TiangongMonoDW-SemiBoldItalic.ttf",
+    "profile": "2to1",
+    "style": "SemiBold",
+    "italic": true,
+    "maple_axis": 325,
+    "donor": "LXGWWenKaiMonoGB-Medium.ttf",
+    "donor_stem": 82.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌭": {
+        "before": 69.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⌖": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌓": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌒": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌯": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌰": {
+        "before": 69.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⟂": {
+        "before": 92,
+        "reference": 69.0,
+        "finished": 69
+      },
+      "⌴": {
+        "before": 69,
+        "reference": 69,
+        "finished": 69
+      },
+      "⌵": {
+        "before": 86.97,
+        "reference": 69.0,
+        "finished": 69.3
+      },
+      "⌮": {
+        "before": 69.02,
+        "reference": 69.02,
+        "finished": 69.02
+      },
+      "⏢": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⏊": {
+        "before": 46,
+        "reference": 69.0,
+        "finished": 69
+      },
+      "⌱": {
+        "before": 69.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⌲": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌳": {
+        "before": 69.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⌀": {
+        "before": 69.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 78
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 78
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 48
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 48
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 78
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 78
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 54
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 53
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 78
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 85,
+        "finished": 85,
+        "gap": 77
+      }
+    },
+    "han_contacts": {
+      "overhang": 0,
+      "left_adjusted": 0,
+      "right_adjusted": 0,
+      "adjusted_count": 0,
+      "adjusted_sample": []
+    }
+  },
+  {
+    "name": "TiangongMono-SemiBold",
+    "weight": 600,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 408,
+      "vertical_stems": [
+        82,
+        82
+      ],
+      "crossbar": 82.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 541,
+      "vertical_stems": [
+        63
+      ],
+      "crossbar": 78.1471
+    },
+    "file": "TiangongMono-SemiBold.ttf",
+    "profile": "1to1",
+    "style": "SemiBold",
+    "italic": false,
+    "maple_axis": 325,
+    "donor": "LXGWWenKaiMonoGB-Medium.ttf",
+    "donor_stem": 82.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌭": {
+        "before": 82.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⌖": {
+        "before": 82.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌓": {
+        "before": 81.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌒": {
+        "before": 81.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌯": {
+        "before": 82.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌰": {
+        "before": 81.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⟂": {
+        "before": 92,
+        "reference": 69.0,
+        "finished": 69
+      },
+      "⌴": {
+        "before": 81,
+        "reference": 69,
+        "finished": 69
+      },
+      "⌵": {
+        "before": 103.24,
+        "reference": 69.0,
+        "finished": 69.3
+      },
+      "⌮": {
+        "before": 82.06,
+        "reference": 69.02,
+        "finished": 69.03
+      },
+      "⏢": {
+        "before": 82.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⏊": {
+        "before": 46,
+        "reference": 69.0,
+        "finished": 69
+      },
+      "⌱": {
+        "before": 83.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⌲": {
+        "before": 77.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌳": {
+        "before": 60.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⌀": {
+        "before": 69.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 32
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 32
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 28
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 28
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 33
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 32
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 27
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 26
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 24
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 63.0,
+        "finished": 63,
+        "gap": 38
+      }
+    },
+    "han_contacts": {
+      "overhang": 5068,
+      "left_adjusted": 185,
+      "right_adjusted": 4657,
+      "adjusted_count": 4806,
+      "adjusted_sample": [
+        "tg.cjkcompatibilityideograph2f9d0han.600",
+        "tg.cjkcompatibilityideograph2f9dehan.600",
+        "tg.cjkcompatibilityideograph2f9dfhan.600",
+        "tg.cjkcompatibilityideographf90chan.600",
+        "tg.cjkcompatibilityideographf912han.600",
+        "tg.cjkcompatibilityideographf915han.600",
+        "tg.cjkcompatibilityideographf916han.600",
+        "tg.cjkcompatibilityideographf917han.600",
+        "tg.cjkcompatibilityideographf919han.600",
+        "tg.cjkcompatibilityideographf91ahan.600",
+        "tg.cjkcompatibilityideographf922han.600",
+        "tg.cjkcompatibilityideographf924han.600",
+        "tg.cjkcompatibilityideographf926han.600",
+        "tg.cjkcompatibilityideographf927han.600",
+        "tg.cjkcompatibilityideographf92ahan.600",
+        "tg.cjkcompatibilityideographf92bhan.600",
+        "tg.cjkcompatibilityideographf932han.600",
+        "tg.cjkcompatibilityideographf937han.600",
+        "tg.cjkcompatibilityideographf93bhan.600",
+        "tg.cjkcompatibilityideographf93chan.600",
+        "tg.cjkcompatibilityideographf93dhan.600",
+        "tg.cjkcompatibilityideographf93fhan.600",
+        "tg.cjkcompatibilityideographf941han.600",
+        "tg.cjkcompatibilityideographf948han.600",
+        "tg.cjkcompatibilityideographf965han.600",
+        "tg.cjkcompatibilityideographf969han.600",
+        "tg.cjkcompatibilityideographf971han.600",
+        "tg.cjkcompatibilityideographf973han.600",
+        "tg.cjkcompatibilityideographf976han.600",
+        "tg.cjkcompatibilityideographf97bhan.600",
+        "tg.cjkcompatibilityideographf97chan.600",
+        "tg.cjkcompatibilityideographf989han.600",
+        "tg.cjkcompatibilityideographf98dhan.600",
+        "tg.cjkcompatibilityideographf992han.600",
+        "tg.cjkcompatibilityideographf993han.600",
+        "tg.cjkcompatibilityideographf994han.600",
+        "tg.cjkcompatibilityideographf996han.600",
+        "tg.cjkcompatibilityideographf99bhan.600",
+        "tg.cjkcompatibilityideographf9a0han.600",
+        "tg.cjkcompatibilityideographf9a4han.600"
+      ]
+    }
+  },
+  {
+    "name": "TiangongMono-SemiBoldItalic",
+    "weight": 600,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 527.327,
+      "vertical_stems": [
+        81.617,
+        82.383
+      ],
+      "crossbar": 82.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 541,
+      "vertical_stems": [
+        63
+      ],
+      "crossbar": 78.1471
+    },
+    "file": "TiangongMono-SemiBoldItalic.ttf",
+    "profile": "1to1",
+    "style": "SemiBold",
+    "italic": true,
+    "maple_axis": 325,
+    "donor": "LXGWWenKaiMonoGB-Medium.ttf",
+    "donor_stem": 82.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 68.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌭": {
+        "before": 82.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⌖": {
+        "before": 82.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌓": {
+        "before": 81.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌒": {
+        "before": 81.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌯": {
+        "before": 82.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌰": {
+        "before": 81.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⟂": {
+        "before": 92,
+        "reference": 69.0,
+        "finished": 69
+      },
+      "⌴": {
+        "before": 81,
+        "reference": 69,
+        "finished": 69
+      },
+      "⌵": {
+        "before": 103.24,
+        "reference": 69.0,
+        "finished": 69.3
+      },
+      "⌮": {
+        "before": 82.06,
+        "reference": 69.02,
+        "finished": 69.03
+      },
+      "⏢": {
+        "before": 82.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⏊": {
+        "before": 46,
+        "reference": 69.0,
+        "finished": 69
+      },
+      "⌱": {
+        "before": 83.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⌲": {
+        "before": 77.0,
+        "reference": 68.0,
+        "finished": 68.0
+      },
+      "⌳": {
+        "before": 60.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "⌀": {
+        "before": 69.0,
+        "reference": 69.0,
+        "finished": 69.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 32
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 32
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 28
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 28
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 33
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 32
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 27
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 26
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 24
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 63.0,
+        "finished": 63,
+        "gap": 38
+      }
+    },
+    "han_contacts": {
+      "overhang": 5068,
+      "left_adjusted": 185,
+      "right_adjusted": 4657,
+      "adjusted_count": 4806,
+      "adjusted_sample": [
+        "tg.cjkcompatibilityideograph2f9d0han.600",
+        "tg.cjkcompatibilityideograph2f9dehan.600",
+        "tg.cjkcompatibilityideograph2f9dfhan.600",
+        "tg.cjkcompatibilityideographf90chan.600",
+        "tg.cjkcompatibilityideographf912han.600",
+        "tg.cjkcompatibilityideographf915han.600",
+        "tg.cjkcompatibilityideographf916han.600",
+        "tg.cjkcompatibilityideographf917han.600",
+        "tg.cjkcompatibilityideographf919han.600",
+        "tg.cjkcompatibilityideographf91ahan.600",
+        "tg.cjkcompatibilityideographf922han.600",
+        "tg.cjkcompatibilityideographf924han.600",
+        "tg.cjkcompatibilityideographf926han.600",
+        "tg.cjkcompatibilityideographf927han.600",
+        "tg.cjkcompatibilityideographf92ahan.600",
+        "tg.cjkcompatibilityideographf92bhan.600",
+        "tg.cjkcompatibilityideographf932han.600",
+        "tg.cjkcompatibilityideographf937han.600",
+        "tg.cjkcompatibilityideographf93bhan.600",
+        "tg.cjkcompatibilityideographf93chan.600",
+        "tg.cjkcompatibilityideographf93dhan.600",
+        "tg.cjkcompatibilityideographf93fhan.600",
+        "tg.cjkcompatibilityideographf941han.600",
+        "tg.cjkcompatibilityideographf948han.600",
+        "tg.cjkcompatibilityideographf965han.600",
+        "tg.cjkcompatibilityideographf969han.600",
+        "tg.cjkcompatibilityideographf971han.600",
+        "tg.cjkcompatibilityideographf973han.600",
+        "tg.cjkcompatibilityideographf976han.600",
+        "tg.cjkcompatibilityideographf97bhan.600",
+        "tg.cjkcompatibilityideographf97chan.600",
+        "tg.cjkcompatibilityideographf989han.600",
+        "tg.cjkcompatibilityideographf98dhan.600",
+        "tg.cjkcompatibilityideographf992han.600",
+        "tg.cjkcompatibilityideographf993han.600",
+        "tg.cjkcompatibilityideographf994han.600",
+        "tg.cjkcompatibilityideographf996han.600",
+        "tg.cjkcompatibilityideographf99bhan.600",
+        "tg.cjkcompatibilityideographf9a0han.600",
+        "tg.cjkcompatibilityideographf9a4han.600"
+      ]
+    }
+  },
+  {
+    "name": "TiangongMonoDW-Bold",
+    "weight": 700,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 414,
+      "vertical_stems": [
+        90,
+        90
+      ],
+      "crossbar": 90.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 888,
+      "vertical_stems": [
+        92
+      ],
+      "crossbar": 86.1694
+    },
+    "file": "TiangongMonoDW-Bold.ttf",
+    "profile": "2to1",
+    "style": "Bold",
+    "italic": false,
+    "maple_axis": 400,
+    "donor": "LXGWWenKaiMonoGB-Medium.ttf",
+    "donor_stem": 82.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌭": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌖": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌓": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌒": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌯": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌰": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⟂": {
+        "before": 100,
+        "reference": 72.0,
+        "finished": 72
+      },
+      "⌴": {
+        "before": 72,
+        "reference": 72,
+        "finished": 72
+      },
+      "⌵": {
+        "before": 93.34,
+        "reference": 72.0,
+        "finished": 72.34
+      },
+      "⌮": {
+        "before": 72.02,
+        "reference": 72.02,
+        "finished": 72.02
+      },
+      "⏢": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⏊": {
+        "before": 50,
+        "reference": 72.0,
+        "finished": 72
+      },
+      "⌱": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌲": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌳": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌀": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 78
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 78
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 48
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 48
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 78
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 78
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 44
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 49
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 78
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 94,
+        "finished": 94,
+        "gap": 69
+      }
+    },
+    "han_contacts": {
+      "overhang": 0,
+      "left_adjusted": 0,
+      "right_adjusted": 0,
+      "adjusted_count": 0,
+      "adjusted_sample": []
+    }
+  },
+  {
+    "name": "TiangongMonoDW-BoldItalic",
+    "weight": 700,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 533.1499,
+      "vertical_stems": [
+        89.5682,
+        90.4318
+      ],
+      "crossbar": 90.0
+    },
+    "十": {
+      "advance": 1200,
+      "ink_width": 888,
+      "vertical_stems": [
+        92
+      ],
+      "crossbar": 86.1694
+    },
+    "file": "TiangongMonoDW-BoldItalic.ttf",
+    "profile": "2to1",
+    "style": "Bold",
+    "italic": true,
+    "maple_axis": 400,
+    "donor": "LXGWWenKaiMonoGB-Medium.ttf",
+    "donor_stem": 82.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌭": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌖": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌓": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌒": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌯": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌰": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⟂": {
+        "before": 100,
+        "reference": 72.0,
+        "finished": 72
+      },
+      "⌴": {
+        "before": 72,
+        "reference": 72,
+        "finished": 72
+      },
+      "⌵": {
+        "before": 93.34,
+        "reference": 72.0,
+        "finished": 72.34
+      },
+      "⌮": {
+        "before": 72.02,
+        "reference": 72.02,
+        "finished": 72.02
+      },
+      "⏢": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⏊": {
+        "before": 50,
+        "reference": 72.0,
+        "finished": 72
+      },
+      "⌱": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌲": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌳": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌀": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 78
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 78
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 48
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 48
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 78
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 78
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 44
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 49
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 78
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 94,
+        "finished": 94,
+        "gap": 69
+      }
+    },
+    "han_contacts": {
+      "overhang": 0,
+      "left_adjusted": 0,
+      "right_adjusted": 0,
+      "adjusted_count": 0,
+      "adjusted_sample": []
+    }
+  },
+  {
+    "name": "TiangongMono-Bold",
+    "weight": 700,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 414,
+      "vertical_stems": [
+        90,
+        90
+      ],
+      "crossbar": 90.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 547,
+      "vertical_stems": [
+        69
+      ],
+      "crossbar": 86.1456
+    },
+    "file": "TiangongMono-Bold.ttf",
+    "profile": "1to1",
+    "style": "Bold",
+    "italic": false,
+    "maple_axis": 400,
+    "donor": "LXGWWenKaiMonoGB-Medium.ttf",
+    "donor_stem": 82.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 71.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌭": {
+        "before": 85.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌖": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌓": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌒": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌯": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌰": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⟂": {
+        "before": 100,
+        "reference": 72.0,
+        "finished": 72
+      },
+      "⌴": {
+        "before": 86,
+        "reference": 72,
+        "finished": 72
+      },
+      "⌵": {
+        "before": 112.43,
+        "reference": 72.0,
+        "finished": 72.12
+      },
+      "⌮": {
+        "before": 85.08,
+        "reference": 72.02,
+        "finished": 72.06
+      },
+      "⏢": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⏊": {
+        "before": 50,
+        "reference": 72.0,
+        "finished": 72
+      },
+      "⌱": {
+        "before": 85.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌲": {
+        "before": 82.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌳": {
+        "before": 62.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌀": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 34
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 25
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 27
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 28
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 25
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 24
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 22
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 24
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 33
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 69.0,
+        "finished": 69,
+        "gap": 33
+      }
+    },
+    "han_contacts": {
+      "overhang": 8220,
+      "left_adjusted": 976,
+      "right_adjusted": 7336,
+      "adjusted_count": 7970,
+      "adjusted_sample": [
+        "tg.cjkcompatibilityideograph2f852han.600",
+        "tg.cjkcompatibilityideograph2f873han.600",
+        "tg.cjkcompatibilityideograph2f89bhan.600",
+        "tg.cjkcompatibilityideograph2f9d0han.600",
+        "tg.cjkcompatibilityideograph2f9dehan.600",
+        "tg.cjkcompatibilityideograph2f9dfhan.600",
+        "tg.cjkcompatibilityideographf90ahan.600",
+        "tg.cjkcompatibilityideographf90chan.600",
+        "tg.cjkcompatibilityideographf912han.600",
+        "tg.cjkcompatibilityideographf915han.600",
+        "tg.cjkcompatibilityideographf916han.600",
+        "tg.cjkcompatibilityideographf917han.600",
+        "tg.cjkcompatibilityideographf919han.600",
+        "tg.cjkcompatibilityideographf91ahan.600",
+        "tg.cjkcompatibilityideographf922han.600",
+        "tg.cjkcompatibilityideographf924han.600",
+        "tg.cjkcompatibilityideographf926han.600",
+        "tg.cjkcompatibilityideographf927han.600",
+        "tg.cjkcompatibilityideographf92ahan.600",
+        "tg.cjkcompatibilityideographf92bhan.600",
+        "tg.cjkcompatibilityideographf92dhan.600",
+        "tg.cjkcompatibilityideographf932han.600",
+        "tg.cjkcompatibilityideographf933han.600",
+        "tg.cjkcompatibilityideographf937han.600",
+        "tg.cjkcompatibilityideographf93bhan.600",
+        "tg.cjkcompatibilityideographf93chan.600",
+        "tg.cjkcompatibilityideographf93dhan.600",
+        "tg.cjkcompatibilityideographf93fhan.600",
+        "tg.cjkcompatibilityideographf941han.600",
+        "tg.cjkcompatibilityideographf948han.600",
+        "tg.cjkcompatibilityideographf956han.600",
+        "tg.cjkcompatibilityideographf957han.600",
+        "tg.cjkcompatibilityideographf964han.600",
+        "tg.cjkcompatibilityideographf965han.600",
+        "tg.cjkcompatibilityideographf969han.600",
+        "tg.cjkcompatibilityideographf96ehan.600",
+        "tg.cjkcompatibilityideographf970han.600",
+        "tg.cjkcompatibilityideographf971han.600",
+        "tg.cjkcompatibilityideographf973han.600",
+        "tg.cjkcompatibilityideographf976han.600"
+      ]
+    }
+  },
+  {
+    "name": "TiangongMono-BoldItalic",
+    "weight": 700,
+    "upm": 1000,
+    "H": {
+      "advance": 600,
+      "ink_width": 533.1499,
+      "vertical_stems": [
+        89.5682,
+        90.4318
+      ],
+      "crossbar": 90.0
+    },
+    "十": {
+      "advance": 600,
+      "ink_width": 547,
+      "vertical_stems": [
+        69
+      ],
+      "crossbar": 86.1456
+    },
+    "file": "TiangongMono-BoldItalic.ttf",
+    "profile": "1to1",
+    "style": "Bold",
+    "italic": true,
+    "maple_axis": 400,
+    "donor": "LXGWWenKaiMonoGB-Medium.ttf",
+    "donor_stem": 82.0,
+    "engineering_strokes": {
+      "⏥": {
+        "before": 71.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌭": {
+        "before": 85.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌖": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌓": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌒": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌯": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌰": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⟂": {
+        "before": 100,
+        "reference": 72.0,
+        "finished": 72
+      },
+      "⌴": {
+        "before": 86,
+        "reference": 72,
+        "finished": 72
+      },
+      "⌵": {
+        "before": 112.43,
+        "reference": 72.0,
+        "finished": 72.12
+      },
+      "⌮": {
+        "before": 85.08,
+        "reference": 72.02,
+        "finished": 72.06
+      },
+      "⏢": {
+        "before": 86.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⏊": {
+        "before": 50,
+        "reference": 72.0,
+        "finished": 72
+      },
+      "⌱": {
+        "before": 85.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌲": {
+        "before": 82.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌳": {
+        "before": 62.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "⌀": {
+        "before": 72.0,
+        "reference": 72.0,
+        "finished": 72.0
+      },
+      "㎝": {
+        "source": "Maple Mono upright cm",
+        "gap": 34
+      },
+      "㎞": {
+        "source": "Maple Mono upright km",
+        "gap": 25
+      },
+      "㎡": {
+        "source": "Maple Mono upright m²",
+        "gap": 27
+      },
+      "㎥": {
+        "source": "Maple Mono upright m³",
+        "gap": 28
+      },
+      "㎛": {
+        "source": "Maple Mono upright μm",
+        "gap": 25
+      },
+      "㎚": {
+        "source": "Maple Mono upright nm",
+        "gap": 24
+      },
+      "㎫": {
+        "source": "Maple Mono upright MPa",
+        "gap": 22
+      },
+      "㎪": {
+        "source": "Maple Mono upright kPa",
+        "gap": 24
+      },
+      "㎐": {
+        "source": "Maple Mono upright Hz",
+        "gap": 33
+      },
+      "㎜": {
+        "source": "Maple Mono upright m",
+        "reference": 69.0,
+        "finished": 69,
+        "gap": 33
+      }
+    },
+    "han_contacts": {
+      "overhang": 8220,
+      "left_adjusted": 976,
+      "right_adjusted": 7336,
+      "adjusted_count": 7970,
+      "adjusted_sample": [
+        "tg.cjkcompatibilityideograph2f852han.600",
+        "tg.cjkcompatibilityideograph2f873han.600",
+        "tg.cjkcompatibilityideograph2f89bhan.600",
+        "tg.cjkcompatibilityideograph2f9d0han.600",
+        "tg.cjkcompatibilityideograph2f9dehan.600",
+        "tg.cjkcompatibilityideograph2f9dfhan.600",
+        "tg.cjkcompatibilityideographf90ahan.600",
+        "tg.cjkcompatibilityideographf90chan.600",
+        "tg.cjkcompatibilityideographf912han.600",
+        "tg.cjkcompatibilityideographf915han.600",
+        "tg.cjkcompatibilityideographf916han.600",
+        "tg.cjkcompatibilityideographf917han.600",
+        "tg.cjkcompatibilityideographf919han.600",
+        "tg.cjkcompatibilityideographf91ahan.600",
+        "tg.cjkcompatibilityideographf922han.600",
+        "tg.cjkcompatibilityideographf924han.600",
+        "tg.cjkcompatibilityideographf926han.600",
+        "tg.cjkcompatibilityideographf927han.600",
+        "tg.cjkcompatibilityideographf92ahan.600",
+        "tg.cjkcompatibilityideographf92bhan.600",
+        "tg.cjkcompatibilityideographf92dhan.600",
+        "tg.cjkcompatibilityideographf932han.600",
+        "tg.cjkcompatibilityideographf933han.600",
+        "tg.cjkcompatibilityideographf937han.600",
+        "tg.cjkcompatibilityideographf93bhan.600",
+        "tg.cjkcompatibilityideographf93chan.600",
+        "tg.cjkcompatibilityideographf93dhan.600",
+        "tg.cjkcompatibilityideographf93fhan.600",
+        "tg.cjkcompatibilityideographf941han.600",
+        "tg.cjkcompatibilityideographf948han.600",
+        "tg.cjkcompatibilityideographf956han.600",
+        "tg.cjkcompatibilityideographf957han.600",
+        "tg.cjkcompatibilityideographf964han.600",
+        "tg.cjkcompatibilityideographf965han.600",
+        "tg.cjkcompatibilityideographf969han.600",
+        "tg.cjkcompatibilityideographf96ehan.600",
+        "tg.cjkcompatibilityideographf970han.600",
+        "tg.cjkcompatibilityideographf971han.600",
+        "tg.cjkcompatibilityideographf973han.600",
+        "tg.cjkcompatibilityideographf976han.600"
+      ]
+    }
+  }
+]

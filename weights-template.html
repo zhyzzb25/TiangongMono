@@ -13,7 +13,7 @@ table{border-collapse:collapse;white-space:nowrap} section{overflow:auto}.sample
 <label>字号 <select id="size"><option>16</option><option selected>24</option><option>36</option></select> px</label>
 <section><table><thead><tr><th>字重</th><th>字宽</th><th>西文</th><th>字样</th></tr></thead><tbody><!-- ROWS --></tbody></table></section>
 <script>
-const text="H十H  十田国  轴承座剖视图  鬱囊警  Ø60 H7/g6 ±0.1  尺寸：⌀60（公差），见图。  【】〖〗  〄〠  ⏥⌭⌖⌓⌒⌯⌰⟂⌴⌵  10㎜  ⋯⋯";
+const text="H十H  十田国  轴承座剖视图  鬱囊警  ⌀60 H7/g6 ±0.1  尺寸：⌀60（公差），见图。  【】〖〗  〄〠  ⏥⌭⌖⌓⌒⌯⌰⟂⌴⌵⌮⏢⏊⌱⌲⌳  ㎝㎞㎡㎥㎛㎚㎫㎪㎐  10㎜  ⋯⋯";
 const select=id=>document.getElementById(id);
 function update(){
  document.body.style.setProperty("--size",select("size").value+"px");

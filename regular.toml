@@ -1,10 +1,12 @@
 [release]
-version = "1.003"
+version = "1.005"
+timestamp = 1796864400
+credit = "@ZHY"
 publisher = "zhyzzb25"
 website = "https://github.com/zhyzzb25"
 vendor_id = "Z_HY"
 copyright = "Copyright 2026 zhyzzb25 (Tiangong Mono integration)"
-designer = "Tiangong Mono integration: zhyzzb25; Maple Mono: subframe7536; LXGW WenKai: LXGW; Klee: The Klee Project Authors; Iosevka: Renzhi Li"
+designer = "Tiangong Mono integration: zhyzzb25; Maple Mono: subframe7536; LXGW WenKai: LXGW; Klee: The Klee Project Authors; Iosevka: Renzhi Li; icons: Nerd Fonts contributors"
 description_en = "A monospaced typeface for Chinese and Latin text in engineering drawings. It combines Maple Mono for Latin text with LXGW WenKai Mono GB for Chinese and offers five weights with matching italics."
 description_zh = "工程制图用中西文等宽字体。西文采用 Maple Mono，中文采用霞鹜文楷等宽 GB，提供五档字重及斜体。"
 sample_en = "The quick brown fox jumps over the lazy dog."
@@ -16,6 +18,8 @@ normal_preset = false
 width_profiles = ["2to1", "1to1"]
 # upright 让中文在西文斜体中保持直立，oblique 按西文斜角倾斜。
 chinese_italic = "upright"
+# 1:1 斜汉使用 7° 以减少跨格越界，2:1 斜汉保留 Maple 原生 10°。
+oblique_angle_single = 7.0
 # 以下标签设为 enable 时保留应用内的反向选择；移出本列表即恢复 Maple 原生冻结方式。
 reversible_defaults = ["cv01", "cv03", "cv06", "cv07", "cv09", "cv35", "cv40", "cv42", "cv66", "ss06"]
 

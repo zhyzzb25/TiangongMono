@@ -4,10 +4,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>天工等宽 RELEASE_VERSION · Regular 字宽对照</title>
 <style>
-@font-face { font-family: Double; src: url(data:font/ttf;base64,FONT_2to1) format('truetype'); }
-@font-face { font-family: Single; src: url(data:font/ttf;base64,FONT_1to1) format('truetype'); }
-@font-face { font-family: DoubleItalic; src: url(data:font/ttf;base64,FONT_italic_2to1) format('truetype'); }
-@font-face { font-family: SingleItalic; src: url(data:font/ttf;base64,FONT_italic_1to1) format('truetype'); }
+@font-face { font-family: Double; src: url(data:font/woff2;base64,FONT_2to1) format('woff2'); }
+@font-face { font-family: Single; src: url(data:font/woff2;base64,FONT_1to1) format('woff2'); }
+@font-face { font-family: DoubleItalic; src: url(data:font/woff2;base64,FONT_italic_2to1) format('woff2'); }
+@font-face { font-family: SingleItalic; src: url(data:font/woff2;base64,FONT_italic_1to1) format('woff2'); }
 * { box-sizing: border-box; }
 body { max-width: 54rem; margin: 3rem auto; padding: 0 1.25rem; background: #fbfaf6; color: #182b37; font: 1rem/1.55 system-ui,sans-serif; }
 h1 { font-weight: 650; font-size: clamp(1.65rem, 4vw, 2.25rem); }
@@ -52,10 +52,11 @@ td, th { padding: .35rem .5rem; text-align: left; border-bottom: 1px solid #cbd8
 </tbody></table></section>
 <p>每格是一位西文数字的宽度。上下两行的竖线应对齐，小字号行用于查看密笔画。</p>
 <section class="double"><h2>Tiangong Mono DW · 汉字占两格</h2>
-<pre>⏥⌭⌖⌓⌒⌯⌰⟂⌴⌵　10㎜　10mm　⋯⋯</pre>
+<pre>⏥⌭⌖⌓⌒⌯⌰⟂⌴⌵⌮⏢⏊⌱⌲⌳　㎝㎞㎡㎥㎛㎚㎫㎪㎐　10㎜　10mm　⋯⋯</pre>
+<pre style='font-feature-settings:"ss14" 1'>ss14　⏥⌭⌖⌓⌒⌯⌰⟂⌴⌵⌮⏢⏊⌱⌲⌳</pre>
 <pre>|0000|0000|0000|
 |中文|制图|精度|
-A国B，。〈〉  Ø60 H7/g6 ±0.1
+A国B，。〈〉  ⌀60 H7/g6 ±0.1
 i1lLI  0OQØ  JZz  !=  =&gt;  -&gt;  </pre>
 <pre class="small">轴承座剖视图  公差等级  重叠  鬱  囊  警</pre>
 <p>西文斜体</p><p class="slant">H十H  轴承座剖视图  鬱囊警  ilJ7</p>
@@ -64,14 +65,14 @@ i1lLI  0OQØ  JZz  !=  =&gt;  -&gt;  </pre>
 <pre>默认　甲—乙　甲——乙　甲———乙</pre>
 <pre style='font-feature-settings:"cv98" 1'>cv98　甲—乙　甲——乙　甲———乙</pre></section>
 <section class="single"><h2>Tiangong Mono · 汉字占一格</h2>
-<pre>⏥⌭⌖⌓⌒⌯⌰⟂⌴⌵　10㎜　10mm　⋯⋯</pre>
+<pre>⏥⌭⌖⌓⌒⌯⌰⟂⌴⌵⌮⏢⏊⌱⌲⌳　㎝㎞㎡㎥㎛㎚㎫㎪㎐　10㎜　10mm　⋯⋯</pre>
 <pre>甲，乙。甲、乙：甲；乙！甲？乙
 甲（乙）甲【乙】甲《乙》甲「乙」　【】〖〗　〄〠
 A, B. C: D; E! F? (H7)</pre>
 <pre style='font-feature-settings:"cv99" 1'>cv99　甲，乙。甲、乙：甲；乙！甲？乙</pre>
 <pre>|00|00|00|
 |中文|制图|精度|
-A国B，。〈〉  Ø60 H7/g6 ±0.1
+A国B，。〈〉  ⌀60 H7/g6 ±0.1
 i1lLI  0OQØ  JZz  !=  =&gt;  -&gt;  </pre>
 <pre class="small">轴承座剖视图  公差等级  重叠  鬱  囊  警</pre>
 <p>西文斜体</p><p class="slant">H十H  轴承座剖视图  鬱囊警  ilJ7</p>

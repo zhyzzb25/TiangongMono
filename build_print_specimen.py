@@ -1,6 +1,6 @@
 """Create the self-contained A3 HTML specimen and printable pages from release TTFs."""
 
-from html import escape
+from html import escape, unescape
 import argparse
 import json
 import os
@@ -20,7 +20,7 @@ from engineering import SIGNS
 SHORT_SAMPLES = {
     "cv01":"@ $ &", "ss06":"all ff ﬀ", "cv66":"|> <||", "calt":"!= =>",
     "cv98":"甲——乙", "cv99":"，。；", "cpct":"，。、", "ss01":"== !==",
-    "ss03":"[iNfO]", "ss07":"T<U<V>>", "ss08":">>= -<<", "ss11":"|= &=",
+    "ss03":"[iNfO]", "ss07":"T<U<V>>", "ss08":">>= -<<", "ss11":"|= &=", "ss14":"⏥⌭⌖⌱⌲⌳",
 }
 
 
@@ -100,14 +100,18 @@ def export_pages(html, browser, rasterizer, page_count):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--export",action="store_true",help="Print the HTML to PDF and render each page to PNG")
-    cli.add_argument("--browser",default=shutil.which("chromium") or str(
-        Path(os.environ.get("ProgramFiles(x86)", ""))/"Microsoft/Edge/Application/msedge.exe"))
+    candidates = [Path(root)/app for root in filter(None, (os.getenv("ProgramFiles(x86)"),
+                  os.getenv("ProgramFiles"),os.getenv("LOCALAPPDATA"))) for app in
+                  ("Microsoft/Edge/Application/msedge.exe","Google/Chrome/Application/chrome.exe")]
+    cli.add_argument("--browser",default=shutil.which("chromium") or shutil.which("google-chrome") or
+                     next((str(p) for p in candidates if p.is_file()),None))
     cli.add_argument("--pdftoppm", default=shutil.which("pdftoppm") or "pdftoppm")
     args=cli.parse_args()
     config = tomllib.loads((ROOT/"regular.toml").read_text("utf8"))
     version = config["release"]["version"]
+    credit = escape(config["release"]["credit"])
     folder = ROOT / "dist" / ("v"+version)
-    page = (ROOT/"print-template.html").read_text("utf8").replace("RELEASE",version)
+    page = (ROOT/"print-template.html").read_text("utf8").replace("RELEASE",version).replace("CREDIT",credit)
     interactive = (ROOT/"preview.html").read_text("utf8")
     catalog = json.loads(re.search(r'<script id="opentype-data"[^>]*>(.*?)</script>',
                                    interactive,re.S).group(1))
@@ -135,7 +139,7 @@ def main():
         nonlocal number
         number += 1
         title = next(titles)
-        return (f'<footer class="foot"><span>Tiangong Mono / DW · {version} · @ZHY</span>'
+        return (f'<footer class="foot"><span>Tiangong Mono / DW · {version} · {credit}</span>'
                 f'<span>{title}　{number} / {page_count}</span></footer>')
     page = re.sub('<footer class="foot"></footer>', footer, page)
     if number != page_count or next(titles, None) is not None:
@@ -167,24 +171,32 @@ def main():
     for row in records:
         double = row["profile"]=="2to1"
         name = "TGDouble" if double else "TGSingle"
-        data = specimen_font(folder/row["file"],page)
+        if row["style"] == "Regular":
+            # Decode the entities in the examples so that <, > and & survive subsetting.
+            text = unescape(re.sub(r"<[^>]+>", "", page.split("<body>",1)[1])) + "0123456789. "
+        else:
+            style = row["style"]
+            text = "直斜" if double else "".join(labels[style])+style+" Italic"
+        data = specimen_font(folder/row["file"],text)
         faces.append(f"@font-face{{font-family:{name};font-weight:{row['weight']};"
                      f"font-style:{'italic' if row['italic'] else 'normal'};"
-                     f"src:url(data:font/ttf;base64,{data}) format('truetype')}}")
+                     f"src:url(data:font/woff2;base64,{data}) format('woff2')}}")
     oblique = folder/"oblique"
     for row in json.loads((oblique/"regular-measurements.json").read_text("utf8")):
         if row["italic"]:
             kind = "Double" if row["profile"]=="2to1" else "Single"
             data = specimen_font(oblique/row["file"], demo)
             faces.append(f"@font-face{{font-family:TGTest{kind};font-weight:400;font-style:italic;"
-                         f"src:url(data:font/ttf;base64,{data}) format('truetype')}}")
-    licenses = "\n".join(p.read_text("utf8") for p in sorted(folder.glob("*-OFL.txt")))
+                         f"src:url(data:font/woff2;base64,{data}) format('woff2')}}")
+    licenses = "\n".join(p.read_text("utf8") for p in sorted(folder.glob("*.txt")))
     page = page.replace("/* FONTS */","\n".join(faces)).replace("</html>",
                         '<template id="licenses"><pre>'+escape(licenses)+'</pre></template></html>')
     out = folder/"Print-specimen.html"
     out.write_text(page,encoding="utf8")
     print(out)
     if args.export:
+        if not args.browser:
+            raise ValueError("Supply --browser with a Chromium executable")
         export_pages(out,args.browser,args.pdftoppm,page_count)
 
 

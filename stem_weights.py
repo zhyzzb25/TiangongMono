@@ -81,6 +81,8 @@ class WenKaiOutlines:
         if preserve_aspect:
             sx = min(sx, self.y_scale)
         inset = (width - advance*sx) / 2
+        if advance == 0 and preserve_aspect:
+            inset -= (full - upm*sx) / 2
         # Half-width symbols keep their natural stem before applying the weight.
         full_glyph = advance == 0 or (advance >= 0.9*upm and width == full)
         if full_glyph:
@@ -109,6 +111,21 @@ class WenKaiOutlines:
         ])
         glyph.endPtsOfContours = outline.contours
         glyph.flags = bytearray(tag & 1 for tag in outline.tags)
+        # Two identical on-curve points delimit a zero-length straight edge.
+        # Preserve off-curve controls and contour start/end conventions.
+        keep, ends, start = [], [], 0
+        for end in glyph.endPtsOfContours:
+            for i in range(start, end+1):
+                if (start < i < end and glyph.flags[i-1] and glyph.flags[i]
+                        and glyph.coordinates[i] == glyph.coordinates[i-1]):
+                    continue
+                keep.append(i)
+            ends.append(len(keep)-1)
+            start = end+1
+        if len(keep) != len(glyph.coordinates):
+            glyph.coordinates = GlyphCoordinates([glyph.coordinates[i] for i in keep])
+            glyph.flags = bytearray(glyph.flags[i] for i in keep)
+            glyph.endPtsOfContours = ends
         glyph.program = Program()
         glyph.program.fromBytecode([])
         glyph.recalcBounds(None)

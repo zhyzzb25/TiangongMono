@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>天工等宽 v1.003 · Tiangong Mono 与 Tiangong Mono DW</title>
+    <title>天工等宽 v1.005 · Tiangong Mono 与 Tiangong Mono DW</title>
     <style>
         :root {
             color-scheme: dark;
@@ -11,6 +11,13 @@
             --line: #48485d; --accent: #cba6f7; --blue: #9dc5ff; --grid: #464658;
             --sample: TG-single; font: 16px/1.65 system-ui, sans-serif;
         }
+        :root[data-theme="light"] {
+            color-scheme: light;
+            --bg: #f8f8fb; --panel: #ffffff; --ink: #1e2030; --muted: #52556b;
+            --line: #d4d6e3; --accent: #7c3aed; --blue: #1d4ed8; --grid: #d4d6e3;
+        }
+        :root[data-theme="light"] .weight-italic-pair i, :root[data-theme="light"] .trial-line i { color: #b4236c }
+        :root[data-theme="light"] .sample-cell:last-child { color: #166534 }
         * { box-sizing: border-box }
         body { margin: 0; background: var(--bg); color: var(--ink) }
         .poster-container { max-width: 72rem; margin: auto; padding: 2.5rem clamp(1rem,4vw,3rem) }
@@ -29,7 +36,7 @@
         .controls { margin: .9rem 0 }
         .note,footer { color: var(--muted); font-size: .9rem }
         .sample,pre, .grid-overlay-container,.sample-cell,.trial-line,.vertical, .weight-italic-pair {
-            font-family: var(--sample),monospace; font-synthesis: none;
+            font-weight:var(--sample-weight,400); font-family: var(--sample),monospace; font-synthesis: none;
         }
         pre, .panel, .width-card, .glyph-showcase-wrapper, .weight-italic-pair {
             background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; padding: 1rem;
@@ -76,8 +83,8 @@
     <div class="poster-container">
         <header>
             <h1>天工等宽</h1>
-            <p>Tiangong Mono · v1.003 · 为现代工程制图而生 @ZHY</p>
-            <nav aria-label="本页目录"><a href="#widths">字宽与设计</a><a href="#glyphs">字形预览</a><a href="#weights">字重与斜体</a><a href="#features">OpenType 特性</a><a href="dist/v1.003/Print-specimen.html">六页静态样张</a><a href="dist/v1.003/Print-specimen.pdf">A3 PDF</a></nav>
+            <p>Tiangong Mono · v1.005 · 为现代工程制图而生 @ZHY</p>
+            <nav aria-label="本页目录"><a href="#widths">字宽与设计</a><a href="#glyphs">字形预览</a><a href="#weights">字重与斜体</a><a href="#features">OpenType 特性</a><a href="dist/v1.005/Print-specimen.html">六页静态样张</a><a href="dist/v1.005/Print-specimen.pdf">A3 PDF</a><button type="button" id="theme-toggle">浅色主题</button></nav>
         </header>
 
         <main>
@@ -92,7 +99,7 @@
                         <p>西文与汉字各占 600。汉字横向收窄并校准竖笔。逗号、句号、括号等使用同字重文楷的原形，靠字格的相应一侧排放。</p></article>
                     <article class="width-card"><h3>Tiangong Mono DW · 常规等宽 2:1</h3>
                         <div class="ruler sample" style="--sample:TG-double">|00|0|00|0|<br>|十|A|十|B|</div>
-                        <p>西文 600，汉字 1200。DW 为 Double Width。文楷字形保持纵横比例，在双格中居中。</p></article>
+                        <p>西文 600，汉字 1200。DW 为 Dual Width。文楷字形保持纵横比例，在双格中居中。</p></article>
                 </div>
                 <p class="note">以上数值以 1000 单位/em 计。字宽指排下一个字前的前进距离，笔画两侧的留白也计入其中。</p>
                 <div class="controls"><label>后续字样使用
@@ -101,7 +108,7 @@
             </section>
             <h2>工程图示与代码</h2>
             <pre><code><span style="color: #cba6f7;">// 工程图示</span>
-|◀─────<span style="color: #f9e2af;"> 120 ±0.1 </span>─────▶|◀─<span style="color: #f9e2af;"> Ø60 H7/g6 </span>─▶|
+|◀─────<span style="color: #f9e2af;"> 120 ±0.1 </span>─────▶|◀─<span style="color: #f9e2af;"> ⌀60 H7/g6 </span>─▶|
 |         ┌─<span style="color: #f9e2af;"> R1.5 </span>     |               |
 |         ▼            |               |
 +---------+------------+---------------+
@@ -124,19 +131,19 @@
                     <div class="label">数字</div><div class="grid-overlay-container">0123456789</div>
                     <div class="label">字符</div><div class="grid-overlay-container">。，、：；《（【｛‘“！？……——</div>
                     <div class="label"></div><div class="grid-overlay-container">.,\:;&lt;([{'&quot;!?…*-_</div>
-                    <div class="label">工程符号</div><div class="grid-overlay-container">⏥⌭⌖⌓⌒⌯⌰⟂⌴⌵　10㎜　10mm</div>
+                    <div class="label">工程符号</div><div class="grid-overlay-container">⌀⏥⌭⌖⌓⌒⌯⌰⟂⌴⌵⌮⏢⏊⌱⌲⌳　10㎜　10mm<br>㎝ ㎞ ㎡ ㎥ ㎛ ㎚ ㎫ ㎪ ㎐</div>
                     <div class="label">易混淆字符</div><div class="grid-overlay-container">i1lLI DOQØ0o 2Zz 5S$ 8B&amp; g9q</div>
                     <div class="label">图标</div><div class="grid-overlay-container">        󰻬 󰽉</div>
                 </div></div>
             </section>
             <section id="weights">
                 <h2>字重与斜体</h2>
-                <p>每个家族各有五档字重，每档含正体和西文斜体。此版的斜体保留直立汉字，便于对齐工程标注。</p>
+                <p>每个家族各有五档字重，每档含正体和西文斜体。此版的斜体保留直立汉字，便于对齐工程标注；构建时另可选中文倾斜（1:1 为 7°、DW 为 10°）。</p>
                 <div class="controls"><label>字重 <select id="weight">
                     <option value="300">Light · 300</option><option selected value="400">Regular · 400</option><option value="500">Medium · 500</option><option value="600">SemiBold · 600</option><option value="700">Bold · 700</option>
-                </select></label><a href="dist/v1.003/Weight-specimen.html">并排查看五档与两种字宽</a></div>
-                <div class="weight-italic-pair" id="weight-sample"><div>H十H　尺寸：⌀60㎜　【】〖〗　⌖⌭⌴⌵　⋯⋯</div><i>H十H　尺寸：⌀60㎜　【】〖〗　⌖⌭⌴⌵　⋯⋯</i></div>
-                <p>工程符号使用 Iosevka 的直立轮廓，真等宽占一格，DW 占两格。单位字符 ㎜ 由本款 Maple 正体的两个小写 m 合成，普通 mm 仍是两个独立字母。两家族按代表笔画校准粗细。</p>
+                </select></label><a href="dist/v1.005/Weight-specimen.html">并排查看五档与两种字宽</a></div>
+                <div class="weight-italic-pair" id="weight-sample"><div>H十H　尺寸：⌀60㎜　【】〖〗　⌖⌭⌴⌵⌱⌲⌳　⋯⋯</div><i>H十H　尺寸：⌀60㎜　【】〖〗　⌖⌭⌴⌵⌱⌲⌳　⋯⋯</i></div>
+                <p>工程符号使用 Iosevka 的直立轮廓，真等宽占一格，DW 默认占两格（可通过 ss14 切为单格）。直径符号 ⌀ 在两个家族均占一格。十个单位字符由同档 Maple 正体组合，例如 ㎜ 取两个小写 m，㎫ 取 MPa，普通 mm 仍是两个独立字母。两家族按代表笔画校准粗细。</p>
                 <h3 style="margin-top:1.2rem">字体内置预览文字</h3>
                 <p class="sample" lang="zh-CN">"不以规矩，不能成方圆。" ——《孟子·离娄上》</p>
                 <p class="sample" lang="en">The quick brown fox jumps over the lazy dog.</p>
@@ -145,7 +152,7 @@
                 <p>U+22EF 的点距直接写入字形。每字符前进 600，单个与连续输入的点距均为 200，关闭 calt 也等距。</p>
                 <div class="vertical">《天工》「十」。<br>图一，标注……</div>
                 <p>横排单个 <span class="sample">…</span> 默认取 Maple；连续两个 <span class="sample">……</span> 在 calt 开启时改用文楷居中字形。<span class="sample">⋯</span> 是 Maple 的数学居中省略号，<span class="sample">...</span> 是三个英文句点。竖排的括号、句读与省略号由 vert 调用文楷竖排字形。</p>
-                <a href="dist/v1.003/Regular-specimen.html#ellipsis">对照三点与六点的来源、占格及竖排</a>
+                <a href="dist/v1.005/Regular-specimen.html#ellipsis">对照三点与六点的来源、占格及竖排</a>
             </section>
             <section id="features">
                 <h2 class="page-break-before">OpenType 特性</h2>
@@ -153,20 +160,20 @@
                 <p>勾选特性，观察同一段文字在正体和斜体中的变化。可以单独打开 cv69 看 @，或关闭 calt 再打开 ss06 看斜体 ff。</p>
                 <div class="panel">
                     <label for="trial-text">试排文字</label>
-                    <input class="trial-text" id="trial-text" value="@ ~@　0O　i í　J7　|&gt;　al ull ff ﬀ　… ……">
+                    <input class="trial-text" id="trial-text" value="@ ~@　0O　i í　J7　|&gt;　al ull ff ﬀ　⌭⌖⌳　… ……">
                     <div id="switches" class="controls" role="group" aria-label="组合特性"></div>
                     <div class="trial-line" id="trial-upright"></div><div class="trial-line"><i id="trial-italic"></i></div>
                     <code id="trial-css" class="trial-code"></code>
                 </div>
                 <h3 style="margin-top:1.3rem">逐项对照</h3>
-                <p>两列分别显式关闭和开启该行标签。斜体专用项以真实斜体排印。cv95 至 cv98 使用当前家族的中文格宽，1:1 为一格，DW 为两格。</p>
+                <p>两列分别显式关闭和开启该行标签。斜体专用项以真实斜体排印。cv95 至 cv98 与 ss14 使用当前家族的中文格宽，其中 ss14 为 DW 专用，将 16 个工程符号切为单格。</p>
                 <div class="controls"><label>显示 <select id="group">
                     <option value="all">全部特性</option><option value="custom">本版默认及相关开关</option><option>正体</option><option>斜体</option><option>通用</option><option>中文</option><option>排版</option>
                 </select></label><label>查找 <input type="search" id="search" placeholder="标签、字形或说明"></label><span id="matches" class="note" role="status"></span></div>
                 <div class="table-wrap" tabindex="0" role="region" aria-label="单项特性对照表">
                     <table><thead><tr><th scope="col">特性与开启效果</th><th scope="col">关闭 · 0</th><th scope="col">开启 · 1</th></tr></thead><tbody id="feature-rows"></tbody></table>
                 </div>
-                <p class="note">ccmp 负责字符组合，locl 根据语言选择本地字形，aalt 供支持字形面板的软件列出替代字形。vert 随上方的纵向排版演示。完整的脚本、语言及替换关系见<a href="dist/v1.003/feature-audit.zip">字体特性审计包</a>。</p>
+                <p class="note">ccmp 负责字符组合，locl 根据语言选择本地字形，aalt 供支持字形面板的软件列出替代字形。vert 随上方的纵向排版演示。完整的脚本、语言及替换关系见<a href="dist/v1.005/feature-audit.zip">字体特性审计包</a>。</p>
             </section>
             <section><h2>构建选项</h2>
                 <p>字宽由安装后的家族名选择。构建时可在 <a href="regular.toml">regular.toml</a> 的 <code>width_profiles</code> 选择输出家族；<code>chinese_italic</code> 可选直立汉字 <code>upright</code> 或随西文倾斜的 <code>oblique</code>。本页展示 upright 成品。</p>
@@ -181,8 +188,8 @@
                 </details>
             </section>
         </main>
-        <footer><p>天工等宽 v1.003 · 两个家族，五档字重，正体与斜体共 20 款。</p>
-            <div class="links"><a href="dist/v1.003/TiangongMono.ttc" download>下载天工等宽 · 1:1 TTC</a><a href="dist/v1.003/TiangongMonoDW.ttc" download>下载天工等宽 DW · 2:1 TTC</a><a href="发行说明.md">发行说明</a><a href="https://github.com/zhyzzb25">制作与整合 · zhyzzb25</a><a href="#widths">返回字宽对照</a></div>
+        <footer><p>交互页和 TTC 下载使用本地全量构建的字体。部分终端会将 DW 的两格工程符号按一格处理（可开启 ss14 切为单格）。离线样张内嵌字体。</p><p>天工等宽 v1.005 · 两个家族，五档字重，正体与斜体共 20 款。</p>
+            <div class="links"><a href="dist/v1.005/TiangongMono.ttc" download>下载天工等宽 · 1:1 TTC</a><a href="dist/v1.005/TiangongMonoDW.ttc" download>下载天工等宽 DW · 2:1 TTC</a><a href="发行说明.md">发行说明</a><a href="https://github.com/zhyzzb25">制作与整合 · zhyzzb25</a><a href="#widths">返回字宽对照</a></div>
         </footer>
     </div>
     <script id="opentype-data" type="application/json">
@@ -205,7 +212,7 @@
         ["cv05","正体","g ğ","改用双层 g。"],
         ["cv08","正体","r ŕ","给 r 增加底横。"],
         ["cv10","正体","Z z","给 Z、z 增加腰横。"],
-        ["cv11","正体","f","给 f 增加底横。"],
+        ["cv11","正体","f ﬀ","给 f 及正体 ﬀ 增加底横。"],
         ["cv12","正体","u ú","使用无尾的 u。"],
         ["cv13","正体","y ý","使用转折较圆的 y。"],
         ["cv31","斜体","a á","给斜体 a 增加顶端延笔。"],
@@ -231,7 +238,7 @@
         ["cv95","中文","Ⅻ ① ⓐ","罗马数字、带圈数字和字母换用中文格宽。"],
         ["cv96","中文","“” ‘ ’","弯引号换用中文格宽。"],
         ["cv97","中文","… ……","单枚 … 从 Maple 低位字形切换为文楷居中字形。双枚在默认 calt 下已经居中。"],
-        ["cv98","中文","甲—乙　甲——乙","破折号换用中文格宽。DW 横排时，相邻破折号连成一线，单独使用时保留两端留白。"],
+        ["cv98","中文","甲—乙　甲——乙","破折号换用中文格宽。两个家族横排时，相邻破折号均连成一线，单独使用时保留两端留白。"],
         ["cv99","中文","，。、：；！？","中文标点改用居中的传统样式。"],
         ["ss01","通用","== === != !==","让多重等号连字的横线在字符之间断开。"],
         ["ss02","通用","<= >=","断开比较符与等号的连笔。"],
@@ -245,6 +252,7 @@
         ["ss11","通用","|= /= ?= &=","组合等号与邻接标点。"],
         ["ss12","通用","Д д л т","使用保加利亚式西里尔字形。"],
         ["ss13","通用","б","使用塞尔维亚式西里尔字形。"],
+        ["ss14","中文","⏥⌭⌖⌓⌒⌯⌰⟂⌴⌵⌮⏢⏊⌱⌲⌳","2:1 等宽专用：将 16 个两格工程符号切为单格（600），便于在按单列排版的终端中使用。"],
         ["cpct","中文","，。、：；","改用居中标点，与本版 cv99 共用相关字形。"],
         ["case","排版","´ ˘ ˇ","将重音符换为适配大写字母的高度。"],
         ["frac","排版","1/2 3/4","将斜线分数排为分子、分数斜线和分母。"],
@@ -266,7 +274,7 @@
             for (const italic of [false, true]) {
                 const fileStyle = italic ? (style === "Regular" ? "Italic" : style + "Italic") : style;
                 const file = name.replaceAll(" ", "") + "-" + fileStyle + ".ttf";
-                const url = new URL("dist/v1.003/" + file, document.baseURI);
+                const url = new URL("dist/v1.005/" + file, document.baseURI);
                 const face = new FontFace("TG-" + family, 'url("' + url.href + '")', {weight, style: italic ? "italic" : "normal"});
                 document.fonts.add(face);
             }
@@ -280,19 +288,19 @@
         const weight = get("weight").value;
         const face = "TG-" + family;
         document.documentElement.style.setProperty("--sample", face);
-        get("weight-sample").style.fontWeight = weight;
+        document.documentElement.style.setProperty("--sample-weight", weight);
         get("font-status").textContent = "正在载入成品字体…";
         try {
             const faces = await Promise.all(["400 16px TG-single", "400 16px TG-double", "italic 400 16px " + face,
                 weight + " 16px " + face, "italic " + weight + " 16px " + face].map(rule => document.fonts.load(rule)));
             if (faces.some(matches => matches.length === 0)) throw new Error("Missing font");
-            if (request === selection) get("font-status").textContent = "已载入 " + labels[family] + " · v1.003";
+            if (request === selection) get("font-status").textContent = "已载入 " + labels[family] + " · v1.005";
         } catch {
-            if (request === selection) get("font-status").textContent = "成品字体加载失败。请确认 dist/v1.003 与本页同处项目内，或打开下方内嵌字样的五档样张。";
+            if (request === selection) get("font-status").textContent = "成品字体加载失败。请先全量构建；若浏览器拦截本地字体，请在项目根目录运行 python -m http.server 并访问 localhost:8000/preview.html，或打开离线样张。";
         }
     }
 
-    const quick = ["calt", "zero", "cv01", "cv69", "cv03", "cv06", "cv35", "cv65", "cv66", "ss06", "cv97"];
+    const quick = ["calt", "zero", "cv01", "cv69", "cv03", "cv06", "cv07", "cv09", "cv40", "cv42", "cv35", "cv65", "cv66", "ss06", "ss14", "cv97"];
     for (const tag of quick) {
         const label = document.createElement("label");
         const box = document.createElement("input");
@@ -346,6 +354,11 @@
     get("switches").addEventListener("change", updateTrial);
     get("group").addEventListener("change", showFeatures);
     get("search").addEventListener("input", showFeatures);
+    get("theme-toggle").addEventListener("click", () => {
+        const light = document.documentElement.dataset.theme === "light";
+        document.documentElement.dataset.theme = light ? "" : "light";
+        get("theme-toggle").textContent = light ? "浅色主题" : "深色主题";
+    });
     updateTrial();
     showFeatures();
     updateFamily();

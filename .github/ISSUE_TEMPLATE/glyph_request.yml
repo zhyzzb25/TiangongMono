@@ -1,0 +1,27 @@
+name: 字形与工程符号建议 / Glyph Request
+description: 建议补充工程制图符号、单位或优化特定字符排版
+title: "[Request]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: 欢迎提出工程制图符号、机械/电气/建筑常用标注字符或排版细节建议。
+  - type: input
+    id: codepoint
+    attributes:
+      label: 目标字符与 Unicode 码位
+      placeholder: 例如：U+2316 ⌖ 或 某个工程单位/符号
+    validations:
+      required: true
+  - type: input
+    id: standard
+    attributes:
+      label: 参考标准或来源（如有）
+      placeholder: 例如：GB/T 14691-93、GB/T 1182、ISO 1101
+  - type: textarea
+    id: use_case
+    attributes:
+      label: 使用场景与期望格宽（1:1 / DW）
+      description: 说明该字符在图框标注、公差、BOM 或代码注释中的常见搭配与宽度需求。
+    validations:
+      required: true
