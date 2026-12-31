@@ -80,13 +80,41 @@ def build_maple(config, commit, normal_preset, work_root):
             defaults[key].update(value)
         else:
             defaults[key] = value
+    log_mod = work / "scripts/utils/logging.py"
+    if log_mod.is_file():
+        log_text = log_mod.read_text(encoding="utf-8")
+        old_block = (
+            '@cache\n'
+            'def log_task(\n'
+            '    task: TaskName, *, task_label: str | None = None\n'
+            ') -> logging.LoggerAdapter[logging.Logger]:\n'
+            '    """Bind a label without changing the active task until a record is emitted."""\n'
+            '    return logging.LoggerAdapter(\n'
+            '        logger, {"task": task_label or task.value}, merge_extra=True\n'
+            '    )'
+        )
+        if old_block in log_text:
+            new_block = (
+                'class _CompatLoggerAdapter(logging.LoggerAdapter):\n'
+                '    def process(self, msg, kwargs):\n'
+                '        extra = kwargs.get("extra")\n'
+                '        kwargs["extra"] = {**self.extra, **extra} if extra else dict(self.extra)\n'
+                '        return msg, kwargs\n\n\n'
+                '@cache\n'
+                'def log_task(\n'
+                '    task: TaskName, *, task_label: str | None = None\n'
+                ') -> logging.LoggerAdapter[logging.Logger]:\n'
+                '    """Bind a label without changing the active task until a record is emitted."""\n'
+                '    return _CompatLoggerAdapter(logger, {"task": task_label or task.value})'
+            )
+            log_mod.write_text(log_text.replace(old_block, new_block, 1), encoding="utf-8")
     (work / "config.json").write_text(json.dumps(defaults, indent=2), encoding="utf-8")
-    args = ["--format", "ttf", "--least-styles", "--nf-mono", "--nf-variable", "--cache"]
+    args = ["--format", "variable", "--least-styles", "--nf-mono", "--nf-variable"]
     if normal_preset:
         args.append("--normal")
     subprocess.run(
         [python, "build.py", *args],
-        cwd=work, env={**os.environ, "PYTHONUTF8": "1"}, check=True
+        cwd=work, env={**os.environ, "PYTHONUTF8": "1", "MAPLE_NO_NATIVE": "1"}, check=True
     )
     resolved = json.loads((work / "fonts/build-config.json").read_text("utf-8"))
     check(resolved["width"] == config["width"] and resolved["nerd_font"]["mono"],
@@ -216,7 +244,8 @@ def build_profile(base_path, maple_upright, donor, layer, component, profile, we
     merged = stage / f"merged-{component.stem}-{italic}.ttf"
     python = MAPLE / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
     subprocess.run([python, ROOT / "maple_static.py", base_path, component, features, merged,
-                    json.dumps([italic, config["build"]["normal_preset"]])], cwd=work, check=True)
+                    json.dumps([italic, config["build"]["normal_preset"]])],
+                   cwd=work, env={**os.environ, "PYTHONUTF8": "1", "MAPLE_NO_NATIVE": "1"}, check=True)
     with TTFont(merged, recalcTimestamp=False) as font:
         unit = font["hmtx"][font.getBestCmap()[48]][0]
         uvs = [item for item in variation_sequences(font) if item[0] not in additions]
@@ -244,6 +273,8 @@ def build_profile(base_path, maple_upright, donor, layer, component, profile, we
             font["hmtx"][narrow_name] = unit, glyph.xMin
             vertical[narrow_name] = upm, round(0.88 * upm) - getattr(glyph, "yMax", 0)
             ss14_map[wide_name] = narrow_name
+        if italic and config["maple"]["ligature"] and "f_f.liga" in font["glyf"] and 0xFB00 not in cmap:
+            cmap[0xFB00] = "f_f.liga"
         fb = FontBuilder(font=font)
         fb.setupCharacterMap(cmap, uvs + donor_uvs or None)
         fallback_origin = round(0.88 * upm)
@@ -313,7 +344,7 @@ def ellipsis_specimen_data(fonts):
                         for name in names:
                             if name == "ellipsis.full" or name.startswith("tg.tricolon."):
                                 sources.add("文楷 GB")
-                            elif name in {"ellipsis", "ellipsismidhorizontal", "period",
+                            elif name in {"ellipsis", "ellipsismidhorizontal", "uni22EF", "period",
                                           "period_period_period.liga", "SPC"}:
                                 sources.add("Maple")
                             else:

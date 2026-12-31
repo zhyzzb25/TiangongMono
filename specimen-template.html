@@ -104,10 +104,10 @@ ellipsisSection.addEventListener("change", updateEllipsis);
 updateEllipsis();
 const examples = {
   zero: "0OØ  010", cv01: "@ $ & % Q => ->", cv03: "i1l", cv07: "J Ϳ",
-  cv06: "i í ï ı ӏ", cv09: "7 17", cv10: "Zz2", cv12: "u v", cv13: "y g", cv65: "& && &&&",
+  cv06: "i í ï ı", cv09: "7 17", cv10: "Zz2", cv12: "u v", cv13: "y g", cv65: "& && &&&",
   cv66: "|> <| ||> <|| <|> |||> <|||", cv67: "| ||", cv68: "== ===", cv69: "@ ~@", calt: "!=  =>  --->  [TODO]"
 };
-const italicExamples = {cv35: "l ĺ ľ", cv40: "J Ĵ Ϳ", cv42: "7 17", cv46: "l al", cv69: "@ ~@",
+const italicExamples = {cv35: "l ĺ ľ", cv40: "J Ĵ Ϳ", cv42: "7 17", cv46: "l al", cv47: "f ﬀ", cv69: "@ ~@",
   ss06: "Cl al cl el il ll tl ul xl\nall ell ill ull ff tt  ﬀ"};
 for (const [style, rows] of [["正体", examples], ["斜体", italicExamples]]) {
  for (const [tag, sample] of Object.entries(rows)) {

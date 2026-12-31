@@ -6,6 +6,7 @@ from fontTools.ttLib.tables.otBase import BaseTable
 
 
 SUPPORTED = ("cv01", "cv03", "cv06", "cv07", "cv09", "cv35", "cv40", "cv42", "cv66", "ss06")
+DUMMY_SUBST = {("EMquad", "space"), ("uni2001", "space")}
 
 
 def native_options(config):
@@ -197,7 +198,7 @@ def apply_defaults(font, selected, italic, ligatures=True):
     disconnected = {}
     if italic and "ss06" in selected:
         disconnected = {a: b for m in singles(records, lookups, "ss06")
-                        for a, b in m.items() if (a, b) != ("EMquad", "space")}
+                        for a, b in m.items() if (a, b) not in DUMMY_SUBST}
         joins = move_italic_joins(records, lookups, set(disconnected))
         joined = joined_variants(records, lookups, disconnected)
         if ligatures and not joins:
@@ -215,7 +216,7 @@ def apply_defaults(font, selected, italic, ligatures=True):
                 for a in list(mapping):
                     if a in joined:
                         del mapping[a]  # A connected run keeps its native joined outline.
-            clean = {a: b for a, b in mapping.items() if (a, b) != ("EMquad", "space")}
+            clean = {a: b for a, b in mapping.items() if (a, b) not in DUMMY_SUBST}
             all_maps.append(clean)
             targets.update(clean.values())
     # cv06 also accepts the independently selectable cv03 intermediate.

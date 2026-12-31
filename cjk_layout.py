@@ -203,7 +203,7 @@ def prepare_component(path, core, donor, template, outlines, rules, profile, ita
         elif (match := fullmatch(r"uni([0-9A-Fa-f]{4})\.full", name)):
             base_cp = int(match[1], 16)
             import_wenkai(source[base_cp], width, name)
-            if profile["cells"] == 1 and 0x2460 <= base_cp <= 0x24FF:
+            if profile["cells"] == 1 and (0x2460 <= base_cp <= 0x24FF or 0x2776 <= base_cp <= 0x2793):
                 # Keep the circle and its contents in proportion, also in cv95.
                 g, _ = natural.glyph(source[base_cp], 2*unit, 2*unit, True)
                 fit_ink(g, glyphs[name], width, "center", otRound(.012*upm))

@@ -487,7 +487,7 @@
       }
     },
     "han_contacts": {
-      "overhang": 252,
+      "overhang": 254,
       "left_adjusted": 0,
       "right_adjusted": 116,
       "adjusted_count": 116,
@@ -693,7 +693,7 @@
       }
     },
     "han_contacts": {
-      "overhang": 252,
+      "overhang": 254,
       "left_adjusted": 0,
       "right_adjusted": 116,
       "adjusted_count": 116,
@@ -1229,10 +1229,10 @@
       }
     },
     "han_contacts": {
-      "overhang": 1135,
+      "overhang": 1136,
       "left_adjusted": 6,
-      "right_adjusted": 971,
-      "adjusted_count": 977,
+      "right_adjusted": 972,
+      "adjusted_count": 978,
       "adjusted_sample": [
         "tg.cjkcompatibilityideograph2f9dehan.600",
         "tg.cjkcompatibilityideographf919han.600",
@@ -1435,10 +1435,10 @@
       }
     },
     "han_contacts": {
-      "overhang": 1135,
+      "overhang": 1136,
       "left_adjusted": 6,
-      "right_adjusted": 971,
-      "adjusted_count": 977,
+      "right_adjusted": 972,
+      "adjusted_count": 978,
       "adjusted_sample": [
         "tg.cjkcompatibilityideograph2f9dehan.600",
         "tg.cjkcompatibilityideographf919han.600",
@@ -2713,10 +2713,10 @@
       }
     },
     "han_contacts": {
-      "overhang": 5068,
+      "overhang": 5071,
       "left_adjusted": 185,
-      "right_adjusted": 4657,
-      "adjusted_count": 4806,
+      "right_adjusted": 4659,
+      "adjusted_count": 4808,
       "adjusted_sample": [
         "tg.cjkcompatibilityideograph2f9d0han.600",
         "tg.cjkcompatibilityideograph2f9dehan.600",
@@ -2919,10 +2919,10 @@
       }
     },
     "han_contacts": {
-      "overhang": 5068,
+      "overhang": 5071,
       "left_adjusted": 185,
-      "right_adjusted": 4657,
-      "adjusted_count": 4806,
+      "right_adjusted": 4659,
+      "adjusted_count": 4808,
       "adjusted_sample": [
         "tg.cjkcompatibilityideograph2f9d0han.600",
         "tg.cjkcompatibilityideograph2f9dehan.600",
@@ -3455,10 +3455,10 @@
       }
     },
     "han_contacts": {
-      "overhang": 8220,
-      "left_adjusted": 976,
-      "right_adjusted": 7336,
-      "adjusted_count": 7970,
+      "overhang": 8223,
+      "left_adjusted": 977,
+      "right_adjusted": 7339,
+      "adjusted_count": 7973,
       "adjusted_sample": [
         "tg.cjkcompatibilityideograph2f852han.600",
         "tg.cjkcompatibilityideograph2f873han.600",
@@ -3661,10 +3661,10 @@
       }
     },
     "han_contacts": {
-      "overhang": 8220,
-      "left_adjusted": 976,
-      "right_adjusted": 7336,
-      "adjusted_count": 7970,
+      "overhang": 8223,
+      "left_adjusted": 977,
+      "right_adjusted": 7339,
+      "adjusted_count": 7973,
       "adjusted_sample": [
         "tg.cjkcompatibilityideograph2f852han.600",
         "tg.cjkcompatibilityideograph2f873han.600",

@@ -84,7 +84,7 @@ jobs:
           GITHUB_REPO: ${{ github.repository }}
         run: |
           .venv/bin/python - <<'PY'
-          import hashlib, os, pathlib, textwrap, tomllib
+          import hashlib, os, pathlib, re, textwrap, tomllib
           from time import gmtime
           from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
@@ -132,11 +132,15 @@ jobs:
 
           (assets_dir / "SHA256SUMS.txt").write_text("".join(sums), encoding="utf8")
 
+          notes_text = pathlib.Path("发行说明.md").read_text("utf8")
+          match = re.search(r"^## 更新说明\s*\n(.*?)(?=^## |\Z)", notes_text, re.M | re.S)
+          changelog_section = f"\n## 更新说明\n\n{match.group(1).strip()}\n" if match and match.group(1).strip() else ""
+
           body = textwrap.dedent(f"""\
               # 天工等宽 Tiangong Mono v{version}
 
               面向中西文工程制图与技术混排的开源等宽字体（**1:1** `Tiangong Mono` 与 **2:1** `Tiangong Mono DW`）。
-
+          """) + changelog_section + textwrap.dedent(f"""
               ## 安装包选择指南
 
               每个 `.zip` 均已打包对应 `.ttc` 字体、根目录 `OFL.txt` 与 `licenses/` 上游许可文件；同一家族的 **完整版（10 款，5 字重 × 正/斜体）** 与 **基本版（4 款 RIBBI：`Regular / Italic / Bold / BoldItalic`）** 共用相同的家族名称，**每个家族请只二选一安装**：

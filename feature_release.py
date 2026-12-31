@@ -428,7 +428,7 @@ def verify_switches(path, base_path, italic, config):
                         variants[record.FeatureTag].update(getattr(sub, "mapping", {}))
         for tag in chosen - {"ss06"}:
             for a, b in variants[tag].items():
-                if (a, b) == ("EMquad", "space"):
+                if (a, b) in {("EMquad", "space"), ("uni2001", "space")}:
                     continue
                 if tag == "cv35" and "ss06" in chosen and with_liga and ".liga" in a:
                     continue
@@ -462,7 +462,7 @@ def verify_switches(path, base_path, italic, config):
                 compare(text, {tag: 1}, {})
                 demonstrate(text, {tag: 1})
         for alias, base, tag in ([("Ϳ", "J", "cv40")] if italic else
-                                 [("Ϳ", "J", "cv07"), ("ӏ", "ı", "cv06")]):
+                                 [("Ϳ", "J", "cv07")]):
             if tag in chosen:
                 for state in (0, 1):
                     if signature(rf, result, alias, {tag: state}) != signature(rf, result, base, {tag: state}):
@@ -488,7 +488,8 @@ def verify_switches(path, base_path, italic, config):
                 if not 0 <= glyph.xMin + offset < glyph.xMax + offset <= advance:
                     raise ValueError(f"{path.name}: upright encoded ff spills at {opts}")
         if italic and with_liga and "ss06" in chosen:
-            for opts in ({}, {"ss06":1}, {"cv32":1}, {"cv44":1}, {"ss06":1,"cv44":1}):
+            for opts in ({}, {"ss06":1}, {"cv32":1}, {"cv44":1}, {"cv47":1},
+                         {"ss06":1,"cv44":1}, {"ss06":1,"cv47":1}):
                 [(name,advance,offset,_)] = glyph_run(rf,result,"ﬀ",opts)
                 glyph = result["glyf"][name]
                 if not 0 <= glyph.xMin+offset < glyph.xMax+offset <= advance:
@@ -501,7 +502,8 @@ def verify_switches(path, base_path, italic, config):
                     compare(text, {"ss06": 1, "calt": calt}, {})
                 demonstrate(text, {"ss06": 1})
             for text, tag in (("all", "cv31"), ("ff", "cv32"), ("ill", "cv33"),
-                              ("ill", "cv39"), ("ff", "cv44"), ("al", "cv46")):
+                              ("ill", "cv39"), ("ff", "cv44"), ("al", "cv46"),
+                              ("ff", "cv47")):
                 if active(tag):
                     compare(text, {"ss06": 1, tag: 1}, {tag: 1})
             if active("cv33") and active("cv39"):

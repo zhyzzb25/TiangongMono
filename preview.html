@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>天工等宽 v1.005 · Tiangong Mono 与 Tiangong Mono DW</title>
+    <title>天工等宽 v1.006 · Tiangong Mono 与 Tiangong Mono DW</title>
     <style>
         :root {
             color-scheme: dark;
@@ -83,14 +83,14 @@
     <div class="poster-container">
         <header>
             <h1>天工等宽</h1>
-            <p>Tiangong Mono · v1.005 · 为现代工程制图而生 @ZHY</p>
-            <nav aria-label="本页目录"><a href="#widths">字宽与设计</a><a href="#glyphs">字形预览</a><a href="#weights">字重与斜体</a><a href="#features">OpenType 特性</a><a href="dist/v1.005/Print-specimen.html">六页静态样张</a><a href="dist/v1.005/Print-specimen.pdf">A3 PDF</a><button type="button" id="theme-toggle">浅色主题</button></nav>
+            <p>Tiangong Mono · v1.006 · 为现代工程制图而生 @ZHY</p>
+            <nav aria-label="本页目录"><a href="#widths">字宽与设计</a><a href="#glyphs">字形预览</a><a href="#weights">字重与斜体</a><a href="#features">OpenType 特性</a><a href="dist/v1.006/Print-specimen.html">六页静态样张</a><a href="dist/v1.006/Print-specimen.pdf">A3 PDF</a><button type="button" id="theme-toggle">浅色主题</button></nav>
         </header>
 
         <main>
             <section id="widths">
                 <h2>字宽与设计</h2>
-                <p>西文取自 Maple Mono v8.0-beta.4，含单格 Nerd Fonts 图标；中文取自霞鹜文楷等宽 GB v1.530。设计参考 GB/T 14691-93《技术制图——字体》，以字格对齐尺寸、公差和中西文标注。</p>
+                <p>西文取自 Maple Mono v8.0，含单格 Nerd Fonts 图标；中文取自霞鹜文楷等宽 GB v1.531-beta.1。设计参考 GB/T 14691-93《技术制图——字体》，以字格对齐尺寸、公差和中西文标注。</p>
                 <p>原设计以制图中的长仿宋为参照，比较过汉字宽高比 1/√2 与字母数字约 6/14 的比例。成品另提供以下两种字格，便于在紧凑标注和常规中西文混排之间选择。</p>
                 <p>底纹的一格是一位西文数字的前进宽度。上下两行的竖线对齐。左栏一个 0 对一个「十」，右栏两个 0 对一个「十」。</p>
                 <div class="widths">
@@ -141,7 +141,7 @@
                 <p>每个家族各有五档字重，每档含正体和西文斜体。此版的斜体保留直立汉字，便于对齐工程标注；构建时另可选中文倾斜（1:1 为 7°、DW 为 10°）。</p>
                 <div class="controls"><label>字重 <select id="weight">
                     <option value="300">Light · 300</option><option selected value="400">Regular · 400</option><option value="500">Medium · 500</option><option value="600">SemiBold · 600</option><option value="700">Bold · 700</option>
-                </select></label><a href="dist/v1.005/Weight-specimen.html">并排查看五档与两种字宽</a></div>
+                </select></label><a href="dist/v1.006/Weight-specimen.html">并排查看五档与两种字宽</a></div>
                 <div class="weight-italic-pair" id="weight-sample"><div>H十H　尺寸：⌀60㎜　【】〖〗　⌖⌭⌴⌵⌱⌲⌳　⋯⋯</div><i>H十H　尺寸：⌀60㎜　【】〖〗　⌖⌭⌴⌵⌱⌲⌳　⋯⋯</i></div>
                 <p>工程符号使用 Iosevka 的直立轮廓，真等宽占一格，DW 默认占两格（可通过 ss14 切为单格）。直径符号 ⌀ 在两个家族均占一格。十个单位字符由同档 Maple 正体组合，例如 ㎜ 取两个小写 m，㎫ 取 MPa，普通 mm 仍是两个独立字母。两家族按代表笔画校准粗细。</p>
                 <h3 style="margin-top:1.2rem">字体内置预览文字</h3>
@@ -152,7 +152,7 @@
                 <p>U+22EF 的点距直接写入字形。每字符前进 600，单个与连续输入的点距均为 200，关闭 calt 也等距。</p>
                 <div class="vertical">《天工》「十」。<br>图一，标注……</div>
                 <p>横排单个 <span class="sample">…</span> 默认取 Maple；连续两个 <span class="sample">……</span> 在 calt 开启时改用文楷居中字形。<span class="sample">⋯</span> 是 Maple 的数学居中省略号，<span class="sample">...</span> 是三个英文句点。竖排的括号、句读与省略号由 vert 调用文楷竖排字形。</p>
-                <a href="dist/v1.005/Regular-specimen.html#ellipsis">对照三点与六点的来源、占格及竖排</a>
+                <a href="dist/v1.006/Regular-specimen.html#ellipsis">对照三点与六点的来源、占格及竖排</a>
             </section>
             <section id="features">
                 <h2 class="page-break-before">OpenType 特性</h2>
@@ -173,7 +173,7 @@
                 <div class="table-wrap" tabindex="0" role="region" aria-label="单项特性对照表">
                     <table><thead><tr><th scope="col">特性与开启效果</th><th scope="col">关闭 · 0</th><th scope="col">开启 · 1</th></tr></thead><tbody id="feature-rows"></tbody></table>
                 </div>
-                <p class="note">ccmp 负责字符组合，locl 根据语言选择本地字形，aalt 供支持字形面板的软件列出替代字形。vert 随上方的纵向排版演示。完整的脚本、语言及替换关系见<a href="dist/v1.005/feature-audit.zip">字体特性审计包</a>。</p>
+                <p class="note">ccmp 负责字符组合，locl 根据语言选择本地字形，aalt 供支持字形面板的软件列出替代字形。vert 随上方的纵向排版演示。完整的脚本、语言及替换关系见<a href="dist/v1.006/feature-audit.zip">字体特性审计包</a>。</p>
             </section>
             <section><h2>构建选项</h2>
                 <p>字宽由安装后的家族名选择。构建时可在 <a href="regular.toml">regular.toml</a> 的 <code>width_profiles</code> 选择输出家族；<code>chinese_italic</code> 可选直立汉字 <code>upright</code> 或随西文倾斜的 <code>oblique</code>。本页展示 upright 成品。</p>
@@ -188,8 +188,8 @@
                 </details>
             </section>
         </main>
-        <footer><p>交互页和 TTC 下载使用本地全量构建的字体。部分终端会将 DW 的两格工程符号按一格处理（可开启 ss14 切为单格）。离线样张内嵌字体。</p><p>天工等宽 v1.005 · 两个家族，五档字重，正体与斜体共 20 款。</p>
-            <div class="links"><a href="dist/v1.005/TiangongMono.ttc" download>下载天工等宽 · 1:1 TTC</a><a href="dist/v1.005/TiangongMonoDW.ttc" download>下载天工等宽 DW · 2:1 TTC</a><a href="发行说明.md">发行说明</a><a href="https://github.com/zhyzzb25">制作与整合 · zhyzzb25</a><a href="#widths">返回字宽对照</a></div>
+        <footer><p>交互页和 TTC 下载使用本地全量构建的字体。部分终端会将 DW 的两格工程符号按一格处理（可开启 ss14 切为单格）。离线样张内嵌字体。</p><p>天工等宽 v1.006 · 两个家族，五档字重，正体与斜体共 20 款。</p>
+            <div class="links"><a href="dist/v1.006/TiangongMono.ttc" download>下载天工等宽 · 1:1 TTC</a><a href="dist/v1.006/TiangongMonoDW.ttc" download>下载天工等宽 DW · 2:1 TTC</a><a href="发行说明.md">发行说明</a><a href="https://github.com/zhyzzb25">制作与整合 · zhyzzb25</a><a href="#widths">返回字宽对照</a></div>
         </footer>
     </div>
     <script id="opentype-data" type="application/json">
@@ -198,8 +198,8 @@
         ["cv69","通用","@ ~@","传统 @ 切换为有间隙的 @；~@ 连字中的 @ 同时改变。"],
         ["ss06","斜体","Cl al cl el il ll tl ul xl\nall ell ill ull ff tt\nﬀ","默认分笔，开启后恢复这 15 组连笔，关闭 calt 也有效。预组字符 ﬀ 占一格，输入 ff 占两格。"],
         ["cv01","通用","@ ~@ $ & % Q => ->","整组恢复 Maple 原造型。仅想改变 @ 时可使用 cv69。"],
-        ["cv03","正体","i í ï ı ӏ","默认 i 无底横，开启后出现右侧短底横。"],
-        ["cv06","正体","i í ï ı ӏ","开启后恢复完整底横；与 cv03 同开时取此形。"],
+        ["cv03","正体","i í ï ı","默认 i 无底横，开启后出现右侧短底横。"],
+        ["cv06","正体","i í ï ı","开启后恢复完整底横；与 cv03 同开时取此形。"],
         ["cv07","正体","J Ĵ Ϳ","默认无顶横，开启后恢复 J 的顶横。"],
         ["cv09","正体","7 17","默认有腰横，开启后去掉腰横。"],
         ["cv35","斜体","l ĺ ľ","独立 l 默认无中尾，开启后恢复 Maple 原来的中尾。ss06 连笔中的 l 随整枚连字造型。"],
@@ -228,6 +228,7 @@
         ["cv44","斜体","f ﬀ","给斜体 f 增加底横。"],
         ["cv45","斜体","u ú","使用无尾的斜体 u。"],
         ["cv46","斜体","l ĺ","改用带左底横的斜体 l。"],
+        ["cv47","斜体","f ﬀ","使用带卷尾造型的斜体 f。"],
         ["cv61","通用",", ;","把英文逗号、分号的尾部改为直笔。"],
         ["cv62","通用","?","加大问号的开口。"],
         ["cv63","通用","<=","把 <= 连字改为箭头形。"],
@@ -274,7 +275,7 @@
             for (const italic of [false, true]) {
                 const fileStyle = italic ? (style === "Regular" ? "Italic" : style + "Italic") : style;
                 const file = name.replaceAll(" ", "") + "-" + fileStyle + ".ttf";
-                const url = new URL("dist/v1.005/" + file, document.baseURI);
+                const url = new URL("dist/v1.006/" + file, document.baseURI);
                 const face = new FontFace("TG-" + family, 'url("' + url.href + '")', {weight, style: italic ? "italic" : "normal"});
                 document.fonts.add(face);
             }
@@ -294,7 +295,7 @@
             const faces = await Promise.all(["400 16px TG-single", "400 16px TG-double", "italic 400 16px " + face,
                 weight + " 16px " + face, "italic " + weight + " 16px " + face].map(rule => document.fonts.load(rule)));
             if (faces.some(matches => matches.length === 0)) throw new Error("Missing font");
-            if (request === selection) get("font-status").textContent = "已载入 " + labels[family] + " · v1.005";
+            if (request === selection) get("font-status").textContent = "已载入 " + labels[family] + " · v1.006";
         } catch {
             if (request === selection) get("font-status").textContent = "成品字体加载失败。请先全量构建；若浏览器拦截本地字体，请在项目根目录运行 python -m http.server 并访问 localhost:8000/preview.html，或打开离线样张。";
         }

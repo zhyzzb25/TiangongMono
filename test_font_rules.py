@@ -130,6 +130,15 @@ class FontRules(unittest.TestCase):
         self.assertTrue(lic.is_file())
         self.assertIn("MIT License", lic.read_text("utf8"))
 
+    def test_maple_v80_catalog_and_dummy_subst(self):
+        from feature_defaults import DUMMY_SUBST
+
+        self.assertIn(("uni2001", "space"), DUMMY_SUBST)
+        preview = (ROOT / "preview.html").read_text("utf8")
+        catalog = json.loads(re.search(r'<script id="opentype-data"[^>]*>(.*?)</script>', preview, re.S)[1])
+        self.assertEqual(len(catalog), 69)
+        self.assertIn("cv47", {row[0] for row in catalog})
+
 
 if __name__ == "__main__":
     unittest.main()
